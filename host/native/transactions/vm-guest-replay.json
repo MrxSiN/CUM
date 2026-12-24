@@ -1,0 +1,47 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "host/providers/bytevm_agent.py (Python not removed)",
+  "target": "x86_64-linux-elf-exec-v1 (static, direct system calls); the batch replaces the base store's Windows target object",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/vm-guest.batch",
+  "record_sha256": "8add457b1048f681978eb779842f5881b2ae93317c37866301001290df4e9eab",
+  "record_authoring": "Every operation, block and call was written by hand in an abbreviated scratch text; a scratch tool numbered the N/P/B names, threaded resource values and live values into block parameters, ordered definitions, wrote shifts by constants as udiv/mul, expanded string literals into stores, and encoded the foreign declarations, target and view type with XAX's reference encoder. That scratch text and tool are not part of the repository.",
+  "result": "host/native/vm_guest.xax",
+  "result_sha256": "8db73c9fae263ab76a97c6e11de08cbf84296eb5754c225058d135de76a24a0a",
+  "result_root": "a7cbd853478d3c8021df844abd830edb4ee81af32d4ad8d15c0d2e20fdf5f8bd",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [0, 0, 0],
+  "result_executable_sha256": "0901b6b1333f132e0f5b7a7b470abb7ce203f3d37c4ebb469f70be006137d823",
+  "contract": "One-job guest agent: announces the DMI nonce on /dev/virtio-ports/bytevm, receives one framed canonical JSON job, lays out the mounts from a PAX tar, runs the argument vector as the declared non-root user with no-new-privileges and process and file-size limits under time and output budgets, kills the process group, and returns exit, streams, interfaces, uid and the declared outputs in the same wire format as the Python agent.",
+  "wire_protocol": "Unchanged: 'BYTEVM' 00 01, length u64 big-endian, SHA-256 of the data, JSON data; READY, one request, one response. A host that works with the existing pinned guest image keeps working; the native agent can replace the Python agent behind either host.",
+  "error_messages": "A refusal is {\"status\":\"FAIL\",\"error\":\"GuestError\",\"message\":\"E<n>\"}: 1 framing or budget, 2 checksum, 3 malformed job, 4 nonce, 5 budget beyond agent capacity, 6 mount target, 7 overlapping mounts, 8 input archive, 9 mount creation, 10 extraction, 11 user, 12 launch, 13 timeout, 14 output budget, 15 output outside writable mounts, 16 output not a confined regular file, 17 archive budget, 18 capture or interface listing.",
+  "guest_requirements": "Linux 5.6 or later (openat2); AF_ALG SHA-256 (CONFIG_CRYPTO_USER_API_HASH, module algif_hash); /dev/virtio-ports/bytevm and /sys/class/dmi/id/product_serial as for the Python agent.",
+  "differences_from_python": [
+    "The job must be canonical JSON as both hosts write it (fixed keys and order, no whitespace, at most one trailing newline); other JSON is refused. Duplicate environment names are refused.",
+    "Numbers are unsigned decimals up to 2^53; only timeout_seconds may have a fraction (millisecond resolution); exponent forms are refused.",
+    "The DMI nonce must be 1 to 120 ASCII letters or digits; only trailing whitespace of the serial is stripped.",
+    "FAIL carries a numeric code instead of the Python exception name and text.",
+    "Capacity limits: request 768 MiB; max_archive_bytes 251000000; max_output_bytes 64 MiB; 64 mounts; 256 outputs; 4000 arguments; 500 environment entries; 65536 archive members with 8 MiB of names; names 3000 bytes.",
+    "Input archive is stricter: every header's numeric fields must be plain octal (no base-256, sign or underscore), the end block is required, only ustar file and directory entries and PAX 'x' headers are accepted, a PAX size record is refused, and the mount index must be canonical decimal. Python silently stops at a later invalid header.",
+    "An output path containing '..' is refused (the Python agent accepted it when the parents included a writable mount; the host already refused it). Symbolic links anywhere in an output path are refused in the kernel with openat2 RESOLVE_NO_SYMLINKS.",
+    "The returned tar is plain ustar without PAX mtime records and with mtime 0.",
+    "uid and gid are limited to 4294967294."
+  ],
+  "tested_scope": "Natively on Linux x86-64 in private mount and network namespaces with a pty as the virtio port, using a test build whose only change is a SHA-256 function that calls a helper over a local socket (this sandbox kernel has no AF_ALG): 122 job cases against the original Python agent (120 same result, one intended '..' difference, one output of random bytes); 84 framing corruptions and truncations (one stricter case: two trailing newlines); 11 serial values; 2300 mutated jobs with no case accepted where the Python agent refused and no abnormal exit; process-group kill after exit, timeout and output budget. Shipped build, unmodified, with real AF_ALG: booted in QEMU 8.2.2 TCG with Ubuntu kernel 6.8.0-163 and a BusyBox initramfs, driven by the original Python host qemu_isolation.isolated with qemu pinned to a wrapper that adds -kernel and -initrd: basic isolation checks with a 3 MB round trip, non-zero exit, timeout, output budget and a 20 MiB round trip.",
+  "not_verified": [
+    "A provisioned Ubuntu cloud image with systemd, including kernel autoload of algif_hash (the test initramfs loaded it with insmod).",
+    "KVM or a Windows host running QEMU.",
+    "Fault injection into system calls, disk-full and memory exhaustion."
+  ]
+}

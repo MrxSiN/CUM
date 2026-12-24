@@ -6,6 +6,19 @@ For the current summary, read [status](STATUS.md).
 
 ## Increments, newest first
 
+### 2026-12-24: Native Linux guest agent for isolated virtual machines
+
+`vm_guest` runs one isolated job inside the virtual machine and speaks the same protocol
+as the Python agent. Rebuilt from its record byte for byte. The shipped build was booted in
+QEMU software emulation (Linux 6.8, small test image) and driven by the existing Python
+host. Ten hostile jobs gave the expected result: no writes to inputs or system folders, no
+access to the disk, control port or serial number, no network, no added privileges, and
+links, pipes, folders and missing files refused as outputs. An eleventh job that kept
+starting processes returned normally, but the process limit itself was not measured. A
+set-user-ID program was not actually executed; only the no-new-privileges flag was seen.
+NOT RUN: the prepared Ubuntu image, hardware acceleration, a Windows host. The native host
+side and image preparation are not written yet, so the Python files stay.
+
 ### 2026-12-24: File-tree services no longer need checksums in advance
 
 The inventory checksum is now optional when verifying a tree and when packing, so one job
