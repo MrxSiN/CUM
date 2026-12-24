@@ -1,0 +1,32 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "PASS",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": null,
+  "compiler": "XAX Linux seed (ledger 0059, commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/transactions/bf-share-tape-base.xax",
+  "base_sha256": "e230e3c6499836829fbdc30e690624969d5d3e06bbb4e12122cebea40e8c1571",
+  "expected_root": "d749f9465d92fad3077aa6df2eab142aa37196d60ec17b140cb1a6a8a185cf8a",
+  "record": "host/native/transactions/bf-share-tape-finish.batch",
+  "record_sha256": "0e2873f80e8a80bf45622656aa94313fe1fbf123513b7300150aa1e7c772e1d1",
+  "result": "host/native/bf_share_tape.xax",
+  "result_sha256": "f5e26e71fb0fc25de2dcd752928433b0a455a88e70325e8d02eb9f137131c5ff",
+  "result_root": "05b4d8bb60e29ed137621004d354e5f1c290b352221f0435f775b980b86ecbdb",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "9e036a5d414cf87bd2845628878e85ed0a2d440e56af6d45ae860e5e74e9c969",
+  "contract": "Multi-cell shared-state controller: as recorded in bf-share-tape-replay.json, except that the accepted end event hands lifecycle byte 2 to bf_share_finish instead of 1, so the chain completes.",
+  "supersedes": "host/native/transactions/bf-share-tape-replay.json, whose store kept the original program's finish defect",
+  "owner_decision": "Fix requested by the owner on 2026-12-24; output intentionally differs from the retired original",
+  "tested_scope": "Wine 9.0, not a Windows device: 517 controller records, 8 changed, all of them the accepted finish step; 13 programs with 3 selectors completed the chain and matched the original program in 195 interpreted runs; 5 unsupported programs refused"
+}

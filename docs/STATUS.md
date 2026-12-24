@@ -19,7 +19,7 @@ remains false. Dated results, including failures, are in [history](HISTORY.md).
 | Offline kit and independent key backup | NOT ESTABLISHED | Different-host cold restore deferred by the owner |
 | Android | Scoped PASS / UNACCEPTED | 196 joint JNI comparisons on Pixel 8 Pro passed; protected APK and isolated baseline APK not established |
 | Private source delivery | DRAFT | Assembled and checked; rebuild, notices, relinking, licensing and publication unaccepted ([delivery](SOURCE_DELIVERY.md)) |
-| Live shared-state pass | EXPERIMENTAL | Not a production/default-route replacement; the multi-cell chain always refuses at the end, a defect inherited from the BF original ([shared state](SHARED_STATE.md)) |
+| Live shared-state pass | EXPERIMENTAL | Not a production/default-route replacement; the multi-cell chain now completes ([shared state](SHARED_STATE.md)) |
 
 General Java/Kotlin, arbitrary BF pointer/loop behavior, universal XAX workspaces,
 development-ready XAX workspace recovery, COCK and advanced analysis resistance

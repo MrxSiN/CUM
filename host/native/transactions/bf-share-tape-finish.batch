@@ -1,0 +1,102 @@
+R d749f9465d92fad3077aa6df2eab142aa37196d60ec17b140cb1a6a8a185cf8a
+F7
+define @body
+(T0,T1,T2,T3)->(T4,T0,T1,T2,T3)
+B0(P0:T0,P1:T1,P2:T2,P3:T3)
+N0 call.direct entity=F14 P0 P1 P2 P3 -> T4,T0,T1,T2,T3
+N1 constant 0 -> T4
+N2 call.direct entity=F12 N1 N0.R1 N0.R2 N0.R3 -> T4,T0,T1,T2
+N3 constant 1 -> T4
+N4 call.direct entity=F12 N3 N2.R1 N2.R2 N2.R3 -> T4,T0,T1,T2
+N5 constant 2 -> T4
+N6 call.direct entity=F12 N5 N4.R1 N4.R2 N4.R3 -> T4,T0,T1,T2
+N7 constant 3 -> T4
+N8 call.direct entity=F12 N7 N6.R1 N6.R2 N6.R3 -> T4,T0,T1,T2
+N9 constant 5 -> T4
+N10 call.direct entity=F12 N9 N8.R1 N8.R2 N8.R3 -> T4,T0,T1,T2
+N11 constant 6 -> T4
+N12 call.direct entity=F12 N11 N10.R1 N10.R2 N10.R3 -> T4,T0,T1,T2
+N13 constant 7 -> T4
+N14 call.direct entity=F12 N13 N12.R1 N12.R2 N12.R3 -> T4,T0,T1,T2
+N15 constant 8 -> T4
+N16 call.direct entity=F12 N15 N14.R1 N14.R2 N14.R3 -> T4,T0,T1,T2
+N17 constant 9 -> T4
+N18 call.direct entity=F12 N17 N16.R1 N16.R2 N16.R3 -> T4,T0,T1,T2
+N19 constant 10 -> T4
+N20 call.direct entity=F12 N19 N18.R1 N18.R2 N18.R3 -> T4,T0,T1,T2
+N21 constant 11 -> T4
+N22 call.direct entity=F12 N21 N20.R1 N20.R2 N20.R3 -> T4,T0,T1,T2
+N23 call.direct entity=F5 N22.R1 N22.R2 N22.R3 -> T4,T0,T1,T2
+N24 constant 177 -> T4
+N25 bit.xor N2 N24 -> T4
+N26 constant 2 -> T4
+N27 bit.xor N8 N26 -> T4
+N28 bit.or N25 N27 -> T4
+N29 bit.or N28 N22 -> T4
+N30 bit.or N29 N23 -> T4
+N31 bit.or N30 N0 -> T4
+N32 constant 2 -> T4
+N33 int.compare N4 N32 -> T5 [5]
+N34 int.zero.extend N33 -> T4
+N35 bit.or N31 N34 -> T4
+N36 bit.or N10 N12 -> T4
+N37 bit.or N36 N14 -> T4
+N38 bit.or N37 N16 -> T4
+N39 bit.or N38 N18 -> T4
+N40 constant 1 -> T4
+N41 int.compare N39 N40 -> T5 [5]
+N42 int.zero.extend N41 -> T4
+N43 bit.or N35 N42 -> T4
+N44 bit.or N43 N12 -> T4
+N45 constant 0 -> T4
+N46 int.compare N44 N45 -> T5 [2]
+N47 int.zero.extend N46 -> T4
+N48 call.direct entity=F10 N4 N6 N20 N10 N14 N16 N18 -> T4
+N49 constant 16 -> T4
+N50 call.direct entity=F4 N47 N49 N48 -> T4
+N51 constant 2 -> T4
+N52 call.direct entity=F1 N4 N51 -> T4
+N53 constant 1 -> T4
+N54 bit.xor N20 N53 -> T4
+N55 constant 1 -> T4
+N56 bit.xor N16 N55 -> T4
+N57 bit.or N54 N56 -> T4
+N58 bit.or N57 N6 -> T4
+N59 constant 0 -> T4
+N60 int.compare N58 N59 -> T5 [2]
+N61 int.zero.extend N60 -> T4
+N62 bit.and N52 N61 -> T4
+N63 constant 80 -> T4
+N64 call.direct entity=F4 N62 N63 N50 -> T4
+N65 constant 16 -> T4
+N66 udiv N64 N65 -> T4
+N67 urem N64 N65 -> T4
+N68 constant 1 -> T4
+N69 constant 178 -> T4
+N70 call.direct entity=F0 N69 N68 N23.R1 N23.R2 N23.R3 N0.R4 -> T4,T0,T1,T2,T3
+N71 call.direct entity=F3 N67 N6 N70 N70.R1 N70.R2 N70.R3 N70.R4 -> T4,T0,T1,T2,T3
+N72 constant 1 -> T4
+N73 sub.wrap N67 N72 -> T4
+N74 constant 6 -> T4
+N75 int.compare N73 N74 -> T5 [3]
+N76 int.zero.extend N75 -> T4
+N77 mul.wrap N76 N67 -> T4
+N78 add.wrap N22 N77 -> T4
+N79 constant 1 -> T4
+N80 call.direct entity=F1 N67 N79 -> T4
+N81 constant 1 -> T4
+N82 call.direct entity=F4 N80 N81 N20 -> T4
+N83 constant 6 -> T4
+N84 call.direct entity=F1 N67 N83 -> T4
+N85 constant 2 -> T4
+N86 call.direct entity=F4 N84 N85 N82 -> T4
+N87 call.direct entity=F11 N86 N78 N66 N71 N71.R1 N71.R2 N71.R3 N71.R4 -> T4,T0,T1,T2,T3
+ret N87 N87.R1 N87.R2 N87.R3 N87.R4
+T0 form2 ed7f465bd391df681fba3366051d89f1cf6dbd0fa4983971d7bb14a55f889d29
+T1 form4 053c0cc5fa60fb109dee697d038bf5c3f87f7ea1e9b07652db840c2ea260e6fc
+T2 form3 2b2704e5644b2a600cc1c05f91f133f54c03637cddb3aaf658a635fff068bd0a
+T3 form3 c0bccc4581f6497319c020d4f090f292851eaca295e91a3814668574aa3ec567
+T4 bits32
+T5 bits1
+end
+replace F7 @body

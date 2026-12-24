@@ -162,13 +162,16 @@ and includes compiler normalization and trace/devirtualization attacks. Complete
 all application budgets and exact recovery before any promotion. No universal
 AI failure, secrecy or copy-prevention claim is made.
 
-## Known defect in the multi-cell chain (found 2026-12-24)
+## Multi-cell chain finish fix (2026-12-24)
 
-`bf_share_tape` hands over to `bf_share_finish` with lifecycle byte 1, but
-`bf_share_finish` requires 2 and refuses with status 1. Every whole-program run of
-the multi-cell chain therefore ends in a refusal. The Brainfuck originals had the
-same defect; the native versions keep it so that their outputs stay comparable. The
-single-cell chain is not affected. A fix is NOT STARTED and needs an owner decision.
+`bf_share_tape` handed over to `bf_share_finish` with lifecycle byte 1, but
+`bf_share_finish` requires 2, so every multi-cell run ended in a refusal. The
+Brainfuck originals had the same defect. At the owner's request the controller now
+hands over 2, and the chain completes. Thirteen programs with three selectors behaved
+like their originals in 195 interpreted runs (Wine 9.0, reference interpreter).
+The protected program ends with its pointer at six times the logical pointer, and only
+that cell is converted back to a plain value. The pass stays EXPERIMENTAL: this
+is not reconstruction resistance, application performance or release evidence.
 
 ## Multi-cell controller checkpoint — 2026-11-01
 

@@ -6,6 +6,14 @@ For the current summary, read [status](STATUS.md).
 
 ## Increments, newest first
 
+### 2026-12-24: Multi-cell shared-state chain fixed
+
+The controller now passes the lifecycle value its finish step expects, so the chain
+completes instead of refusing. Of 517 controller records compared before and after,
+only the 8 accepted finish steps changed. Thirteen programs with three selectors matched
+their originals in 195 interpreted runs under Wine. This closes the open defect in the
+entry below. The new record is `host/native/transactions/bf-share-tape-finish-replay.json`.
+
 ### 2026-12-24: All CUM-owned Brainfuck retired; native test runner added
 
 The last 24 machine kernels were rewritten in XAX. All 59 replacements were compared with
