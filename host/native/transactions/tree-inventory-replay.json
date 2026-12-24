@@ -1,0 +1,39 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "host/bytehost/storage.py inventory, verify_tree; vm.py write_inventory, compare_tree (opcodes 3, 8, 11)",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/tree-inventory.batch",
+  "record_sha256": "f6c3b99f80abff8c62e9f6b5778cf544f3be4cf1cc6d6691398dc0354879729a",
+  "result": "host/native/tree_inventory.xax",
+  "result_sha256": "3c090ff86bc53839996198b4b2338041784f9a8f9e530e2251a639239a637eb4",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "2f3f4ccbbf5771c1cfcf6e135b7a871642b1a9897104101a1ecc88512374f0cf",
+  "contract": "Writes, verifies (against a pinned SHA-256) or compares canonical tree inventories with storage.canonical bytes; refuses reparse points, unsafe or non-NFC names and case collisions.",
+  "request": "BREC: 1 mode u8 (1 write, 2 verify, 3 compare); 2 tree root; 3 inventory path (1, 2); 4 inventory SHA-256, 32 bytes (2); 5 second root (3); 6 excluded relative file, UTF-8, repeatable (1); 7 public u8 0/1, optional (1); 8 executable relative path, UTF-8, repeatable (1, public only). Verify takes excludes and execution policy from the pinned inventory.",
+  "response": "entries u64, inventory SHA-256, status 0; on failure the status byte only (1 request, 2 path/reparse/name, 3 pin, 4 tree or record differs, 5 budget, 6 host, 7 destination exists).",
+  "differences": [
+    "Verify accepts only canonical inventory bytes; Python accepts any JSON spelling of the record.",
+    "Case collisions use the Windows uppercase table, not casefold: names such as U+00DF and ss are both accepted.",
+    "The segment '.' is refused in exclude lists; Python accepts it.",
+    "Budgets added: 16384 entries, 2 MiB canonical output or inventory file, 1044480 UTF-16 name units, 1023 request fields, 65535 request bytes.",
+    "Files are opened denying writers and deletion; a file already open for writing is a host failure.",
+    "Directory mode follows CPython: 511, or 365 when the directory has the read-only attribute."
+  ],
+  "tested_scope": "Wine 9.0 on Linux, not a Windows device run. Output compared byte for byte with storage.inventory (modes rewritten to the Windows rule) on 95 random trees, a 1000-file and a 16384-directory tree; 76 verify/compare/framing checks including 149 mutated inventories and 55 truncated requests; 64 name, link, exclusion and destination refusals; 16385 entries and output over 2 MiB refused; append during hashing detected. NOT RUN: file symlinks and junctions (Wine follows file links), sharing denial against a Windows writer, alternate data streams (ignored as in Python), host I/O and allocation failures."
+}

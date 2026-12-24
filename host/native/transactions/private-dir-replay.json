@@ -1,0 +1,36 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "host/bytehost/securestore.py create_private_directory (opcode 41)",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/private-dir.batch",
+  "record_sha256": "173df817eee97ca3876c30aedeb99fc3862b1397bdda32065b54e8c489097a5a",
+  "result": "host/native/private_dir.xax",
+  "result_sha256": "096269aa5baa954c2348f4fff4d6a57e86b1559bdbad7f9932b4fbe3094136cb",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "a11426faf2f2a87ebf81c58a82e6ebd34f24e5d4284bf71bd8ab5e183908d99d",
+  "contract": "Creates one new directory with a protected DACL for the process token's user and SYSTEM, only if the requested owner SID is that user and the volume keeps ACLs, then writes the canonical storage-creation.json.",
+  "request": "BREC: 1 destination UTF-16LE; 2 owner SID, ASCII S-1-n(-n)+.",
+  "response": "status byte only: 0 ok, 1 request or SID syntax, 2 path/reparse/missing parent, 3 SID is not the token user, 6 host or no persistent ACLs, 7 destination exists.",
+  "differences": [
+    "The user SID comes from the process token, not from a pinned whoami.exe; no whoami or console_encoding binding.",
+    "The record is written to disk but not returned in the response.",
+    "As in Python, a failure after the directory is created leaves it in place."
+  ],
+  "tested_scope": "Wine 9.0 on Linux, not a Windows device run. 31 checks: record bytes equal storage.canonical, SID mismatch and syntax, existing destinations, missing or linked parents, framing; the SDDL passed to the conversion API was observed in a Wine trace. NOT RUN: DACL contents and enforcement, inheritance, the persistent-ACL refusal, a non-ACL volume, account SIDs of a real Windows token."
+}

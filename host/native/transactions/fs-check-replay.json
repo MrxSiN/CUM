@@ -1,0 +1,38 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "host/bytehost/trusted.py assert_filesystem (opcode 48)",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/fs-check.batch",
+  "record_sha256": "365ca761f3e6c6974437ebac30ecd6c280166ef1692339ed83ca0ff58c4d7069",
+  "result": "host/native/fs_check.xax",
+  "result_sha256": "57a8cfe726c342ce0d7cc4b39db3909cc427ded06d62ddecf52b7ed0992763ca",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "ca181665531a740440ce97b791d8b10930d58541cfda2506e8ec4c235483aa92",
+  "contract": "Refuses unless every listed tree pair is disjoint, every listed path is absent and every listed directory is (or can be created) empty, with no reparse point on any of them.",
+  "request": "BREC: 1 disjoint pair, repeatable (u16le left byte length, left UTF-16LE, right UTF-16LE); 2 path that must be absent, repeatable; 3 empty directory, repeatable. Pairs run first, then absences, then directories.",
+  "response": "status byte only: 0 ok, 1 request, 2 path/reparse/overlap, 6 host, 7 exists or not empty.",
+  "differences": [
+    "All path syntax is checked before any side effect; Python fails part way.",
+    "Overlap is judged on GetFinalPathNameByHandle of the longest existing prefix, compared ignoring case by the Windows uppercase table.",
+    "A drive root is never accepted as an empty directory.",
+    "Lookup errors other than not-found are host failures instead of absence.",
+    "At most 1023 fields and 65535 request bytes."
+  ],
+  "tested_scope": "Wine 9.0 on Linux, not a Windows device run. 94 checks, including 67 overlap pairs (compared with Python where the spelling is lowercase), absence, creation, non-empty, link, order and framing refusals. A dangling link is accepted as absent under Wine (Wine omits it); Python refuses it. NOT RUN: 8.3 short names, SUBST or mapped drives, junctions, dangling links with Windows reparse attributes, access-denied lookups."
+}

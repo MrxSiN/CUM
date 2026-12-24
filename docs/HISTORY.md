@@ -6,6 +6,17 @@ For the current summary, read [status](STATUS.md).
 
 ## Increments, newest first
 
+### 2026-12-24: Native file-tree services added
+
+`tree_inventory` writes, verifies and compares inventories; `tree_copy` captures, copies,
+publishes, replaces and bundles files; `fs_check` tests filesystem preconditions;
+`private_dir` creates an owner-only folder. Rebuilt from their records byte for byte. An
+independent driver found no wrong result in 667 checks over 24 random trees under Wine
+9.0; inventories were byte-identical to the Python ones. Limits: 16,384 entries and a
+2 MiB inventory. Bundles need every file listed. NOT RUN: any Windows device, the actual
+permissions of the owner-only folder, sharing denial against a Windows writer, file links
+and junctions. The Python modules stay until the workflows move to these services.
+
 ### 2026-12-24: Native archive services added; old capsule format unchanged
 
 `tree_pack` and `tree_extract` read and write the same archive format as the Python code.
