@@ -6,6 +6,16 @@ For the current summary, read [status](STATUS.md).
 
 ## Increments, newest first
 
+### 2026-12-24: Native record services added
+
+`record_write` composes, appends and collects records with the same bytes as the Python
+code; `record_check` checks review records, digests, measured limits and byte answers.
+Rebuilt from their records byte for byte. An independent driver compared them directly
+with the Python functions in 841 checks over 120 random records under Wine 9.0 and found no
+wrong result. They are stricter in places: numbers compare as exact decimals, and `[1]` no
+longer equals `[true]`. Measured limits and collection were tested by the author only.
+NOT RUN: any Windows device.
+
 ### 2026-12-24: Native job builder; first recovery round trip without Python
 
 `job_make` turns a readable job file into requests for the native services; the format is

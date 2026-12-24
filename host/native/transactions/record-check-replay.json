@@ -1,0 +1,41 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "host/bytehost/vm.py assert_record (19), the binding_record half of verify_inventory (15), byte_assertion (24); host/bytehost/guards.py measured_predicate (38)",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/record-check.batch",
+  "record_sha256": "a2ca726577dbe6767b84b7fe6601d9b277cf4acde7b7ef3e4aeda62573fe3e34",
+  "result": "host/native/record_check.xax",
+  "result_sha256": "3cd0aa91888b514b3c57386e38915693457ee652c53f82b57a26869e5ec8a1c7",
+  "result_root": "dd597ef81026433b53cbcc5e17eab35fab3de654c0e3520b918df85fea9842b0",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "c6d35efaf391574c573c9fb9ebc740726dc2a1575a578836c4bf56095de31da1",
+  "contract": "record_check.exe reads one BREC request on stdin and writes payload then status byte (exit code = status). Field 1 mode u8. Ids: 2 source record path; 3 exact_keys, 4 exact_digest_keys (JSON string arrays); 5* expected field (u16 name length, UTF-8 name, JSON value); 6* file digest binding (name, path); 7* digest_fields (name, path); 8* equal_fields (name, u16 path units, path, JSON field path); 9 worker path; 10 worker SHA-256; 11 timeout ms u64; 12 max output u64; 13 literal input bytes; 14* observed input byte (u16 path units, path, JSON field path); 15 input_bytes u64; 16 expected stdout; 17* interval (u16 path units, path, u16 length, JSON field path, u16 length, JSON minimum, JSON maximum); 18 policy, eligibility_fact, semantic_fact; 19 report path; 20 decision file path; 21 required decision u8. Paths UTF-16LE; * repeatable. Mode 1 assert_record uses 2-8; mode 2 bound record uses 2,5,6 (payload empty); mode 3 measured predicate uses 9-12,17-21 (payload = decision bytes; report and decision file byte-identical to the Python); mode 4 byte assertion uses 9-12,13 or 14,15,16. Status 0 ok, 1 malformed request, 2 path/reparse, 3 digest or pin mismatch, 4 record mismatch or unreadable JSON, 5 budget or required decision not met, 6 host, 7 report or decision file exists, 8 worker refused or malformed response.",
+  "behaviour_differences": [
+    "Numbers are compared as exact decimals (type-exact: integer and float never match; -0 equals 0). Python compares IEEE doubles for floats, so floats that differ only beyond double precision are unequal here and interval edges are decided exactly.",
+    "Type strictness is recursive: [1] does not match [true] or [1.0] (Python list and dict equality would accept it).",
+    "Mode 2: an expected field must be present (Python record.get lets an absent field match null), comparison is type-exact (Python lets 1 match true), and digests must be an object.",
+    "JSON reader refuses NaN, Infinity, lone surrogates, a byte order mark, nesting deeper than 64, more than 32768 values, files over 1 MiB and numbers over 65000 characters.",
+    "Field path segments are object keys or non-negative array indices (no negative indices, no indexing into strings).",
+    "Request at most 1 MiB; input_bytes at most 65536; worker stdout and stderr at most 65536 bytes even if a larger bound is requested; at most 4096 intervals.",
+    "Workers are started with only SystemRoot in the environment; the pin is rechecked (deny-write handle) before every start.",
+    "Mode 3 refuses an existing report or decision file before running any worker (Python fails after running them, and may leave the report).",
+    "Unreadable or missing files are status 6, not a Python exception."
+  ],
+  "tested_scope": "Wine 9.0, not a Windows device run. Against the Python functions through a scratch Linux driver that is not committed: assert_record 254 cases, bound record 36, UTF-8 refusals 24, byte_assertion 201 plus 154 resistance-policy cases, measured_predicate 520 checks (verdicts, report and decision bytes), one timeout case; all passed. Not exercised: reparse-point refusal (Wine follows Unix links), allocation failure, host I/O errors, existing test suite cases that need Windows or OpenSSL."
+}

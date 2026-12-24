@@ -1,0 +1,40 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "host/bytehost/vm.py compose_record (12), host/bytehost/trusted.py append_record (30), host/bytehost/metrics.py collect (35)",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/record-write.batch",
+  "record_sha256": "e88729983c14b6cc32f889a2f04dd7558ac32e85aba2adc32954e6c8f036b2f8",
+  "result": "host/native/record_write.xax",
+  "result_sha256": "41da97ff4cea30bd2890bf09a0afdcb3538ee6edd491413c1d3830589c5959e4",
+  "result_root": "d866cc7bd134b61b3d6b76739bfba105cab115e99b078c0a1d1a457fd402948c",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "670105bc347cd0df9eb3f5511240fe4328be437c53961b6efb8230d5af1ea193",
+  "contract": "record_write.exe reads one BREC request on stdin and writes only the status byte (exit code = status). Field 1 mode u8 (1 compose, 2 append, 3 collect); 2 destination path; 3* literal field (u16 name length, UTF-8 name, value bytes that must be exactly their own canonical JSON); 4* observed field (name, u16 path units, source file, JSON field path array); 5* digest (name, path); 6* measurement (name, u16 path units, file, one-segment JSON field path); 7 context (canonical JSON). Paths UTF-16LE; * repeatable. Output bytes are those of storage.canonical(). Modes 1 and 3 create parent directories and publish a flushed .pending- file without overwriting; mode 2 appends one record, creating the file and its parents. Status 0 ok, 1 malformed request (including a non-canonical literal, duplicate or reserved name), 2 path/reparse, 4 source record unreadable, missing field or unrepresentable value, 5 budget, 6 host (missing input file), 7 destination exists.",
+  "behaviour_differences": [
+    "A float is written only if its source text is already Python's repr and has at most 15 significant digits with magnitude between 1e-307 and 1e308; other floats (for example 1.50, 1e2, or 16-17 digit wall-clock differences) are refused (status 4, literals status 1) instead of being reformatted.",
+    "A literal field named digests is refused in append mode (Python append_record silently replaced it).",
+    "JSON reader refuses NaN, Infinity, lone surrogates, a byte order mark, nesting deeper than 64, more than 32768 values in total per request, files over 1 MiB.",
+    "Field path segments are object keys or non-negative array indices.",
+    "Request at most 1 MiB; output record at most 2 MiB.",
+    "Duplicate digest, field or measurement names in a request are refused.",
+    "collect hashes the same bytes it parsed (Python re-read the file).",
+    "Unreadable or missing files are status 6, not a Python exception."
+  ],
+  "tested_scope": "Wine 9.0, not a Windows device run. Against the Python functions through a scratch Linux driver that is not committed, comparing verdicts and output bytes: compose 363 checks, append 64, collect 166, request shape 13; all passed. Not exercised: reparse-point refusal (Wine follows Unix links), disk-full and other host I/O errors, concurrent writers, publish failure after the pending file is written."
+}
