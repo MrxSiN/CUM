@@ -1,6 +1,7 @@
 # Generic workflow instruction contract
 
-The implementation of this complete instruction set is still legacy Python.
+The services behind this instruction set are still mostly legacy Python. The native
+`flow_run` executes plans with native services only; see [protocol](PROTOCOL.md).
 The new [native trusted runner](NATIVE_PROCESS_RUNNER.md) is a component service;
 it does not execute these plans, authorize bindings or replace the VM. BF/XAX-only
 full prepare remains blocked on the remaining host/services migration.

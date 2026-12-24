@@ -140,3 +140,21 @@ records (u64), output SHA-256.
 The journal is 200 bytes: `CUMWMAP1`; SHA-256 of source, worker and request at 8, 40 and
 72; sequence, input and output offsets (u64) at 104, 112 and 120; output SHA-256 at 128;
 state at 160; complete flag at 162; five zero bytes; HMAC-SHA256 of the first 168 bytes.
+
+### `flow_run`
+
+Fields: 1 journal, 2 planner, 3 planner SHA-256, 4 planner request bytes, 5 planner input
+capacity, 6 planner timeout, 7 maximum plan bytes, 8 overall timeout (5 to 8 are u64,
+times in milliseconds), 9 bindings (repeatable), 10 optional receipt directory.
+
+A binding is: opcode u8, operand u8, service SHA-256, timeout u64, maximum stdout u64,
+path length u16 in units and service path, path length u16 and request-file path,
+request-file SHA-256, expected count u32. For opcode 16, the predicate, the request path
+is empty, its digest is zero and the count is the exact number of selected bytes. All
+other opcodes use count 0. Plan opcode and binding opcode must match.
+
+The journal is: `CUMFLOW1`; SHA-256 of planner, planner request and whole request at 8,
+40 and 72; status at 104 (0 partial, 1 pass, 2 fail); three zero bytes; plan length u32 at
+108; plan; receipt count u32; then 48-byte receipts: index u32, opcode, operand, outcome,
+low byte of the exit code, wall milliseconds u64, SHA-256 of stdout. An existing journal
+refuses the flow. Limits: request 196,608 bytes, planner request 65,536, plan 4,097.

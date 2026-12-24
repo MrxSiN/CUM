@@ -6,6 +6,17 @@ For the current summary, read [status](STATUS.md).
 
 ## Increments, newest first
 
+### 2026-12-24: Native workflow runner added
+
+`flow_run` asks a hash-checked planner for the plan, checks every step's program and
+request before the first side effect, then runs one native service per step and keeps a
+receipt journal. Rebuilt from its record byte for byte. An independent driver found no
+wrong result in 90 random plans under Wine 9.0, using real units (`echo` as planner,
+`worker_map` as service, `gates` as predicate): order, stop point, refusals and journal.
+Its author's own 806 checks and 480 damaged requests also passed. NOT RUN: any Windows
+device, and full prepare or recovery plans, whose other services are not native yet.
+`vm.py` stays until those services exist.
+
 ### 2026-12-24: Native resumable file mapper added
 
 `worker_map` runs a file through a hash-checked byte worker, one record per process, with
