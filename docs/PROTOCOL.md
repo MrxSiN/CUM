@@ -119,3 +119,24 @@ existing literal `input_hex` or explicit JSON `input_fields` observations,
 rejecting ambiguous sources, non-integer/non-byte values and physical length
 mismatch before launching BF. Opcode 19 also supports typed `equal_fields`
 comparisons between records. These operations contain no profile policy.
+
+## Native service requests: BREC
+
+Every native host service reads one request from stdin: `BRC1`, then fields (id u16,
+length u32, bytes; little-endian) in ascending id order, an end field with id 0 and
+length 0, and physical EOF. Paths are drive-absolute UTF-16LE. Unknown, missing,
+unordered or trailing data is refused before any side effect. The reply is a result
+followed by one status byte, which is also the exit code: 0 ok, 1 malformed, 2 path or
+link refused, 3 identity mismatch, 4 integrity mismatch, 5 budget, 6 host failure,
+7 destination exists, 8 worker refused.
+
+### `worker_map`
+
+Fields: 1 source, 2 destination, 3 journal, 4 key file, 5 worker, 6 worker SHA-256,
+7 record bytes, 8 input capacity, 9 output capacity, 10 maximum output, 11 timeout in
+milliseconds (7 to 11 are u64), 12 two state bytes. Result: input bytes, output bytes and
+records (u64), output SHA-256.
+
+The journal is 200 bytes: `CUMWMAP1`; SHA-256 of source, worker and request at 8, 40 and
+72; sequence, input and output offsets (u64) at 104, 112 and 120; output SHA-256 at 128;
+state at 160; complete flag at 162; five zero bytes; HMAC-SHA256 of the first 168 bytes.

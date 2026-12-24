@@ -6,6 +6,16 @@ For the current summary, read [status](STATUS.md).
 
 ## Increments, newest first
 
+### 2026-12-24: Native resumable file mapper added
+
+`worker_map` runs a file through a hash-checked byte worker, one record per process, with
+progress that is authenticated by a key and can be resumed. Rebuilt from its record byte
+for byte. An independent driver found no wrong result in 190 runs under Wine 9.0: normal
+runs, 23 of them killed part-way and resumed, and tampered progress, key, source and
+partial output. NOT RUN: any Windows device, file-link refusal, writer denial and handle
+inheritance limits. Old Python progress files cannot be resumed by it. `worker.py` stays
+until the native workflow runner uses this unit.
+
 ### 2026-12-24: Native offline kit verifier added
 
 `bundle_verify` checks a recovery kit against an independently pinned inventory without

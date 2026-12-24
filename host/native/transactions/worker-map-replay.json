@@ -1,0 +1,33 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "PARTIAL",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "host/bytehost/worker.py (map_file, exchange, seal, unseal), transport.py (worker_input, worker_output), process.py (pinned_executable, checked)",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/trusted_byte_runner.xax",
+  "base_sha256": "be94559c62ed7336258d1bd92615f98aeb9aea7cbe877481eecfbe0fafea1b1e",
+  "expected_root": "948d22deaa2f41e913af6b9f4136eb4c4e65691ccba6bb6e0fe623e3ca22c0fc",
+  "record": "host/native/transactions/worker-map.batch",
+  "record_sha256": "5d66891a2b260d392741155b14a2b9933d274a0da82c8d46aeaa81880917dcff",
+  "result": "host/native/worker_map.xax",
+  "result_sha256": "f8dac0ba0309e530ed356e6905c56f68d204afd4c0cb58c70bcee1a976262419",
+  "result_root": "d26b87183de7c2314530e44cd09f18acdf8b5bb199268e734a93f441bf153ae3",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "resolve candidate snapshot",
+    "build snapshot executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "c17048868ec274b1f505d1a17121b6fab2eb2a273ea62e0ddda9e8949b5df263",
+  "contract": "BREC request on stdin; maps one file through a pinned byte worker, one record per process in a kill-on-close job, with an HMAC-authenticated resumable 200-byte journal; stdout is input bytes, output bytes, records, output SHA-256 and a status byte (status byte only on failure).",
+  "parity": "42 runs identical to map_file in Python driving the same workers under Wine (record widths 1, 5, 7, 31, 4096, empty input, worker rejections); 93 fault checks and 100 random plus 15 stage-targeted kill/resume interruptions passed.",
+  "tested_scope": "Wine 9.0, not a Windows device run. NOT RUN: file-symlink refusal (Wine does not report it as a reparse point), inherited-handle restriction, writer denial by share mode, no-window flag. Non-ASCII paths ran only with a UTF-8 locale."
+}
