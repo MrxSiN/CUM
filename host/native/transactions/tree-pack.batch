@@ -3212,144 +3212,148 @@ N13 constant 32 -> T4
 N14 constant 34 -> T4
 N15 constant 40 -> T4
 N16 constant 48 -> T4
-N17 constant 62 -> T4
-N18 constant 64 -> T4
-N19 constant 80 -> T4
-N20 constant 88 -> T4
-N21 constant 108 -> T4
-N22 constant 112 -> T4
-N23 constant 144 -> T4
-N24 constant 280 -> T4
-N25 constant 284 -> T4
-N26 constant 296 -> T4
-N27 constant 300 -> T4
-N28 constant 384 -> T7
-N29 constant 0 -> T7
-N30 constant 18446744073709551615 -> T7
-N31 constant 131072 -> T4
-N32 constant 147456 -> T4
-N33 constant 163840 -> T4
-N34 constant 229376 -> T4
-N35 constant 278528 -> T4
-N36 constant 327680 -> T4
-N37 constant 589824 -> T4
-N38 constant 720896 -> T4
-N39 constant 16777216 -> T4
-N40 constant 33554432 -> T4
-N41 constant 512 -> T4
-N42 constant 544 -> T4
-N43 constant 4392 -> T4
-N44 constant 4368 -> T4
-N45 constant 4272 -> T4
-N46 constant 1073741824 -> T4
-N47 constant 128 -> T4
-N48 constant 1024 -> T4
-N49 constant 10240 -> T7
-N50 constant 0 -> T7
-N51 call.direct entity=@parse_request P0 P1 P2 P3 N17 N17 -> T4,T0,T1,T2,T3
-N52 call.direct entity=@path_field P0 N51.R2 N51.R3 N51.R4 N1 N31 -> T4,T0,T1,T2,T3
-N53 call.direct entity=@path_field P0 N52.R2 N52.R3 N52.R4 N2 N32 -> T4,T0,T1,T2,T3
-N54 call.direct entity=@path_field P0 N53.R2 N53.R3 N53.R4 N4 N33 -> T4,T0,T1,T2,T3
-N55 checked.load.bits.le P0 N25 N54.R3 -> T4,T2 [4,1]
-N56 checked.load.bits.le P0 N27 N55.R1 -> T4,T2 [4,1]
-N57 checked.load.bits.le P0 N24 N56.R1 -> T4,T2 [4,1]
-N58 checked.load.bits.le P0 N26 N57.R1 -> T4,T2 [4,1]
-N59 int.compare N55 N13 -> T5 [2]
-N60 int.compare N56 N8 -> T5 [2]
-N61 bit.or N59 N60 -> T5
-N62 int.zero.extend N61 -> T4
-N63 call.direct entity=@check P0 N54.R2 N58.R1 N54.R4 N62 N1 -> T4,T0,T1,T2,T3
-N64 checked.load.bits.le P0 N58 N63.R3 -> T7,T2 [8,1]
-N65 checked.store.bits.le P0 N23 N64 N64.R1 -> T2 [8,1]
-N66 call.direct entity=@ancestors P0 N63.R2 N65 N63.R4 N31 N52 -> T4,T0,T1,T2,T3
-N67 call.direct entity=@ancestors P0 N66.R2 N66.R3 N66.R4 N32 N53 -> T4,T0,T1,T2,T3
-N68 call.direct entity=@ancestors P0 N67.R2 N67.R3 N67.R4 N33 N54 -> T4,T0,T1,T2,T3
-N69 call.direct entity=@exists P0 N68.R2 N68.R3 N68.R4 N33 -> T4,T0,T1,T2,T3
-N70 call.direct entity=@check P0 N69.R2 N69.R3 N69.R4 N69 N7 -> T4,T0,T1,T2,T3
-N71 call.direct entity=@read_manifest P0 N70.R2 N70.R3 N70.R4 N32 -> T4,T0,T1,T2,T3
-N72 call.direct entity=@hash_begin P0 N71.R2 N71.R3 N71.R4 N20 -> T4,T0,T1,T2,T3
-N73 call.direct entity=@status P0 N72.R2 N72.R3 N72.R4 N72 -> T4,T0,T1,T2,T3
-N74 call.direct entity=@hash_update P0 N73.R2 N73.R3 N73.R4 N20 N40 N71 -> T4,T0,T1,T2,T3
-N75 call.direct entity=@status P0 N74.R2 N74.R3 N74.R4 N74 -> T4,T0,T1,T2,T3
-N76 call.direct entity=@hash_final P0 N75.R2 N75.R3 N75.R4 N20 N41 -> T4,T0,T1,T2,T3
-N77 call.direct entity=@status P0 N76.R2 N76.R3 N76.R4 N76 -> T4,T0,T1,T2,T3
-N78 call.direct entity=@equal P0 N77.R2 N77.R3 N77.R4 N41 N57 N13 -> T4,T0,T1,T2,T3
-N79 int.compare N78 N0 -> T5 [1]
-N80 int.zero.extend N79 -> T4
-N81 call.direct entity=@check P0 N78.R2 N78.R3 N78.R4 N80 N3 -> T4,T0,T1,T2,T3
-N82 checked.store.bits.le P0 N21 N31 N81.R3 -> T2 [4,1]
-N83 checked.store.bits.le P0 N22 N52 N82 -> T2 [4,1]
-N84 call.direct entity=@scan P0 N81.R2 N83 N81.R4 N40 N71 -> T4,T0,T1,T2,T3
-N85 mul.wrap N52 N2 -> T4
-N86 call.direct entity=@copy P0 N84.R2 N84.R3 N84.R4 N34 N31 N85 -> T4,T0,T1,T2,T3
-N87 add.wrap N34 N85 -> T4
-N88 call.direct entity=@copy P0 N86.R2 N86.R3 N86.R4 N87 N43 N14 -> T4,T0,T1,T2,T3
-N89 call.direct entity=@exists P0 N88.R2 N88.R3 N88.R4 N34 -> T4,T0,T1,T2,T3
-N90 call.direct entity=@check P0 N89.R2 N89.R3 N89.R4 N89 N4 -> T4,T0,T1,T2,T3
-N91 call.direct entity=@mkparents P0 N90.R2 N90.R3 N90.R4 N33 N54 -> T4,T0,T1,T2,T3
-N92 call.direct entity=@sibling P0 N91.R2 N91.R3 N91.R4 N35 N33 N54 N44 N9 -> T4,T0,T1,T2,T3
-N93 call.direct entity=@open_file P0 N92.R2 N92.R3 N92.R4 N35 N46 N0 N1 N47 -> T7,T0,T1,T2,T3
-N94 int.compare N93 N30 -> T5 [1]
-N95 int.zero.extend N94 -> T4
-N96 call.direct entity=@check P0 N93.R2 N93.R3 N93.R4 N95 N6 -> T4,T0,T1,T2,T3
-N97 checked.store.bits.le P0 N12 N93 N96.R3 -> T2 [8,1]
-N98 checked.store.bits.le P0 N10 N1 N97 -> T2 [4,1]
-N99 checked.store.bits.le P0 N18 N50 N98 -> T2 [8,1]
-N100 call.direct entity=@hash_begin P0 N96.R2 N99 N96.R4 N19 -> T4,T0,T1,T2,T3
-N101 call.direct entity=@status P0 N100.R2 N100.R3 N100.R4 N100 -> T4,T0,T1,T2,T3
-N102 call.direct entity=@copy P0 N101.R2 N101.R3 N101.R4 N36 N45 N11 -> T4,T0,T1,T2,T3
-N103 int.zero.extend N84 -> T7
-N104 call.direct entity=@build_header P0 N102.R2 N102.R3 N102.R4 N36 N11 N28 N103 N16 N0 -> T4,T0,T1,T2,T3
-N105 call.direct entity=@write_out P0 N104.R2 N104.R3 N104.R4 N37 N104 -> T4,T0,T1,T2,T3
-N106 call.direct entity=@write_out P0 N105.R2 N105.R3 N105.R4 N39 N84 -> T4,T0,T1,T2,T3
-N107 call.direct entity=@pad512 P0 N106.R2 N106.R3 N106.R4 N103 -> T4,T0,T1,T2,T3
-br B1(N107.R2,N107.R3,N107.R4,N0)
+N17 constant 54 -> T4
+N18 constant 62 -> T4
+N19 constant 64 -> T4
+N20 constant 80 -> T4
+N21 constant 88 -> T4
+N22 constant 108 -> T4
+N23 constant 112 -> T4
+N24 constant 144 -> T4
+N25 constant 280 -> T4
+N26 constant 284 -> T4
+N27 constant 296 -> T4
+N28 constant 300 -> T4
+N29 constant 384 -> T7
+N30 constant 0 -> T7
+N31 constant 18446744073709551615 -> T7
+N32 constant 131072 -> T4
+N33 constant 147456 -> T4
+N34 constant 163840 -> T4
+N35 constant 229376 -> T4
+N36 constant 278528 -> T4
+N37 constant 327680 -> T4
+N38 constant 589824 -> T4
+N39 constant 720896 -> T4
+N40 constant 16777216 -> T4
+N41 constant 33554432 -> T4
+N42 constant 512 -> T4
+N43 constant 544 -> T4
+N44 constant 4392 -> T4
+N45 constant 4368 -> T4
+N46 constant 4272 -> T4
+N47 constant 1073741824 -> T4
+N48 constant 128 -> T4
+N49 constant 1024 -> T4
+N50 constant 10240 -> T7
+N51 constant 0 -> T7
+N52 call.direct entity=@parse_request P0 P1 P2 P3 N17 N18 -> T4,T0,T1,T2,T3
+N53 call.direct entity=@path_field P0 N52.R2 N52.R3 N52.R4 N1 N32 -> T4,T0,T1,T2,T3
+N54 call.direct entity=@path_field P0 N53.R2 N53.R3 N53.R4 N2 N33 -> T4,T0,T1,T2,T3
+N55 call.direct entity=@path_field P0 N54.R2 N54.R3 N54.R4 N4 N34 -> T4,T0,T1,T2,T3
+N56 checked.load.bits.le P0 N26 N55.R3 -> T4,T2 [4,1]
+N57 checked.load.bits.le P0 N28 N56.R1 -> T4,T2 [4,1]
+N58 checked.load.bits.le P0 N25 N57.R1 -> T4,T2 [4,1]
+N59 checked.load.bits.le P0 N27 N58.R1 -> T4,T2 [4,1]
+N60 int.compare N58 N0 -> T5 [2]
+N61 int.compare N56 N13 -> T5 [2]
+N62 bit.and N61 N60 -> T5
+N63 int.compare N57 N8 -> T5 [2]
+N64 bit.or N62 N63 -> T5
+N65 int.zero.extend N64 -> T4
+N66 call.direct entity=@check P0 N55.R2 N59.R1 N55.R4 N65 N1 -> T4,T0,T1,T2,T3
+N67 checked.load.bits.le P0 N59 N66.R3 -> T7,T2 [8,1]
+N68 checked.store.bits.le P0 N24 N67 N67.R1 -> T2 [8,1]
+N69 call.direct entity=@ancestors P0 N66.R2 N68 N66.R4 N32 N53 -> T4,T0,T1,T2,T3
+N70 call.direct entity=@ancestors P0 N69.R2 N69.R3 N69.R4 N33 N54 -> T4,T0,T1,T2,T3
+N71 call.direct entity=@ancestors P0 N70.R2 N70.R3 N70.R4 N34 N55 -> T4,T0,T1,T2,T3
+N72 call.direct entity=@exists P0 N71.R2 N71.R3 N71.R4 N34 -> T4,T0,T1,T2,T3
+N73 call.direct entity=@check P0 N72.R2 N72.R3 N72.R4 N72 N7 -> T4,T0,T1,T2,T3
+N74 call.direct entity=@read_manifest P0 N73.R2 N73.R3 N73.R4 N33 -> T4,T0,T1,T2,T3
+N75 call.direct entity=@hash_begin P0 N74.R2 N74.R3 N74.R4 N21 -> T4,T0,T1,T2,T3
+N76 call.direct entity=@status P0 N75.R2 N75.R3 N75.R4 N75 -> T4,T0,T1,T2,T3
+N77 call.direct entity=@hash_update P0 N76.R2 N76.R3 N76.R4 N21 N41 N74 -> T4,T0,T1,T2,T3
+N78 call.direct entity=@status P0 N77.R2 N77.R3 N77.R4 N77 -> T4,T0,T1,T2,T3
+N79 call.direct entity=@hash_final P0 N78.R2 N78.R3 N78.R4 N21 N42 -> T4,T0,T1,T2,T3
+N80 call.direct entity=@status P0 N79.R2 N79.R3 N79.R4 N79 -> T4,T0,T1,T2,T3
+N81 call.direct entity=@equal P0 N80.R2 N80.R3 N80.R4 N42 N58 N13 -> T4,T0,T1,T2,T3
+N82 int.compare N81 N0 -> T5 [1]
+N83 bit.and N82 N60 -> T5
+N84 int.zero.extend N83 -> T4
+N85 call.direct entity=@check P0 N81.R2 N81.R3 N81.R4 N84 N3 -> T4,T0,T1,T2,T3
+N86 checked.store.bits.le P0 N22 N32 N85.R3 -> T2 [4,1]
+N87 checked.store.bits.le P0 N23 N53 N86 -> T2 [4,1]
+N88 call.direct entity=@scan P0 N85.R2 N87 N85.R4 N41 N74 -> T4,T0,T1,T2,T3
+N89 mul.wrap N53 N2 -> T4
+N90 call.direct entity=@copy P0 N88.R2 N88.R3 N88.R4 N35 N32 N89 -> T4,T0,T1,T2,T3
+N91 add.wrap N35 N89 -> T4
+N92 call.direct entity=@copy P0 N90.R2 N90.R3 N90.R4 N91 N44 N14 -> T4,T0,T1,T2,T3
+N93 call.direct entity=@exists P0 N92.R2 N92.R3 N92.R4 N35 -> T4,T0,T1,T2,T3
+N94 call.direct entity=@check P0 N93.R2 N93.R3 N93.R4 N93 N4 -> T4,T0,T1,T2,T3
+N95 call.direct entity=@mkparents P0 N94.R2 N94.R3 N94.R4 N34 N55 -> T4,T0,T1,T2,T3
+N96 call.direct entity=@sibling P0 N95.R2 N95.R3 N95.R4 N36 N34 N55 N45 N9 -> T4,T0,T1,T2,T3
+N97 call.direct entity=@open_file P0 N96.R2 N96.R3 N96.R4 N36 N47 N0 N1 N48 -> T7,T0,T1,T2,T3
+N98 int.compare N97 N31 -> T5 [1]
+N99 int.zero.extend N98 -> T4
+N100 call.direct entity=@check P0 N97.R2 N97.R3 N97.R4 N99 N6 -> T4,T0,T1,T2,T3
+N101 checked.store.bits.le P0 N12 N97 N100.R3 -> T2 [8,1]
+N102 checked.store.bits.le P0 N10 N1 N101 -> T2 [4,1]
+N103 checked.store.bits.le P0 N19 N51 N102 -> T2 [8,1]
+N104 call.direct entity=@hash_begin P0 N100.R2 N103 N100.R4 N20 -> T4,T0,T1,T2,T3
+N105 call.direct entity=@status P0 N104.R2 N104.R3 N104.R4 N104 -> T4,T0,T1,T2,T3
+N106 call.direct entity=@copy P0 N105.R2 N105.R3 N105.R4 N37 N46 N11 -> T4,T0,T1,T2,T3
+N107 int.zero.extend N88 -> T7
+N108 call.direct entity=@build_header P0 N106.R2 N106.R3 N106.R4 N37 N11 N29 N107 N16 N0 -> T4,T0,T1,T2,T3
+N109 call.direct entity=@write_out P0 N108.R2 N108.R3 N108.R4 N38 N108 -> T4,T0,T1,T2,T3
+N110 call.direct entity=@write_out P0 N109.R2 N109.R3 N109.R4 N40 N88 -> T4,T0,T1,T2,T3
+N111 call.direct entity=@pad512 P0 N110.R2 N110.R3 N110.R4 N107 -> T4,T0,T1,T2,T3
+br B1(N111.R2,N111.R3,N111.R4,N0)
 B1(P4:T1,P5:T2,P6:T3,P7:T4)
-N108 checked.load.bits.le P0 N15 P5 -> T4,T2 [4,1]
-N109 int.compare P7 N108 -> T5 [3]
-cbr N109 B2(P4,N108.R1,P6) B3(P4,N108.R1,P6)
+N112 checked.load.bits.le P0 N15 P5 -> T4,T2 [4,1]
+N113 int.compare P7 N112 -> T5 [3]
+cbr N113 B2(P4,N112.R1,P6) B3(P4,N112.R1,P6)
 B2(P8:T1,P9:T2,P10:T3)
-N110 call.direct entity=@pack_entry P0 P8 P9 P10 P7 -> T4,T0,T1,T2,T3
-N111 add.wrap P7 N1 -> T4
-br B1(N110.R2,N110.R3,N110.R4,N111)
+N114 call.direct entity=@pack_entry P0 P8 P9 P10 P7 -> T4,T0,T1,T2,T3
+N115 add.wrap P7 N1 -> T4
+br B1(N114.R2,N114.R3,N114.R4,N115)
 B3(P11:T1,P12:T2,P13:T3)
-N112 call.direct entity=@write_out P0 P11 P12 P13 N38 N48 -> T4,T0,T1,T2,T3
-N113 checked.load.bits.le P0 N18 N112.R3 -> T7,T2 [8,1]
-N114 urem N113 N49 -> T7
-N115 sub.wrap N49 N114 -> T7
-N116 urem N115 N49 -> T7
-N117 int.truncate N116 -> T4
-N118 call.direct entity=@write_out P0 N112.R2 N113.R1 N112.R4 N38 N117 -> T4,T0,T1,T2,T3
-N119 call.direct entity=@hash_final P0 N118.R2 N118.R3 N118.R4 N19 N42 -> T4,T0,T1,T2,T3
-N120 call.direct entity=@status P0 N119.R2 N119.R3 N119.R4 N119 -> T4,T0,T1,T2,T3
-N121 call.foreign entity=@FlushFileBuffers N93 N120.R4 N120.R3 -> T4,T3,T2
-N122 int.compare N121 N0 -> T5 [1]
-N123 int.zero.extend N122 -> T4
-N124 call.direct entity=@check P0 N120.R2 N121.R2 N121.R1 N123 N6 -> T4,T0,T1,T2,T3
-N125 call.direct entity=@close P0 N124.R2 N124.R3 N124.R4 N93 -> T4,T0,T1,T2,T3
-N126 checked.store.bits.le P0 N12 N29 N125.R3 -> T2 [8,1]
-N127 call.direct entity=@scan P0 N125.R2 N126 N125.R4 N40 N71 -> T4,T0,T1,T2,T3
-N128 pointer.address P0 -> T7 [1]
-N129 constant 278528 -> T7
-N130 constant 163840 -> T7
-N131 add.wrap N128 N129 -> T7
-N132 add.wrap N128 N130 -> T7
-N133 call.foreign entity=@MoveFileW N131 N132 N127.R4 N127.R3 -> T4,T3,T2
-N134 int.compare N133 N0 -> T5 [1]
-cbr N134 B4(N127.R2,N133.R2,N133.R1) B5(N127.R2,N133.R2,N133.R1)
+N116 call.direct entity=@write_out P0 P11 P12 P13 N39 N49 -> T4,T0,T1,T2,T3
+N117 checked.load.bits.le P0 N19 N116.R3 -> T7,T2 [8,1]
+N118 urem N117 N50 -> T7
+N119 sub.wrap N50 N118 -> T7
+N120 urem N119 N50 -> T7
+N121 int.truncate N120 -> T4
+N122 call.direct entity=@write_out P0 N116.R2 N117.R1 N116.R4 N39 N121 -> T4,T0,T1,T2,T3
+N123 call.direct entity=@hash_final P0 N122.R2 N122.R3 N122.R4 N20 N43 -> T4,T0,T1,T2,T3
+N124 call.direct entity=@status P0 N123.R2 N123.R3 N123.R4 N123 -> T4,T0,T1,T2,T3
+N125 call.foreign entity=@FlushFileBuffers N97 N124.R4 N124.R3 -> T4,T3,T2
+N126 int.compare N125 N0 -> T5 [1]
+N127 int.zero.extend N126 -> T4
+N128 call.direct entity=@check P0 N124.R2 N125.R2 N125.R1 N127 N6 -> T4,T0,T1,T2,T3
+N129 call.direct entity=@close P0 N128.R2 N128.R3 N128.R4 N97 -> T4,T0,T1,T2,T3
+N130 checked.store.bits.le P0 N12 N30 N129.R3 -> T2 [8,1]
+N131 call.direct entity=@scan P0 N129.R2 N130 N129.R4 N41 N74 -> T4,T0,T1,T2,T3
+N132 pointer.address P0 -> T7 [1]
+N133 constant 278528 -> T7
+N134 constant 163840 -> T7
+N135 add.wrap N132 N133 -> T7
+N136 add.wrap N132 N134 -> T7
+N137 call.foreign entity=@MoveFileW N135 N136 N131.R4 N131.R3 -> T4,T3,T2
+N138 int.compare N137 N0 -> T5 [1]
+cbr N138 B4(N131.R2,N137.R2,N137.R1) B5(N131.R2,N137.R2,N137.R1)
 B4(P14:T1,P15:T2,P16:T3)
-N135 call.direct entity=@exists P0 P14 P15 P16 N33 -> T4,T0,T1,T2,T3
-N136 int.compare N135 N0 -> T5 [2]
-N137 int.zero.extend N136 -> T4
-N138 add.wrap N6 N137 -> T4
-N139 call.direct entity=@die P0 N135.R2 N135.R3 N135.R4 N138 -> T4,T0,T1,T2,T3
-br B5(N139.R2,N139.R3,N139.R4)
+N139 call.direct entity=@exists P0 P14 P15 P16 N34 -> T4,T0,T1,T2,T3
+N140 int.compare N139 N0 -> T5 [2]
+N141 int.zero.extend N140 -> T4
+N142 add.wrap N6 N141 -> T4
+N143 call.direct entity=@die P0 N139.R2 N139.R3 N139.R4 N142 -> T4,T0,T1,T2,T3
+br B5(N143.R2,N143.R3,N143.R4)
 B5(P17:T1,P18:T2,P19:T3)
-N140 checked.store.bits.le P0 N10 N0 P18 -> T2 [4,1]
-N141 checked.load.bits.le P0 N18 N140 -> T7,T2 [8,1]
-N142 checked.load.bits.le P0 N15 N141.R1 -> T4,T2 [4,1]
-N143 call.direct entity=@respond P0 P17 N142.R1 P19 N142 N141 N42 -> T4,T0,T1,T2,T3
-ret N143 P0 N143.R2 N143.R3 N143.R4
+N144 checked.store.bits.le P0 N10 N0 P18 -> T2 [4,1]
+N145 checked.load.bits.le P0 N19 N144 -> T7,T2 [8,1]
+N146 checked.load.bits.le P0 N15 N145.R1 -> T4,T2 [4,1]
+N147 call.direct entity=@respond P0 P17 N146.R1 P19 N146 N145 N43 -> T4,T0,T1,T2,T3
+ret N147 P0 N147.R2 N147.R3 N147.R4
 T0 form2 ed7f465bd391df681fba3366051d89f1cf6dbd0fa4983971d7bb14a55f889d29
 T1 form4 dfec06167c1acaa3fa45575130099694ef486573fc59ae91ef08ebb1a93aaa07
 T2 form3 2b2704e5644b2a600cc1c05f91f133f54c03637cddb3aaf658a635fff068bd0a

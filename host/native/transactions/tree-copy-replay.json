@@ -10,9 +10,9 @@
   "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
   "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
   "record": "host/native/transactions/tree-copy.batch",
-  "record_sha256": "3296b5731b68f01753d93c7f43cae204e58615a6959ce18d8a8483ce460a76b4",
+  "record_sha256": "af7872a32cbb8b986d7ec8bb10e24c8ecc282f1a5446dd10919b6e1d3ff33fa5",
   "result": "host/native/tree_copy.xax",
-  "result_sha256": "8d648474a216a9fe9ba2435d5d740eeaa98d02d984d4d1f9ddd7ad79701ff8c6",
+  "result_sha256": "8b761b4bab9629f2df6e7761259523481c916eb232813e0973d2163234431b27",
   "native_steps": [
     "edit base record candidate",
     "verify candidate diagnostic",
@@ -23,19 +23,22 @@
     0,
     0
   ],
-  "result_executable_sha256": "86f65e47755a4ca51ef420b8b22077bf26f2d6590588ed846dbfd853aa2bee2c",
-  "contract": "Locked capture with canonical manifest, single-file copy, publish by rename, checked file replacement and digest-pinned allowlist bundling; new content is staged beside the destination and own temporaries are removed on failure.",
-  "request": "BREC: 1 mode u8 (1 capture, 2 copy file, 3 publish by rename, 4 replace files, 5 bundle); 2 source or capture root; 3 destination; 4 manifest (1, 5); 5 selected relative path UTF-8, repeatable (1); 6 max entries u64 (1); 7 max bytes u64 (1, 5); 8 copy replacement, repeatable: u16le source byte length, source, destination UTF-16LE (4); 9 move replacement, same layout (4, instead of 8); with 9 exactly one of 10 expected destination SHA-256 (32 bytes) or 11 record path plus 12 field name ASCII (the record must hold exactly one \"field\":\"<64 lowercase hex>\"); 13 bundle entry, repeatable: 32-byte SHA-256, u16le name byte length, name UTF-8, source UTF-16LE (5); 14 bundle directory UTF-8, repeatable, optional (5).",
+  "result_executable_sha256": "70cbe885d1dd40d222c38599a68f251b2fb24151b9dcf948b29266f7c8402427",
+  "contract": "Locked capture with canonical manifest, single-file copy, publish by rename, checked file replacement and digest-pinned allowlist bundling with pinned whole-tree expansion; new content is staged beside the destination and own temporaries are removed on failure.",
+  "request": "BREC: 1 mode u8 (1 capture, 2 copy file, 3 publish by rename, 4 replace files, 5 bundle); 2 source or capture root; 3 destination; 4 manifest (1, 5); 5 selected relative path UTF-8, repeatable (1); 6 max entries u64 (1); 7 max bytes u64 (1, 5); 8 copy replacement, repeatable: u16le source byte length, source, destination UTF-16LE (4); 9 move replacement, same layout (4, instead of 8); with 9 exactly one of 10 expected destination SHA-256 (32 bytes) or 11 record path plus 12 field name ASCII (the record must hold exactly one \"field\":\"<64 lowercase hex>\"); 13 bundle entry, repeatable: 32-byte SHA-256, u16le name byte length, name UTF-8, source UTF-16LE (5); 14 bundle directory UTF-8, repeatable, optional (5); 15 bundle tree, repeatable, optional (5): 32-byte inventory SHA-256 (mandatory), u16le prefix byte length, prefix UTF-8, u16le inventory path byte length, inventory path UTF-16LE, source root UTF-16LE. At least one file must come from field 13 or a tree.",
   "response": "modes 1 and 5: entries u64, manifest SHA-256, status 0; other modes: status byte only. Status 1 request, 2 path/reparse/name/missing selection, 3 digest (bundle source or stale replace base), 4 changed, 5 budget, 6 host, 7 destination exists.",
   "differences": [
-    "Bundle has no tree expansion (Python 'trees' with pinned inventories): the plan must list every file and, for empty directories, field 14; directory modes are not restored.",
+    "Bundle directories from field 14 get no attributes; directories from a tree (field 15) get the read-only attribute when their inventory mode lacks write access; prefix directories get none.",
+    "Bundle tree inventories must be canonical, private and without excludes, else status 4 (Python loads JSON and checks format and excludes); the tree root must not be a drive root.",
+    "Bundle copies listed files before tree files; a tree is checked against its digest before staging, again before its files are copied and after all copying.",
     "Bundle keeps access and write times and the read-only attribute, not other copy2 metadata.",
     "Hard limits: 16384 entries (Python capture uses max_entries, 100000 in the maintenance example), 16384 request fields, 1 MiB request, 2 MiB manifest.",
     "Manifest must be absent before anything is staged; Python notices only after publishing the tree.",
     "Copy file publishes through a pending file without overwrite and leaves nothing on failure; Python writes the destination directly.",
     "Copy replacement refuses any two names of one file (Python compares paths only).",
     "expected_digest_record is read by literal field match, not by loading JSON; a field that occurs twice is refused.",
-    "Path case collisions use the Windows uppercase table, not casefold."
+    "Path case collisions use the Windows uppercase table, not casefold.",
+    "The destination digest of a move replacement (field 10, or record 11 and field 12) stays required, as Python replace_file requires it; the record form reads a digest produced earlier in a flow."
   ],
-  "tested_scope": "Wine 9.0 on Linux, not a Windows device run. 38 capture checks, 70 copy/publish/replace/bundle checks, compared with scope.capture_directory (locks stubbed), trusted.copy_replacements and bundle.bundle; 1000-file capture; 400-entry bundle; budgets; existing destinations; links; stage cleanup; a file added or removed during capture refused; a Wine-side writer was refused while capture held the file. NOT RUN: share-mode denial against a Windows writer on NTFS, a writer already holding a file before capture, read-only directory attribute (Wine ignores setting it), file symlinks and junctions, alternate data streams (not copied, as in Python), cross-volume publish, host I/O errors."
+  "tested_scope": "Wine 9.0 on Linux, not a Windows device run. 38 capture checks, 70 copy/publish/replace/bundle checks, compared with scope.capture_directory (locks stubbed), trusted.copy_replacements and bundle.bundle; 1000-file capture; 400-entry bundle; budgets; existing destinations; links; stage cleanup; a file added or removed during capture refused; a Wine-side writer was refused while capture held the file. Tree expansion (this build): all earlier checks rerun; 100 random multi-tree bundles compared with bundle.bundle (file contents, read-only bits and manifest); 65 pin, inventory, tree-change, name, collision, budget, link and cleanup cases, one with a file added while bundling; 300 mutated tree requests with no trap. NOT RUN: directory read-only attribute (Wine ignores it), share-mode denial against a Windows writer on NTFS, a writer already holding a file before capture, read-only directory attribute (Wine ignores setting it), file symlinks and junctions, alternate data streams (not copied, as in Python), cross-volume publish, host I/O errors."
 }

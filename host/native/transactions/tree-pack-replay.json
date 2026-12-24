@@ -10,10 +10,10 @@
   "base_sha256": "be94559c62ed7336258d1bd92615f98aeb9aea7cbe877481eecfbe0fafea1b1e",
   "expected_root": "948d22deaa2f41e913af6b9f4136eb4c4e65691ccba6bb6e0fe623e3ca22c0fc",
   "record": "host/native/transactions/tree-pack.batch",
-  "record_sha256": "ed2b2d3ba8c8a1c0994965b0be974787a7dd7651c2fd0ec45d77a02f0047cfdc",
+  "record_sha256": "bbb95af5b54dae1dafc7617b142b1439e6f08177623fc4630e3b5592e069e2fa",
   "result": "host/native/tree_pack.xax",
-  "result_sha256": "a2934ce84d4778d71aec0ddbed59e438515b3c6c0f7e3c8bcbb541917e0f6ad9",
-  "result_root": "84bbc2836e666e2f92b003bee0624394ed6b72ad9e1968e624770ca8ac2ab5f0",
+  "result_sha256": "6c9f89c95159174294ff7ae439e624a194f4d45dcfd3fe127f1ef0fa8a062dfd",
+  "result_root": "c2dff06bc531496fc2abe50029294af42cc2379a9867708a8f2ac83a5887a888",
   "native_steps": [
     "edit base record candidate",
     "verify candidate diagnostic",
@@ -26,7 +26,7 @@
     0,
     0
   ],
-  "result_executable_sha256": "ef926663dd60141d5bdfea6bf982c38a3df1635e217bd02dba49563dc079072c",
-  "contract": "BREC fields 1 tree root, 2 inventory path, 3 inventory SHA-256 (32 bytes), 4 destination archive, 5 maximum archive bytes (u64). Requires the tree to equal the canonical BYTE-TREE-SHA256-NFC inventory before and after, writes the same PAX tar bytes as Python 3.13 tarfile for that inventory, and publishes without overwriting. Success payload: entries u64, archive bytes u64, archive SHA-256, status 0. Limits: 65536 entries, 16 MiB inventory, 8000 UTF-16 units per relative path; a drive root is not accepted as tree root.",
-  "tested_scope": "Wine 9.0, not a Windows device run. Through uncommitted scratch Linux drivers: 12 trees byte-identical to Python pack() and extracted by Python extract() with an equal inventory (empty, long names, Unicode, size and record boundaries, 1000 random entries, a file over 5 MiB); 76 refusal, budget and request cases; 250 mutated requests. NOT RUN: files of 8 GiB or more (PAX size record), Windows reparse points and junctions, alternate data streams, host I/O failures, concurrent modification during a run."
+  "result_executable_sha256": "b1731c8b56312c8bbfc52dae11815f55368c932881330641faa5fbd712315d52",
+  "contract": "BREC fields 1 tree root, 2 inventory path, 3 inventory SHA-256 (32 bytes, optional: enforced when present; without it the single read of the inventory is hashed and compared but nothing pins it), 4 destination archive, 5 maximum archive bytes (u64). Requires the tree to equal the canonical BYTE-TREE-SHA256-NFC inventory before and after, writes the same PAX tar bytes as Python 3.13 tarfile for that inventory, and publishes without overwriting. Success payload: entries u64, archive bytes u64, archive SHA-256, status 0. Limits: 65536 entries, 16 MiB inventory, 8000 UTF-16 units per relative path; a drive root is not accepted as tree root.",
+  "tested_scope": "Wine 9.0, not a Windows device run. Through uncommitted scratch Linux drivers: 12 trees byte-identical to Python pack() and extracted by Python extract() with an equal inventory (empty, long names, Unicode, size and record boundaries, 1000 random entries, a file over 5 MiB); 76 refusal, budget and request cases; 250 mutated requests. Optional pin (this build): the same drivers rerun; 276 further checks without field 3 and with it, including byte-identical archives, tree changes, 250 mutated inventories (only the exact bytes pass) and one open of the inventory in a Wine file trace. NOT RUN: files of 8 GiB or more (PAX size record), Windows reparse points and junctions, alternate data streams, host I/O failures, concurrent modification during a run."
 }

@@ -6,6 +6,17 @@ For the current summary, read [status](STATUS.md).
 
 ## Increments, newest first
 
+### 2026-12-24: File-tree services no longer need checksums in advance
+
+The inventory checksum is now optional when verifying a tree and when packing, so one job
+can create an inventory and use it. When given, it is enforced as before. Without it, the
+inventory's own exclusion list is trusted: anyone able to change that file could hide
+files, so give the checksum whenever it is known. Bundles can also take whole trees from a
+pinned inventory. All three units rebuilt byte for byte. Under Wine 9.0, three synthetic
+trees went through inventory, pack, encrypt, decrypt, extract and compare in one job with
+no Python service. 224 file-tree checks and 12 archive seeds were rerun with no wrong
+result. Tree bundles were tested by the author only. NOT RUN: any Windows device.
+
 ### 2026-12-24: Native record services added
 
 `record_write` composes, appends and collects records with the same bytes as the Python

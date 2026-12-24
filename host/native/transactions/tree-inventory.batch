@@ -4167,76 +4167,93 @@ N5 constant 3 -> T5
 N6 constant 25088 -> T5
 N7 call.direct entity=@pathf N5 N6 N4.R1 N4.R2 N4.R3 N4.R4 N4.R5 -> T5,T0,T1,T2,T3,T4
 N8 constant 4 -> T5
-N9 constant 32 -> T5
-N10 call.direct entity=@fixed N8 N9 N7.R1 N7.R2 N7.R3 N7.R4 N7.R5 -> T5,T0,T1,T2,T3,T4
-N11 constant 25088 -> T5
-N12 call.direct entity=@mkpath N11 N7 N10.R1 N10.R2 N10.R3 N10.R4 N10.R5 -> T5,T0,T1,T2,T3,T4
-N13 call.direct entity=@noreparse N12 N12.R1 N12.R2 N12.R3 N12.R4 N12.R5 -> T0,T1,T2,T3,T4
-N14 call.direct entity=@readinv N13 N13.R1 N13.R2 N13.R3 N13.R4 -> T5,T0,T1,T2,T3,T4
+N9 call.direct entity=@find N8 N7.R1 N7.R2 N7.R3 N7.R4 N7.R5 -> T5,T0,T1,T2,T3,T4
+N10 constant 0 -> T5
+N11 int.compare N9 N10 -> T6 [2]
+cbr N11 B1(N4,N7,N9.R1,N9.R2,N9.R3,N9.R4,N9.R5) B2(N4,N7,N9.R1,N9.R2,N9.R3,N9.R4,N9.R5)
+B1(P5:T5,P6:T5,P7:T0,P8:T1,P9:T2,P10:T3,P11:T4)
+N12 constant 4 -> T5
+N13 constant 32 -> T5
+N14 call.direct entity=@fixed N12 N13 P7 P8 P9 P10 P11 -> T5,T0,T1,T2,T3,T4
+br B3(P5,P6,N14,N14.R1,N14.R2,N14.R3,N14.R4,N14.R5)
+B2(P12:T5,P13:T5,P14:T0,P15:T1,P16:T2,P17:T3,P18:T4)
 N15 constant 0 -> T5
-N16 int.compare N14 N15 -> T6 [1]
-N17 call.direct entity=@need N16 N14 N14.R1 N14.R2 N14.R3 N14.R4 N14.R5 -> T0,T1,T2,T3,T4
-N18 constant 204 -> T5
-N19 checked.load.bits.le N17 N18 N17.R2 -> T5,T2 [4,1]
-N20 call.direct entity=@shainv N19 N17 N17.R1 N19.R1 N17.R3 N17.R4 -> T0,T1,T2,T3,T4
-N21 constant 96 -> T5
-N22 constant 32 -> T5
-N23 call.direct entity=@same N21 N10 N22 N20 N20.R1 N20.R2 N20.R3 N20.R4 -> T5,T0,T1,T2,T3,T4
-N24 constant 1 -> T5
-N25 int.compare N23 N24 -> T6 [1]
-N26 constant 3 -> T5
-N27 call.direct entity=@need N25 N26 N23.R1 N23.R2 N23.R3 N23.R4 N23.R5 -> T0,T1,T2,T3,T4
-N28 call.direct entity=@findex N19 N27 N27.R1 N27.R2 N27.R3 N27.R4 -> T5,T0,T1,T2,T3,T4
-N29 constant 216 -> T5
-N30 checked.store.bits.le N28.R1 N29 N28 N28.R3 -> T2 [4,1]
-N31 constant 4128768 -> T5
-N32 constant 1044 -> T5
-N33 call.direct entity=@readlist N31 N32 N28.R1 N28.R2 N30 N28.R4 N28.R5 -> T0,T1,T2,T3,T4
-N34 constant 216 -> T5
-N35 checked.load.bits.le N33 N34 N33.R2 -> T5,T2 [4,1]
-N36 constant 2 -> T5
-N37 add.wrap N35 N36 -> T5
-N38 constant 1835008 -> T5
-N39 add.wrap N37 N38 -> T5
-N40 int.compare N37 N19 -> T6 [3]
-N41 constant 4 -> T5
-N42 call.direct entity=@need N40 N41 N33 N33.R1 N35.R1 N33.R3 N33.R4 -> T0,T1,T2,T3,T4
-N43 checked.load.bits.le N42 N39 N42.R2 -> T7,T2 [1,1]
-N44 constant 101 -> T7
-N45 int.compare N43 N44 -> T6 [1]
-cbr N45 B1(N4,N19,N10,N42,N42.R1,N43.R1,N42.R3,N42.R4) B2(N4,N19,N10,N42,N42.R1,N43.R1,N42.R3,N42.R4)
-B1(P5:T5,P6:T5,P7:T5,P8:T0,P9:T1,P10:T2,P11:T3,P12:T4)
-N46 constant 1056 -> T5
-N47 constant 1 -> T5
-N48 checked.store.bits.le P8 N46 N47 P10 -> T2 [4,1]
-N49 constant 216 -> T5
-N50 checked.load.bits.le P8 N49 N48 -> T5,T2 [4,1]
-N51 constant 21 -> T5
-N52 add.wrap N50 N51 -> T5
-N53 constant 216 -> T5
-N54 checked.store.bits.le P8 N53 N52 N50.R1 -> T2 [4,1]
-N55 constant 4136960 -> T5
-N56 constant 1048 -> T5
-N57 call.direct entity=@readlist N55 N56 P8 P9 N54 P11 P12 -> T0,T1,T2,T3,T4
-br B2(P5,P6,P7,N57,N57.R1,N57.R2,N57.R3,N57.R4)
-B2(P13:T5,P14:T5,P15:T5,P16:T0,P17:T1,P18:T2,P19:T3,P20:T4)
-N58 constant 16384 -> T5
-N59 call.direct entity=@setroot N58 P13 P16 P17 P18 P19 P20 -> T0,T1,T2,T3,T4
-N60 call.direct entity=@gen N59 N59.R1 N59.R2 N59.R3 N59.R4 -> T5,T0,T1,T2,T3,T4
-N61 constant 1032 -> T5
-N62 checked.load.bits.le N60.R1 N61 N60.R3 -> T5,T2 [4,1]
-N63 int.compare N62 P14 -> T6 [1]
-N64 constant 4 -> T5
-N65 call.direct entity=@need N63 N64 N60.R1 N60.R2 N62.R1 N60.R4 N60.R5 -> T0,T1,T2,T3,T4
-N66 constant 6291456 -> T5
-N67 constant 1835008 -> T5
-N68 call.direct entity=@same N66 N67 P14 N65 N65.R1 N65.R2 N65.R3 N65.R4 -> T5,T0,T1,T2,T3,T4
-N69 constant 1 -> T5
-N70 int.compare N68 N69 -> T6 [1]
+br B3(P12,P13,N15,P14,P15,P16,P17,P18)
+B3(P19:T5,P20:T5,P21:T5,P22:T0,P23:T1,P24:T2,P25:T3,P26:T4)
+N16 constant 25088 -> T5
+N17 call.direct entity=@mkpath N16 P20 P22 P23 P24 P25 P26 -> T5,T0,T1,T2,T3,T4
+N18 call.direct entity=@noreparse N17 N17.R1 N17.R2 N17.R3 N17.R4 N17.R5 -> T0,T1,T2,T3,T4
+N19 call.direct entity=@readinv N18 N18.R1 N18.R2 N18.R3 N18.R4 -> T5,T0,T1,T2,T3,T4
+N20 constant 0 -> T5
+N21 int.compare N19 N20 -> T6 [1]
+N22 call.direct entity=@need N21 N19 N19.R1 N19.R2 N19.R3 N19.R4 N19.R5 -> T0,T1,T2,T3,T4
+N23 constant 204 -> T5
+N24 checked.load.bits.le N22 N23 N22.R2 -> T5,T2 [4,1]
+N25 constant 0 -> T5
+N26 int.compare P21 N25 -> T6 [2]
+cbr N26 B4(N24,P21,P19,N22,N22.R1,N24.R1,N22.R3,N22.R4) B5(N24,P21,P19,N22,N22.R1,N24.R1,N22.R3,N22.R4)
+B4(P27:T5,P28:T5,P29:T5,P30:T0,P31:T1,P32:T2,P33:T3,P34:T4)
+N27 call.direct entity=@shainv P27 P30 P31 P32 P33 P34 -> T0,T1,T2,T3,T4
+N28 constant 96 -> T5
+N29 constant 32 -> T5
+N30 call.direct entity=@same N28 P28 N29 N27 N27.R1 N27.R2 N27.R3 N27.R4 -> T5,T0,T1,T2,T3,T4
+N31 constant 1 -> T5
+N32 int.compare N30 N31 -> T6 [1]
+N33 constant 3 -> T5
+N34 call.direct entity=@need N32 N33 N30.R1 N30.R2 N30.R3 N30.R4 N30.R5 -> T0,T1,T2,T3,T4
+br B5(P27,P28,P29,N34,N34.R1,N34.R2,N34.R3,N34.R4)
+B5(P35:T5,P36:T5,P37:T5,P38:T0,P39:T1,P40:T2,P41:T3,P42:T4)
+N35 call.direct entity=@findex P35 P38 P39 P40 P41 P42 -> T5,T0,T1,T2,T3,T4
+N36 constant 216 -> T5
+N37 checked.store.bits.le N35.R1 N36 N35 N35.R3 -> T2 [4,1]
+N38 constant 4128768 -> T5
+N39 constant 1044 -> T5
+N40 call.direct entity=@readlist N38 N39 N35.R1 N35.R2 N37 N35.R4 N35.R5 -> T0,T1,T2,T3,T4
+N41 constant 216 -> T5
+N42 checked.load.bits.le N40 N41 N40.R2 -> T5,T2 [4,1]
+N43 constant 2 -> T5
+N44 add.wrap N42 N43 -> T5
+N45 constant 1835008 -> T5
+N46 add.wrap N44 N45 -> T5
+N47 int.compare N44 P35 -> T6 [3]
+N48 constant 4 -> T5
+N49 call.direct entity=@need N47 N48 N40 N40.R1 N42.R1 N40.R3 N40.R4 -> T0,T1,T2,T3,T4
+N50 checked.load.bits.le N49 N46 N49.R2 -> T7,T2 [1,1]
+N51 constant 101 -> T7
+N52 int.compare N50 N51 -> T6 [1]
+cbr N52 B6(P37,P35,P36,N49,N49.R1,N50.R1,N49.R3,N49.R4) B7(P37,P35,P36,N49,N49.R1,N50.R1,N49.R3,N49.R4)
+B6(P43:T5,P44:T5,P45:T5,P46:T0,P47:T1,P48:T2,P49:T3,P50:T4)
+N53 constant 1056 -> T5
+N54 constant 1 -> T5
+N55 checked.store.bits.le P46 N53 N54 P48 -> T2 [4,1]
+N56 constant 216 -> T5
+N57 checked.load.bits.le P46 N56 N55 -> T5,T2 [4,1]
+N58 constant 21 -> T5
+N59 add.wrap N57 N58 -> T5
+N60 constant 216 -> T5
+N61 checked.store.bits.le P46 N60 N59 N57.R1 -> T2 [4,1]
+N62 constant 4136960 -> T5
+N63 constant 1048 -> T5
+N64 call.direct entity=@readlist N62 N63 P46 P47 N61 P49 P50 -> T0,T1,T2,T3,T4
+br B7(P43,P44,P45,N64,N64.R1,N64.R2,N64.R3,N64.R4)
+B7(P51:T5,P52:T5,P53:T5,P54:T0,P55:T1,P56:T2,P57:T3,P58:T4)
+N65 constant 16384 -> T5
+N66 call.direct entity=@setroot N65 P51 P54 P55 P56 P57 P58 -> T0,T1,T2,T3,T4
+N67 call.direct entity=@gen N66 N66.R1 N66.R2 N66.R3 N66.R4 -> T5,T0,T1,T2,T3,T4
+N68 constant 1032 -> T5
+N69 checked.load.bits.le N67.R1 N68 N67.R3 -> T5,T2 [4,1]
+N70 int.compare N69 P52 -> T6 [1]
 N71 constant 4 -> T5
-N72 call.direct entity=@need N70 N71 N68.R1 N68.R2 N68.R3 N68.R4 N68.R5 -> T0,T1,T2,T3,T4
-N73 call.direct entity=@reply N60 N72 N72.R1 N72.R2 N72.R3 N72.R4 -> T0,T1,T2,T3,T4
-ret N73 N73.R1 N73.R2 N73.R3 N73.R4
+N72 call.direct entity=@need N70 N71 N67.R1 N67.R2 N69.R1 N67.R4 N67.R5 -> T0,T1,T2,T3,T4
+N73 constant 6291456 -> T5
+N74 constant 1835008 -> T5
+N75 call.direct entity=@same N73 N74 P52 N72 N72.R1 N72.R2 N72.R3 N72.R4 -> T5,T0,T1,T2,T3,T4
+N76 constant 1 -> T5
+N77 int.compare N75 N76 -> T6 [1]
+N78 constant 4 -> T5
+N79 call.direct entity=@need N77 N78 N75.R1 N75.R2 N75.R3 N75.R4 N75.R5 -> T0,T1,T2,T3,T4
+N80 call.direct entity=@reply N67 N79 N79.R1 N79.R2 N79.R3 N79.R4 -> T0,T1,T2,T3,T4
+ret N80 N80.R1 N80.R2 N80.R3 N80.R4
 T0 form2 ed7f465bd391df681fba3366051d89f1cf6dbd0fa4983971d7bb14a55f889d29
 T1 form4 e9ce063c1048ad3a35e03fee6e80d0d2a085a839645965750acdd60792bd4520
 T2 form3 2b2704e5644b2a600cc1c05f91f133f54c03637cddb3aaf658a635fff068bd0a
