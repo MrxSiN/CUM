@@ -1,0 +1,38 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "host/bytehost/assembly.py assemble (27)",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/recipe-build.batch",
+  "record_sha256": "de15c68c2c9d7bd3dacf119366d93942dd3edaaeb7a8e5a20da9b3e4da2d40ee",
+  "result": "host/native/recipe_build.xax",
+  "result_sha256": "b29357b882871df47b4edc81da0261befae47303297a0af5fef5dfe83c041f88",
+  "result_root": "a6f7ac721488386ee1ec4c0626d8fb3c0b47111ec30bed6cc6636694bf714b0c",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "bab64475b0e6359f628f21c4fc0403888900772a324b17a9189b11aa8582619e",
+  "contract": "recipe_build.exe reads one BREC request on stdin. 1 worker path; 2 worker SHA-256; 3* request field (kind byte 0 + literal bytes, or 1 + file path); 4 request_bytes u64; 5 timeout in milliseconds u64; 6 max recipe bytes u64; 7 max output bytes u64; 8 destination; 9* operand buffer (index byte + path). Fields 1, 2, 4-8 required, 3 and 9 repeatable. The pinned worker's stdout is the recipe: instruction pairs (1 literal byte, 2 copy buffer, 3 require 32 bytes, 4 require a nonzero byte, 5 require canonical ULEB128) and a final zero. Payload: u64 output bytes, 32-byte SHA-256; then the status byte. Parents are created, output goes to a flushed .pending- file that is published without overwriting after the buffers are hashed again. Status 0 ok, 1 malformed request or length mismatch, 2 path/reparse, 3 worker pin, 4 operand check failed or buffer changed, 5 budget or timeout, 6 host (missing file), 7 destination exists, 8 worker refused or bad recipe.",
+  "behaviour_differences": [
+    "Request at most 65536 bytes (request fields and request_bytes); recipe at most 65536 bytes even if max_recipe_bytes is larger.",
+    "A request file is at most 1 MiB; buffer files are streamed and unbounded.",
+    "Timeout is given in milliseconds; zero means 1 ms.",
+    "Two buffer entries with the same index are refused.",
+    "The worker is started with only SystemRoot in its environment and its pin is checked on the handle before the start.",
+    "The result is the 40-byte payload, not a dictionary."
+  ],
+  "tested_scope": "Wine 9.0, not a Windows device run. Against assemble() through a scratch Linux driver that is not committed (worker processes run under the same Wine), comparing verdicts and output bytes: the four graph_add_negate stages, every opcode over 23 buffers, budgets and random recipes (848 checks with one seed, 1238 with another), 33 request refusals and 1 timeout; all passed. Random recipes use a scratch XAX echo worker. Not exercised: buffer change between the two hashes, reparse-point refusal, disk-full and other host I/O errors, publish race."
+}

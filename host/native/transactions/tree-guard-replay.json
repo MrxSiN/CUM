@@ -1,0 +1,41 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "host/bytehost/guards.py guard_tree (37), discovery.py discover (39), projection.py project (42, decision half), metadata.py directory_blob (47)",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/tree-guard.batch",
+  "record_sha256": "b0614aeaa37f4e020150c6a3f5b049ea6467bd42123eeb56b05320d7da334e24",
+  "result": "host/native/tree_guard.xax",
+  "result_sha256": "bb4072f0b6b829113a122e0043e8fd3fafb0d6583f2401dcfeb858be70b5277d",
+  "result_root": "3a7dac5bdf08844635dd44a1b6a306a307487fd5e7f88e6bb312e74b339ef7f5",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "2abcd65667bad7591e97b2c63bc2808b64c088b93f4c3e0e0c56a483c2a371db",
+  "contract": "tree_guard.exe reads one BREC request on stdin; the only output is the status byte (exit code = status). It never walks the live tree except in mode 4: the entry list comes from a canonical tree inventory record (format BYTE-TREE-SHA256-NFC or BYTE-TREE-PUBLIC-GIT) written by the tree_inventory unit and bound by a SHA-256 pin (field 3, status 3 on mismatch). Callers compose tree_inventory verify before and after. Field 1 mode: 1 guard_tree, 2 discover, 3 project selection, 4 directory_blob. Fields: 2 inventory path, 3 its pin, 4 worker path, 5 worker pin, 6/7 policy worker path and pin (mode 2), 8 input capacity u64, 9 output capacity u64 (at most 65536 used), 10 worker timeout in milliseconds u64, 11 policy timeout (mode 2), 12* disposition (byte, UTF-8 path), 13 review fact byte, 14* per-entry review (byte, UTF-8 path), 15 report path (required for modes 2 and 3, optional for mode 1), 16/17 discovery record and pin (mode 3), 18 max file bytes u64 and 19 root path (mode 4). Mode 1 sends each entry path to the predicate worker framed as two zero state bytes, (1,byte) pairs, 0, and requires the response to be the 3 bytes state, state, 0; the report is canonical JSON {entries:[{path,status:PASS,wall_seconds}],format:OPAQUE-TREE-PREDICATE}. Mode 2 sends the same framed path to the classifier (body one byte), looks up disposition and review, sends the four raw bytes (class, disposition, review, 1 file or 2 directory) to the policy worker, requires stdout 01, and writes the canonical BF-PROJECT-DISCOVERY record (each entry plus classification_byte, disposition_byte, review_byte, approval_byte). Mode 3 checks that the discovery record minus its four byte keys equals the scope inventory entry by entry, sends the two raw bytes (approval, disposition) to the decision worker (response 0000 or 0100), requires every included entry's parents to be included earlier, and writes {format:BF-PROJECTION-SELECTION,included:[{path,type}]}; copying files and verifying the source and staged trees are done by the tree_copy and tree_inventory units. Mode 4 runs the worker with empty stdin, parses the DIRBLOB descriptor, applies the leaf-name rules, validates every existing target in the root and every inventory directory before writing, then replaces each target through a flushed pending file in the same directory, and clears the read-only attribute on every inventory entry. Status 0 ok, 1 malformed request, 2 path or reparse, 3 pin mismatch, 4 inventory, discovery or content mismatch, 5 budget or timeout, 6 host failure, 7 report exists, 8 worker refused or malformed response.",
+  "behaviour_differences": [
+    "The tree is not enumerated here: guard_tree, discover and project use the pinned inventory record instead of calling inventory() on the live tree. A tree that changed after the record was made is not noticed by this unit; the caller composes tree_inventory verify. Mode 4 does check that every inventory entry exists with its recorded type before the first write (status 4).",
+    "project is split: this unit performs the decision half and writes a selection record (a new format with no Python counterpart). Staging copies, restoring directory modes, verify_tree before and after, and publishing the public inventory belong to tree_copy and tree_inventory.",
+    "Inventory and discovery records must be at most 1 MiB and 32768 JSON values, and must carry a known format string; the Python functions accept any size and do not check the format of a discovery file.",
+    "Worker input is limited to 65535 bytes and worker output to 65536 bytes even if the declared capacities are larger; the launcher option is not supported.",
+    "Timeouts are milliseconds; zero means an immediate timeout (status 5), where Python accepted timeout 0 and ran the worker.",
+    "Metadata comparison in mode 3 is type exact (1, 1.0 and true differ); Python treats them as equal. approval_byte and disposition_byte must be JSON integers 0..255; Python also accepted true and false.",
+    "A repeated disposition or review path for a used entry is refused (status 1); report floats are wall time with millisecond resolution (for example 0.016) rather than Python's full precision value; the report must be absent before any worker runs.",
+    "Mode 4: existing targets larger than 1 MiB are refused (status 5) even if max_file_bytes is larger; all targets are validated before the first write, where Python could fail after writing some directories; inventory entries named with a backslash or unusable on Windows are refused; NFC is decided by the Windows normalization tables, Python uses its own Unicode version; executable_paths is not needed because the Windows chmod only toggles the read-only attribute.",
+    "No stdin is passed to the mode 4 worker (an empty pipe); stderr of workers is discarded; workers get only SystemRoot in their environment."
+  ],
+  "tested_scope": "Wine 9.0, not a Windows device run. Against guard_tree, discover, project and directory_blob through a scratch Linux driver that is not committed (the same workers run under Wine for both sides), comparing verdicts, status, report bytes (wall seconds normalised), selected entries and resulting trees: guard 79, discover 100, project selection 174, leaf-name rules against relative_name 463 (probe build), directory_blob 159, per run; two seeds, all passed. Workers used: path_policy, discovery, scope_policy, project, git_attributes and a scratch echo and response-file worker. Not exercised: reparse-point refusal (Wine follows Unix links), disk-full and other host I/O errors, failure between two directory rewrites, trees above the 1 MiB inventory limit, Windows normalization differences from Python for rare code points."
+}

@@ -6,6 +6,18 @@ For the current summary, read [status](STATUS.md).
 
 ## Increments, newest first
 
+### 2026-12-24: Native tree policy and recipe services added
+
+`tree_guard` checks every path of an inventory, records discovery decisions, selects the
+public files and appends text to a file in each folder. `recipe_build` assembles a file
+from a worker's recipe. Both rebuilt from their records byte for byte. An independent
+driver compared them with the Python functions, using the real native workers, on 90
+random cases under Wine 9.0: guard, discovery, selection, folder text and recipes all
+agreed. Only 6 of the 90 random recipes were accepted ones, so accepted recipes rest mainly
+on the author's own tests. `tree_guard` reads a pinned inventory and does not look at the
+live folder in its first three modes; a job must verify the inventory before and after.
+NOT RUN: any Windows device.
+
 ### 2026-12-24: Native Git capture; Git audit reads discovery reports
 
 `git_capture` exports chosen paths of one exact commit with its inventory and provenance.
