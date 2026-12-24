@@ -1,0 +1,30 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "src/machines/bf_layout.bf",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/bf-layout.batch",
+  "record_sha256": "4499447c52e75c7597d9ced70d5f7fc8417ad2b47ad9a03f5f46ff20a5c8eec0",
+  "result": "host/native/bf_layout.xax",
+  "result_sha256": "0da284d61a6b017fc119f2a1c1ec028a2349d6b78fdc80f77742fabddeafdcc0",
+  "result_root": "0a5c2ca3abb7373cee1ada7b00cd38a1a8a18055516ea852e79d121700fdcfa8",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "1978f2f9d9595528e27d6641fdca9746ef7140acf66022b9686203ae6d73d760",
+  "contract": "Restricted BF layout byte kernel: one 26-byte event request in, b2 plus strided-layout output, push, pop, counter effects, the 16 opaque bytes unchanged and a status byte out; truncated requests answer status fa.",
+  "parity": "13403 complete records identical to the legacy BF; run under Wine 9.0, not a Windows device run"
+}

@@ -1,0 +1,390 @@
+{
+  "format": "NATIVE-CORE-PARITY",
+  "date": "2026-12-24",
+  "status": "PASS within scope",
+  "environment": "Linux container, Wine 9.0. Not a Windows device run.",
+  "compiler": {
+    "name": "xaxc Linux seed, ledger 0059",
+    "xax_commit": "e1920f9b5898ff4da6e574c735a54e2585ae8ee9",
+    "sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca"
+  },
+  "rebuild": {
+    "records_replayed": 62,
+    "identical_to_committed_store_and_recorded_executable": 61,
+    "superseded": "fixed-machine-replay.json: its own result reproduces, but fixed-machine-state-replay.json now supplies the committed store",
+    "not_replayed_non_batch": [
+      "byte-framer",
+      "trusted-byte-runner",
+      "trusted-byte-runner-arguments"
+    ]
+  },
+  "case_files": {
+    "adapters": {
+      "cases_sha256": "fdbe8ae74e739ff6f8a5b766b094d54753105f0456eed4f68286628645e56d26",
+      "passed": 257,
+      "failed": 0
+    },
+    "annotated_filter": {
+      "cases_sha256": "dd01b9be6630aac36176f418fa88dab4412f1f03c7c133f15a5b60b853639637",
+      "passed": 428,
+      "failed": 0
+    },
+    "annotated_flow": {
+      "cases_sha256": "6ef5cf56a0175eaf9eab3bf8ddd6e084e64c9a41a8461ab0255b9096f304a44f",
+      "passed": 123,
+      "failed": 0
+    },
+    "bf_layout": {
+      "cases_sha256": "4709adf1ab4ab30ebb8d7bfdb4e8ac0adfa95a094902ca2ddf1f32b9a3d61bc2",
+      "passed": 170,
+      "failed": 0
+    },
+    "bf_reference": {
+      "cases_sha256": "fc7b76d791aaef81f207a1885e70a4e459e2c77efd2f4b1a4a720af1c9a4d81f",
+      "passed": 58,
+      "failed": 0
+    },
+    "bf_share": {
+      "cases_sha256": "1108fc201a6d637e7d14de36c5e7981a4add31a6a1f9a96011b705c1c23483df",
+      "passed": 155,
+      "failed": 0
+    },
+    "bf_share_close": {
+      "cases_sha256": "f2d99d52b5c5323b847a0980191ce9db5abffd6ef8c8905ff284cd6f97e68629",
+      "passed": 78,
+      "failed": 0
+    },
+    "bf_share_finish": {
+      "cases_sha256": "895d5f4abc371b70fbf33ffc61b2f33ef3758ebc2a6e89fcc3df3317164c6b6a",
+      "passed": 78,
+      "failed": 0
+    },
+    "bf_share_input": {
+      "cases_sha256": "5a1f0c0413a8f514e550bc364788f534aceca171fa0bc03881106201fe7b253b",
+      "passed": 80,
+      "failed": 0
+    },
+    "bf_share_open": {
+      "cases_sha256": "d55071401670356101d91d7489c3801973f2476d7b3db9225860b49e036b9e6d",
+      "passed": 81,
+      "failed": 0
+    },
+    "bf_share_output": {
+      "cases_sha256": "34bdfcc826d83e0fee2e4d1e743d9c42add401e122d9b471f265b5945140825a",
+      "passed": 82,
+      "failed": 0
+    },
+    "bf_share_start": {
+      "cases_sha256": "20a5f455f88addab91a63e4ecf990adf0c5891b52aa43ea17bbf5f5802f426bc",
+      "passed": 75,
+      "failed": 0
+    },
+    "bf_share_tape": {
+      "cases_sha256": "d4f00531dc17468d27af7dbce8fe788422151d8649008f67574144b4b47afeee",
+      "passed": 167,
+      "failed": 0
+    },
+    "bf_virtualize": {
+      "cases_sha256": "44cef0a37b36a5a3338862da3cd40da6e3ee80717251e2d1084ff55b78f0d919",
+      "passed": 114,
+      "failed": 0
+    },
+    "budget_flow": {
+      "cases_sha256": "8331c4c07b1958a150aada2278b87e71c36003355a3795f3aafe168f989c3126",
+      "passed": 300,
+      "failed": 0
+    },
+    "budget_policy": {
+      "cases_sha256": "41da5fca5b0806fce9147bcd99ce6d1f4ac171b19f2ca0e532b8e36d35ab3c95",
+      "passed": 258,
+      "failed": 0
+    },
+    "byte_framer": {
+      "cases_sha256": "cec7de602d51fc79bd7642e722319ec267abe4870bf65ad036bac49ad1d37be0",
+      "passed": 22,
+      "failed": 0
+    },
+    "clean_recovery": {
+      "cases_sha256": "628ad44aed368ac7d648485d3fac14a7cbffda31b1d2d59d61e7074cb7b2bf3f",
+      "passed": 123,
+      "failed": 0
+    },
+    "command": {
+      "cases_sha256": "047f5dec4900a20ab7215808050f662c46b885707f927de4276d2e3fcdcf7a55",
+      "passed": 320,
+      "failed": 0
+    },
+    "cum": {
+      "cases_sha256": "ea5af11805b0e3f0c42938313f4792b3db1e40193d190475401ae1ed996dffac",
+      "passed": 124,
+      "failed": 0
+    },
+    "discovery": {
+      "cases_sha256": "3a4a12d36b62b2878b8a491a16719c2285b53e9187d1399a28d8d222805376fb",
+      "passed": 231,
+      "failed": 0
+    },
+    "echo": {
+      "cases_sha256": "ebc1ac025475991a96ca042b1b8c70a8ba48e5a185729791bf7117649c95098f",
+      "passed": 109,
+      "failed": 0
+    },
+    "filter": {
+      "cases_sha256": "f22d44731db83e8b8fd49dd608d96cbeff96bb1842146f09b0ccc66563d22f00",
+      "passed": 109,
+      "failed": 0
+    },
+    "fixed_machine": {
+      "cases_sha256": "fca498e2561ae058c17ba896811b09fec377cde9520f3435bb7b9b52ba44387d",
+      "passed": 33,
+      "failed": 0
+    },
+    "fixed_worker": {
+      "cases_sha256": "fbcb2d5ebaa1ec64b3bf1322e5dd7fd94b8f848e78dde6c6df7ebf5abc7e6469",
+      "passed": 111,
+      "failed": 0
+    },
+    "gates": {
+      "cases_sha256": "70eb2efbecf0d525dfc960d255da459be85724eb1884f59613ebab43a769e3cb",
+      "passed": 68,
+      "failed": 0
+    },
+    "git_attributes": {
+      "cases_sha256": "effde1ceda1a62a1adaf1b61a96cbc0308f67f09e300d4f9e7e64b3704570b53",
+      "passed": 2,
+      "failed": 0
+    },
+    "graph_add_negate": {
+      "cases_sha256": "2cc71d0fcdd1f153ad3bd97a10485c9e45524a1ba55911fbfa43edd9456784f8",
+      "passed": 310,
+      "failed": 0
+    },
+    "graph_flow": {
+      "cases_sha256": "f32f72d05f9ce2751f21dbe80ab530932fd832556ac5937ac8c38e63c050ef97",
+      "passed": 123,
+      "failed": 0
+    },
+    "hex_codec": {
+      "cases_sha256": "cde7b451c7de3d004abd8e1e47ea9eefe6adc17abd3e5a2694566c2df93ba58f",
+      "passed": 24,
+      "failed": 0
+    },
+    "identity_flow": {
+      "cases_sha256": "1cd6fcc9298b679c830133ce6926d9b3cda3d52a9d37f1cdf45cac122ecdffc2",
+      "passed": 127,
+      "failed": 0
+    },
+    "java_emit": {
+      "cases_sha256": "3f216b7de417f4c33b47b206566dc6bd040c17504f8fb15e666d1ce0f2e427d0",
+      "passed": 63,
+      "failed": 0
+    },
+    "java_int_module": {
+      "cases_sha256": "cd2e9d820040b7cc4b20b3a43b005b6b17924c4b5e43c646bc0db42f65ff22c8",
+      "passed": 115,
+      "failed": 0
+    },
+    "java_match_0": {
+      "cases_sha256": "33b87e10b50b3eee60f8c33198a9e2d55955b0a25d6880073422f545e571a5b8",
+      "passed": 120,
+      "failed": 0
+    },
+    "java_match_1": {
+      "cases_sha256": "6bd18123d9fd6597bb088f4007ed1ddaaaaf2421cb76439bb5c0e00361c5fcb7",
+      "passed": 122,
+      "failed": 0
+    },
+    "java_match_2": {
+      "cases_sha256": "9d11efa4b34b3f59d04aba4aaf2ed079495995d7d989c63662e535e25b2826eb",
+      "passed": 120,
+      "failed": 0
+    },
+    "java_match_3": {
+      "cases_sha256": "733e5683468ffa0f81b1ae51cd0485457588eb8772d6d04ef692cf56aa1b8b8f",
+      "passed": 140,
+      "failed": 0
+    },
+    "java_match_4": {
+      "cases_sha256": "f1116ca310088069b0cc08369a78e373b5c599b497660fcde9c15f72a4f25c20",
+      "passed": 93,
+      "failed": 0
+    },
+    "kotlin_emit": {
+      "cases_sha256": "eeab28b2d9b967d09f6b6c80244a66b815161a2083ac4deced26bd26f9ce4fec",
+      "passed": 31,
+      "failed": 0
+    },
+    "kotlin_int_module": {
+      "cases_sha256": "452ebde00f4bb0c3e6b260bf93d46ed8daecca20ae963431c1f10775ed751495",
+      "passed": 147,
+      "failed": 0
+    },
+    "kotlin_match_0": {
+      "cases_sha256": "5fa1ddd95a86323c157749442b8e04d7440c6de59956ca743eceea7251919798",
+      "passed": 123,
+      "failed": 0
+    },
+    "kotlin_match_1": {
+      "cases_sha256": "db321d7cb9e47c017e71686129ac21e123b51d23a8e31bad2126dc8344db976e",
+      "passed": 141,
+      "failed": 0
+    },
+    "kotlin_match_2": {
+      "cases_sha256": "ddddb88872689e546167803a6764aa735fb5a0fceed18cad593e5ffb258c1d95",
+      "passed": 161,
+      "failed": 0
+    },
+    "kotlin_match_3": {
+      "cases_sha256": "89eb05c93add12321e2a3d93af5ac6b1e1309bfbb094887f4053c8b71d81fafa",
+      "passed": 142,
+      "failed": 0
+    },
+    "kotlin_match_4": {
+      "cases_sha256": "00f5bb1826a6d5c4518d5725f1144a021b0b7b678a5fa4955d7f4d4b6bbbb185",
+      "passed": 83,
+      "failed": 0
+    },
+    "leak_policy": {
+      "cases_sha256": "876b4b1fbb88efeb636f63b2df38f2762af54b00f0f893a217cef81113c652e6",
+      "passed": 12,
+      "failed": 0
+    },
+    "maintenance": {
+      "cases_sha256": "0dfc5f31da107494801e824af8b0882e298bb317318b27839ea65406f246bb4f",
+      "passed": 123,
+      "failed": 0
+    },
+    "path_policy": {
+      "cases_sha256": "038c784b58c842a770f4357fd421770887c9724046789260146a3c158d6a7f36",
+      "passed": 229,
+      "failed": 0
+    },
+    "pq_identity_flow": {
+      "cases_sha256": "ce3759b7c9ca8245e3f0f3972c3518448c23f79a8666e0e4a7ca3683884b198d",
+      "passed": 127,
+      "failed": 0
+    },
+    "presentation": {
+      "cases_sha256": "40cb1d014889591ad67e9d9f84ea229c45e37f557c4b8efe076075a0955d9f03",
+      "passed": 379,
+      "failed": 0
+    },
+    "presentation_flow": {
+      "cases_sha256": "6b56004c421f88ce2d5f0ef3f9bf37f5b9a26ceb14ef0270c86bcbb4fa74dcb4",
+      "passed": 123,
+      "failed": 0
+    },
+    "private_select": {
+      "cases_sha256": "b4c0782c1dcba16ca910c4a3038897f0160ed3693c9f54a7e6dc58cb981bf152",
+      "passed": 123,
+      "failed": 0
+    },
+    "program_semantics": {
+      "cases_sha256": "d281453af93a8b1e63fd26e7cbf10b141c8064a37ae67b14181b06ee527b25d3",
+      "passed": 256,
+      "failed": 0
+    },
+    "project": {
+      "cases_sha256": "dbeef562032242b78f6d72ce925a021ec3d408d182e61a964944ea4c78f80355",
+      "passed": 123,
+      "failed": 0
+    },
+    "project_recovery": {
+      "cases_sha256": "c923c59e6924cd8943cb00cf102208c03540cf61cc2490518f0d1a1e29fa3d0b",
+      "passed": 127,
+      "failed": 0
+    },
+    "resistance_policy": {
+      "cases_sha256": "74fda1dfd00e1e2f6b10361e7e7892edcca900f00b8daf1d4dda05bb24238805",
+      "passed": 645,
+      "failed": 0
+    },
+    "routes": {
+      "cases_sha256": "29a0179973ed420260c277b8c092ebe23ae21f52976ec4009183e0ed25b1d8b6",
+      "passed": 123,
+      "failed": 0
+    },
+    "scope_policy": {
+      "cases_sha256": "c7636787ae9cbcb4cbf1f55a234d76e64760c9619df864e33e1ea0ac20ecaca3",
+      "passed": 305,
+      "failed": 0
+    },
+    "scoped_clean_recovery": {
+      "cases_sha256": "5ba027121daee6607da677f959e574cad6fbd7d917fd57f6931b88ee2a52d608",
+      "passed": 123,
+      "failed": 0
+    },
+    "snapshot": {
+      "cases_sha256": "9deda1ed4f12e7a5673408136542d702a96294b3a1cefc659ee332bf03d9326e",
+      "passed": 257,
+      "failed": 0
+    },
+    "transform": {
+      "cases_sha256": "3a691a6309fdce84aa42459ed8f78ed6c0949f60166d53060bba3edf75777553",
+      "passed": 385,
+      "failed": 0
+    },
+    "windows_args": {
+      "cases_sha256": "523df204eb62537a5db96b794b91dcd363ee2abb2c1873c3b638fb88952bc763",
+      "passed": 32,
+      "failed": 0
+    },
+    "worker_response": {
+      "cases_sha256": "a0546b388af93305179d4bbb2f3b2ab2d35ebdb2ee04bd5e80d4ee9d472108cf",
+      "passed": 21,
+      "failed": 0
+    }
+  },
+  "total_passed": 9454,
+  "total_failed": 0,
+  "parity_against_replaced_programs": {
+    "non_kernel_units": 35,
+    "kernels": 24,
+    "result": "No complete record differs. Refusals may carry another nonzero status or omit partial output. Incomplete or malformed records that the originals could accept, because they read missing input as zero, are refused."
+  },
+  "defects_found": [
+    {
+      "unit": "fixed_machine",
+      "defect": "earlier native rewrite read 22 of 26 request bytes and wrote zeros for the last state bytes",
+      "state": "fixed"
+    },
+    {
+      "unit": "kotlin_int_module",
+      "defect": "new rewrite accepted parser state 81, which the original refuses",
+      "state": "fixed before retirement"
+    },
+    {
+      "unit": "bf_share_tape / bf_share_finish",
+      "defect": "multi-cell chain always ends in refusal status 1; inherited from the Brainfuck original",
+      "state": "open"
+    }
+  ],
+  "authoring_note": "Stores were made only with xaxc edit batches. Some batch text was assembled or renumbered with temporary text-editing scripts outside the repository.",
+  "python_suite": {
+    "platform": "Linux",
+    "modules_ok": 27,
+    "modules_failed": [
+      "test_build",
+      "test_machine_host",
+      "test_trusted_inputs"
+    ],
+    "note": "The same three modules failed with the same reparse-point refusals before this change. Opt-in native, crypto and VM tests were skipped."
+  },
+  "retired": {
+    "brainfuck": 59,
+    "python": [
+      "tests/machine_reference.py",
+      "tests/test_core.py",
+      "tests/test_draft_adapters.py",
+      "tests/test_policies.py",
+      "tests/test_presentation.py"
+    ]
+  },
+  "not_run": [
+    "any Windows device run",
+    "case-runner per-case timeout",
+    "recovery, signing and full prepare with the native units",
+    "trusted_byte_runner regression cases",
+    "application performance"
+  ]
+}

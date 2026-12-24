@@ -19,7 +19,7 @@ require independently approved private non-reparse paths and executable pinning.
 Those preconditions are not implemented by a source-language parser. See
 [process contract](NATIVE_PROCESS_RUNNER.md).
 
-`src/windows_args.bf` serializes UTF-16 argument data. NRQ2 in the native runner
+`host/native/windows_args.xax` serializes UTF-16 argument data. NRQ2 in the native runner
 appends the already accepted segment to the separate approved executable path.
 The host does not parse a source language or choose a transformation. Serialized
 argument input is trusted caller data, not a new unrestricted tool-launch right;
@@ -28,16 +28,16 @@ See [argument contract](NATIVE_ARGUMENTS.md).
 
 | Decision/service | Owner |
 |---|---|
-| Command plan and release ordering | `src/cum.bf` |
+| Command plan and release ordering | `host/native/cum.xax` |
 | Profile selection and pass order | BF planners, routes, policies and machine kernels |
 | Source-byte recognition and eligibility | BF workers, machine kernels and graph recipe |
-| Whole-line annotated-BF recognition and line state | `src/annotated_filter.bf` |
-| Explicit annotation filtering/layout/presentation order | `src/annotated_flow.bf` |
+| Whole-line annotated-BF recognition and line state | `host/native/annotated_filter.xax` |
+| Explicit annotation filtering/layout/presentation order | `host/native/annotated_flow.xax` |
 | All protected instruction/source emission | BF workers, machine kernels and graph recipe |
 | Meaning of the two worker-state bytes | BF worker |
-| Every mandatory-evidence acceptance decision | `src/gates.bf` |
-| Profile-specific reconstruction-evidence admission | `src/resistance_policy.bf` |
-| Supported language admission | `src/adapters.bf` |
+| Every mandatory-evidence acceptance decision | `host/native/gates.xax` |
+| Profile-specific reconstruction-evidence admission | `host/native/resistance_policy.xax` |
+| Supported language admission | `host/native/adapters.xax` |
 | Path validation, bytes, trees, atomic storage | Generic host |
 | Physical record completeness and process transport | Generic host |
 | Opaque checkpoint authentication and storage offsets | Generic host |
@@ -67,7 +67,7 @@ Pin and inspect verifiers, and retain their actual reports independently.
 
 ## Repeatable ownership check
 
-1. Build `echo.bf`, `transform.bf` and `tests/workers/fixed.bf` natively.
+1. Build `echo.xax`, `transform.xax` and `fixed_worker.xax` from `host/native/` natively.
 2. Run the exact same generic exchange/map host with each pinned component.
 3. With fixed BF, every request returns only `FIXED`, plus the declared trailer.
    No source-dependent camouflage may appear in the host output.
@@ -89,13 +89,11 @@ separate.
 
 ## Application source audit notes
 
-The implementation `.bf` files under `src/` contain only the eight executable BF
-characters and formatting whitespace. Delivered fixture comments are emitted data
-from `presentation.bf`, with command-free `# ` headers. Annotated input first uses
-the explicit BF filter so comment punctuation does not become instructions.
-There is no committed foreign-language generator for the BF implementation.
-Source files were placed by editing tools, like other source files; those tools
-are not runtime dependencies. The generic reference interpreter lives in tests.
+CUM's decision and transformation programs are canonical XAX stores under
+`host/native/`, each made by a recorded transaction. Delivered fixture comments are emitted data
+from `presentation.xax`, with command-free `# ` headers. Annotated input first uses
+the explicit filter so comment punctuation does not become instructions.
+There is no committed foreign-language generator for them. The generic reference interpreter lives in tests.
 
 The host is Python and uses platform services. Calling CUM or its dependency
 pipeline entirely foreign-language-free would be false.
@@ -105,8 +103,8 @@ The XAX query provider invokes the existing pinned SDK for explicit observations
 Its legacy Python inspection dependency is declared; it does not author CUM
 mutations or compile protected graphs. Exact Git bytes/modes/object enumeration
 are generic host services; private selection/rejection remain BF. Clean recovery
-ordering is `clean_recovery.bf`; backup/distribution/publication are
-`maintenance.bf`. No BBC/XAX implementation was edited for this draft.
+ordering is `clean_recovery.xax`; backup/distribution/publication are
+`maintenance.xax`. No BBC/XAX implementation was edited for this draft.
 
 The scoped recovery order also belongs to scoped_clean_recovery.bf. The optional
 host/tools/StandardCms.java wrapper supplies generic standards-library encryption;

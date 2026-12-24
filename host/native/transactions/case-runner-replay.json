@@ -1,0 +1,32 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "PASS",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": null,
+  "compiler": "XAX Linux seed (ledger 0059, commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/trusted_byte_runner.xax",
+  "base_sha256": "be94559c62ed7336258d1bd92615f98aeb9aea7cbe877481eecfbe0fafea1b1e",
+  "expected_root": "948d22deaa2f41e913af6b9f4136eb4c4e65691ccba6bb6e0fe623e3ca22c0fc",
+  "record": "host/native/transactions/case-runner.batch",
+  "record_sha256": "382b6bf4e7e6742f5590d4d2a64f14c4bc7fdb28acfc2813250ceb2042dc02c1",
+  "result": "host/native/case_runner.xax",
+  "result_sha256": "7f01fdcc2c1d3bee57db982d40fbf7f23334d5d72c1d79a3b77f02755e315cb5",
+  "result_root": "305f51e6afa06990b090d669c787f2c18c8503621f2eb0cad1429cbc7d31f10a",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "resolve candidate snapshot",
+    "build snapshot executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "3047c2b4bb144a6a744283b874cf9bf8e0814a2e38c1ef2817bfffc12a550cd3",
+  "contract": "Reads a CUMCASES1 file on stdin (docs/migration/PLAN.md H11), starts each named program with the case input, compares exact stdout and exit code, prints PASS/FAIL counts; exit 0 only when every case passed and there was at least one. Case bytes are capped at 131136; a case has 60 seconds.",
+  "tested_scope": "Wine 9.0, not a Windows device; the per-case timeout path was NOT RUN"
+}

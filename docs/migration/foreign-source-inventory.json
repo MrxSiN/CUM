@@ -1,10 +1,10 @@
 {
   "format": "BF-XAX-MIGRATION-INVENTORY",
-  "date": "2026-11-01",
+  "date": "2026-12-24",
   "status": "PARTIAL",
-  "policy": "Brainfuck first; canonical XAX for unavailable BF capabilities",
+  "policy": "Canonical XAX only",
   "scope": "All tracked owned implementation, providers, tests, fixtures and executable scripts",
-  "foreign_file_count": 94,
+  "foreign_file_count": 89,
   "replacement_draft": "docs/migration/PLAN.md",
   "entries": [
     {
@@ -380,11 +380,12 @@
     {
       "path": "tests/machine_reference.py",
       "language": ".py",
-      "source_written": false,
-      "compiled": false,
-      "executed": false,
-      "tested": false,
-      "retired": false
+      "source_written": true,
+      "compiled": true,
+      "executed": true,
+      "tested": true,
+      "retired": true,
+      "replacement": "host/native/case_runner.xax with tests/cases/"
     },
     {
       "path": "tests/native_checks.py",
@@ -506,11 +507,12 @@
     {
       "path": "tests/test_core.py",
       "language": ".py",
-      "source_written": false,
-      "compiled": false,
-      "executed": false,
-      "tested": false,
-      "retired": false
+      "source_written": true,
+      "compiled": true,
+      "executed": true,
+      "tested": true,
+      "retired": true,
+      "replacement": "host/native/case_runner.xax with tests/cases/"
     },
     {
       "path": "tests/test_crypto.py",
@@ -524,11 +526,12 @@
     {
       "path": "tests/test_draft_adapters.py",
       "language": ".py",
-      "source_written": false,
-      "compiled": false,
-      "executed": false,
-      "tested": false,
-      "retired": false
+      "source_written": true,
+      "compiled": true,
+      "executed": true,
+      "tested": true,
+      "retired": true,
+      "replacement": "host/native/case_runner.xax with tests/cases/"
     },
     {
       "path": "tests/test_git_transport.py",
@@ -605,11 +608,12 @@
     {
       "path": "tests/test_policies.py",
       "language": ".py",
-      "source_written": false,
-      "compiled": false,
-      "executed": false,
-      "tested": false,
-      "retired": false
+      "source_written": true,
+      "compiled": true,
+      "executed": true,
+      "tested": true,
+      "retired": true,
+      "replacement": "host/native/case_runner.xax with tests/cases/"
     },
     {
       "path": "tests/test_pq_cms.py",
@@ -650,11 +654,12 @@
     {
       "path": "tests/test_presentation.py",
       "language": ".py",
-      "source_written": false,
-      "compiled": false,
-      "executed": false,
-      "tested": false,
-      "retired": false
+      "source_written": true,
+      "compiled": true,
+      "executed": true,
+      "tested": true,
+      "retired": true,
+      "replacement": "host/native/case_runner.xax with tests/cases/"
     },
     {
       "path": "tests/test_process.py",
@@ -857,11 +862,12 @@
   ],
   "replacement_units": [
     {
-      "source": "src/hex_codec.bf",
+      "source": "host/native/hex_codec.xax",
       "source_written": true,
-      "compiled": "O1",
+      "compiled": true,
       "native_cases_passed": 24,
-      "legacy_integration": false
+      "legacy_integration": false,
+      "retired_source": "src/hex_codec.bf"
     },
     {
       "source": "host/native/byte_framer.xax",
@@ -884,12 +890,13 @@
       "scope": "Partial response acceptance replacement only"
     },
     {
-      "source": "src/machines/bf_share_tape.bf",
+      "source": "host/native/bf_share_tape.xax",
       "source_written": true,
-      "compiled": "O1",
+      "compiled": true,
       "native_cases_passed": 24,
       "legacy_integration": false,
-      "scope": "Protocol only; complete transformation unverified"
+      "scope": "Protocol only; complete transformation unverified",
+      "retired_source": "src/machines/bf_share_tape.bf"
     },
     {
       "source": "host/native/trusted_byte_runner.xax",
@@ -906,14 +913,15 @@
       "argument_evidence": "evidence/native-arguments-2026-11-01.json"
     },
     {
-      "source": "src/windows_args.bf",
+      "source": "host/native/windows_args.xax",
       "source_written": true,
-      "compiled": "O1",
+      "compiled": true,
       "executed": true,
       "native_cases_passed": 32,
       "independent_crt_roundtrips": 19,
       "legacy_integration": false,
-      "scope": "Generic UTF-16 argument serialization; not whole-file process.py parity"
+      "scope": "Generic UTF-16 argument serialization; not whole-file process.py parity",
+      "retired_source": "src/windows_args.bf"
     }
   ],
   "ignored_foreign_audit": {
@@ -924,5 +932,13 @@
     "one_time_authoring_generator_retired": 1,
     "unclassified_unretired": 454,
     "details": "Private; no blanket owner/external classification"
+  },
+  "retired_foreign_file_count": 5,
+  "brainfuck": {
+    "cum_owned_programs": 59,
+    "retired": 59,
+    "remaining": 0,
+    "replacements": "host/native/transactions/*-replay.json, field \"replaces\"",
+    "fixture_programs": "tests/fixtures/ (protected-input data)"
   }
 }

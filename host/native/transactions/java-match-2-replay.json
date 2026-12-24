@@ -1,0 +1,22 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "src/machines/java_match_2.bf",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/java-match-2.batch",
+  "record_sha256": "8ed421b95313cd6ae7994dcc0bf2d853f5b3d58241fc0da029b95d8d1d52d8e9",
+  "result": "host/native/java_match_2.xax",
+  "result_sha256": "90893c9b4933f421b629b06d026b2bc3ea299f3cd2399bab5877ddfbde81153e",
+  "result_root": "4ab712725ad095969d3b6f50c08ea47d511fca60423c7be08d9c9141052d1a52",
+  "native_steps": ["edit base record candidate", "verify candidate diagnostic", "build candidate executable provenance"],
+  "successful_exit_codes": [0, 0, 0],
+  "result_executable_sha256": "4f626dae2bb313738074185ef07748f289fe5d6df86aa4b8be8e5abf09aa8e4c",
+  "contract": "Java module matcher window 2: a start event clears the matcher and answers status 2 unless the profile is 1 to 4, later non-whitespace bytes advance states 40 to 59 against its literal and flag any mismatch or out-of-window state, and a wrong magic byte or truncated record answers fa.",
+  "parity": "12181 complete records identical to the legacy BF; run under Wine 9.0, not a Windows device run"
+}

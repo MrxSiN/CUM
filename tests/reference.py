@@ -4,6 +4,7 @@ This is not a production compiler or a CUM transformation implementation. Memory
 grows on demand. Step and output limits are caller-selected measurement budgets.
 """
 from dataclasses import dataclass
+from pathlib import Path
 
 
 @dataclass
@@ -60,3 +61,12 @@ def execute(source, data=b"", *, steps=50000000, output_bytes=1048576):
             pc = jumps[pc]
         pc += 1
     return Result(bytes(output), pointer, bytes(tape), cursor, count)
+
+
+def recorded(unit, data):
+    """Output of a native unit for one stdin, read from its executed case file."""
+    wanted = "T " + bytes(data).hex() + "="
+    for line in (Path(__file__).parent / "cases" / (unit + ".cases")).read_text().splitlines():
+        if line.startswith(wanted):
+            return bytes.fromhex(line[len(wanted):])
+    raise KeyError((unit, bytes(data).hex()))

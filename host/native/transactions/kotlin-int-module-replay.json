@@ -1,0 +1,30 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "src/machines/kotlin_int_module.bf",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/kotlin-int-module.batch",
+  "record_sha256": "5a63003c9cf1cd2d966c9dee82c2a067de09f864a193c060a895b642116dc698",
+  "result": "host/native/kotlin_int_module.xax",
+  "result_sha256": "8d1c6c2c6ec1238f8d8bc8d3d208be36c6c8181a0340aa8cefb2a4a358126025",
+  "result_root": "0c6b3fb23e8a44ddc99a2ef4ccc9e8b6b6d2e3ea1f8b94d3daf5fe9281a16638",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "6c8ed387ceea2c69b4c5cc9404807e7219ccb60b7f5f8c62455f29c8d9f4c607",
+  "contract": "Kotlin module entry kernel: hands off to kernel 1 at event 0, kernel 100 at event 2 and kernel opaque[0]/20+1 at event 1 for states 0..80 (status 12 above), preserving state and refusing a wrong magic on events other than 1 (status 250).",
+  "parity": "7245 complete records identical to the legacy BF; run under Wine 9.0, not a Windows device run"
+}

@@ -6,6 +6,24 @@ For the current summary, read [status](STATUS.md).
 
 ## Increments, newest first
 
+### 2026-12-24: All CUM-owned Brainfuck retired; native test runner added
+
+The last 24 machine kernels were rewritten in XAX. All 59 replacements were compared with
+the Brainfuck originals: no complete record gave a different result. The 59 Brainfuck
+files and 5 Python test files were then deleted. New native tools: a case runner (H11)
+and a Brainfuck reference interpreter (T1). All 63 case files passed (9,454 cases, 0 failures),
+and 61 of 62 batch records rebuilt the committed store and recorded executable exactly; the other
+is superseded by a correction.
+
+These are Wine 9.0 runs on Linux with the XAX ledger 0059 compiler, not Windows device runs.
+Not run: a Windows device, the per-case timeout, and recovery, signing or full prepare
+with the native units. Two defects in the native rewrites were found and fixed
+(`fixed_machine`, `kotlin_int_module`). One defect inherited from the originals stays open: the
+multi-cell shared-state chain always refuses at the end. 89 foreign-language files
+remain, so language compliance stays closed. Three Python test modules fail on Linux
+as they did before this change. See
+[evidence](../evidence/native-core-parity-2026-12-24.json).
+
 ### 2026-11-16: Every non-kernel BF program rewritten in XAX (compiled, not tested)
 
 All 33 BF programs under `src/` outside `src/machines/`, and both BF workers under

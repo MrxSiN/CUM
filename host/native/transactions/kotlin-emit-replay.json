@@ -1,0 +1,30 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "src/machines/kotlin_emit.bf",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/kotlin-emit.batch",
+  "record_sha256": "4a1a26e1a6eaf969552964bfc0ddf12b47f54a72e63e02a5526de68730021e33",
+  "result": "host/native/kotlin_emit.xax",
+  "result_sha256": "d2c5bbefe57982dd67613b8463b3c8830133201d4ad1e8b5898367f9afab41e7",
+  "result_root": "c16391cfac6dfbdda7bead154c561949c46f902b243dc9442adb7cd16d53d6c7",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "6023d39ca903f6dc84881adfaba10dba48307f1dc5be324aa82c4735c870c1c4",
+  "contract": "Kotlin emitter: writes the rewritten Arithmetic.combine module (loop form for profile 3, right operand chosen by opaque[1]) when opaque[2] is zero and opaque[0] is 80, otherwise no text with status 11 or 10.",
+  "parity": "4621 complete records identical to the legacy BF; run under Wine 9.0, not a Windows device run"
+}

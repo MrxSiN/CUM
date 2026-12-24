@@ -12,8 +12,8 @@ gate. It does not declare Stage 6, every adapter or production complete.
 
 ## Release decisions
 
-`src/resistance_policy.bf` contains the executable policy in genuine eight-command
-BF. The generic host reads explicitly selected integer fields and transports
+`host/native/resistance_policy.xax` contains the executable policy as a native XAX program.
+The generic host reads explicitly selected integer fields and transports
 exactly twelve bytes. It knows no profile names or transformation rules.
 
 | Byte | Meaning |

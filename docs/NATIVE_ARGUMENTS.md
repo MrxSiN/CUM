@@ -5,10 +5,10 @@ CRT probe are compiled, executed and scoped-tested. Their source and fixture
 drafts preceded native checks. This is not complete process.py or prepare parity.
 XAX-MCP's checked local executor still lacks stdin/argv; it is not modified here.
 
-## BF ownership and wire contract
+## Ownership and wire contract
 
-`src/windows_args.bf` serializes arguments using ordinary Microsoft wide-CRT
-quoting. BF can perform this byte transformation; XAX only transports the result
+`host/native/windows_args.xax` serializes arguments using ordinary Microsoft wide-CRT
+quoting. The runner only transports the result
 and invokes Windows process APIs. The quoter never selects an executable or a CUM
 transformation. Its request is `b9 | arguments | 02 fe`, where each argument is
 `01 | (01 low-byte high-byte)* | 02`. UTF-16LE NUL and unpaired surrogates reject.

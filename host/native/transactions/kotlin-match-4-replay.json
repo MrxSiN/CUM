@@ -1,0 +1,30 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "src/machines/kotlin_match_4.bf",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/kotlin-match-4.batch",
+  "record_sha256": "1daeda5c3a43c0b25ab6edcbd065cc312d25237611386b3bc52f69b8e4bc9a66",
+  "result": "host/native/kotlin_match_4.xax",
+  "result_sha256": "4acdbe92daf9e839cc044ac597b28b25603ef4c004944884243d4a332fe32484",
+  "result_root": "3f0d712dc58606c5f9e1ec8faa7e44deb006b02cc9362a5eba30c02f519653b0",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "5479043e038043c0c4c8050b94e6347c55f21e820f22451f456345accbc7843d",
+  "contract": "Kotlin trailing-input kernel: at event 1 any non-whitespace byte sets opaque[2]; event 0 clears opaque[0..2] and refuses a profile outside 1..4 (status 2); a wrong magic refuses other events (status 250).",
+  "parity": "4038 complete records identical to the legacy BF; run under Wine 9.0, not a Windows device run"
+}

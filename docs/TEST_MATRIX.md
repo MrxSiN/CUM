@@ -64,6 +64,17 @@ Reference-interpreter checks are distinct from native Windows runs. Wine/TCG
 results are emulation/isolation evidence. Existing-JNI and standalone ARM64 device
 checks do not accept an integrated protected APK.
 
+## Native case files (2026-12-24)
+
+`tests/cases/*.cases` hold exact stdin/stdout/exit vectors for every native unit and are
+run by `host/native/case_runner.xax`. They replace `test_core.py`, `test_policies.py`,
+`test_presentation.py`, `test_draft_adapters.py`, `machine_reference.py` and the
+Brainfuck-only methods of eight other Python files. `program_semantics.cases` runs original and
+protected programs through the native reference interpreter; it covers + and - on
+all 256 byte values for each profile and selector the Python test used.
+The retained Python host tests read planner and worker outputs from these files.
+Mentions below of `test_presentation.py` and of planner checks describe earlier runs.
+
 ## Current executable coverage
 
 - `test_annotations.py` covers every comment split, binary comment bytes,

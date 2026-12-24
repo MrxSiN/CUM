@@ -1,0 +1,31 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "PASS",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "tests/workers/fixed_machine.bf",
+  "compiler": "XAX Linux seed (ledger 0059, commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/transactions/fixed-machine-base.xax",
+  "base_sha256": "7e0655b22521770823e6b55942eda0c45b691433369b4d25767939fe1a98540b",
+  "expected_root": "2ca0dd144a60dd9ec7c4a01f68a2df5e334e4a30b3a2edf6f7215b5213bac72b",
+  "record": "host/native/transactions/fixed-machine-state.batch",
+  "record_sha256": "4a2b13658299d1172d97012bdc9226baba972e4b8275c779fd3a6fcfc6bd5c5e",
+  "result": "host/native/fixed_machine.xax",
+  "result_sha256": "a974711b69483aef3444b3e51d6465050758228c55b912a75d4a623afe5078e4",
+  "result_root": "e9ce7a633fc7aedcda8ea683b55fcedc1ed95e5f78ccd32288ed5c954e9e3a9e",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "05682b333ade4763f5b6bfef565a3ac55fa2533c588797f953e42906b75285e2",
+  "contract": "Host-compliance fixed machine, corrected to the 26-byte kernel request: writes b2 01 F 01 I 01 X 01 E 01 D, the 16 opaque state bytes 10..25, then 00 when byte 0 is b1 and nothing is truncated, else fa",
+  "supersedes": "host/native/transactions/fixed-machine-replay.json, which read 22 bytes and wrote zeros for the last four state bytes",
+  "parity": "67 of 67 complete requests identical to the replaced program (Wine 9.0, not a Windows device)"
+}

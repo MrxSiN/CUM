@@ -1,0 +1,30 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "src/machines/bf_virtualize.bf",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/bf-virtualize.batch",
+  "record_sha256": "4b47103303bfcd87f9ddf95e9ff7578a4b81c11361c7dfaa2b44c9391be61a8d",
+  "result": "host/native/bf_virtualize.xax",
+  "result_sha256": "214aa5ccc6824d0fe7d1fbe2d6bb790c4e192e14b357c00563bf7641a321755d",
+  "result_root": "7290716e8fed86a823265c00b882f7d65f9ea189c5a54a8add22bf254b7adeb3",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "9f2628e8e49147b10acae6be5805b9044d99303d00cda1ed71ddb4143b56b6d4",
+  "contract": "Linear BF virtualization byte kernel: one 26-byte event request in, b2 plus buffered instruction and data programs and the public BF dispatcher effects, the 16 opaque bytes unchanged and a status byte out; truncated requests answer status fa.",
+  "parity": "12894 complete records identical to the legacy BF; run under Wine 9.0, not a Windows device run"
+}

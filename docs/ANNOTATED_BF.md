@@ -1,20 +1,20 @@
 # Whole-line annotated BF
 
-`annotated_filter.bf` is a genuine BF byte worker. Mode 1 uses a second opaque
+`annotated_filter.xax` is a native byte worker. Mode 1 uses a second opaque
 state byte: 0 for a line with only leading spaces/tabs, 1 for code, and 2 for a
 whole-line comment. A `#` in state 0 discards the rest of that line, including BF
 punctuation and arbitrary comment bytes. CR or LF starts a new line. Code emits
 only the eight BF commands; spaces/tabs are ignored. Inline `#`, other code
 characters, BOMs and unknown mode/state values reject. Other control whitespace
 is outside this restricted dialect. Bracket and layout eligibility checks remain
-the responsibility of the following BF pass and compiler.
+the responsibility of the following pass and compiler.
 
 The filter preserves line state across records and independent native processes.
 The generic host supplies complete pair-framed records and authenticates opaque
 continuation state. A legitimate zero byte inside a comment is not physical EOF.
 Comment bytes are opaque; this pass does not certify UTF-8 encoding.
 
-`annotated_flow.bf` routes `(0,2)` to nested operand 47. The nested request `(1,2)`
+`annotated_flow.xax` routes `(0,2)` to nested operand 47. The nested request `(1,2)`
 chooses, in order, annotation filtering (operand 5), layout transformation (1),
 command-free `#` annotations (2), and a content-bound mapping report (4).
 `config/annotated-flow.example.json` supplies deliberately invalid operands for

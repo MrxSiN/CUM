@@ -1,0 +1,30 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "src/machines/kotlin_match_3.bf",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/kotlin-match-3.batch",
+  "record_sha256": "094e27f83a0cf4dff3e97a1a35cf598d4286197bd9c3a617292155020ba855a1",
+  "result": "host/native/kotlin_match_3.xax",
+  "result_sha256": "7825bdb3457498edf6c2f24b3f3347b7644b02cd5679c6b2c3cff1a3b7aa5c78",
+  "result_root": "a8464e16c9b6b24e1285bbd8db025ac45907a9465ad1c3720895da0121fa94d0",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "c2a3c15907463bace9eec5775a7aedf2c754e346931678cfdd60a74fce288aa0",
+  "contract": "Kotlin fixture matcher: at event 1 a non-whitespace byte is checked against \"t{returnleft+right}}\" at states 60..79, advancing opaque[0] and setting opaque[2] on any mismatch or out-of-range state; event 0 clears opaque[0..2] and refuses a profile outside 1..4 (status 2); a wrong magic refuses other events (status 250); at state 72 the byte may be + or -, recorded in opaque[1] as 1 or 2.",
+  "parity": "9674 complete records identical to the legacy BF; run under Wine 9.0, not a Windows device run"
+}

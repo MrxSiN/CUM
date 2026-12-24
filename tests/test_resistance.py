@@ -9,37 +9,14 @@ from unittest.mock import patch
 from host.bytehost.errors import HostError
 from host.bytehost.storage import atomic_json, digest
 from host.bytehost.vm import assert_record, byte_assertion, flow
-from tests.reference import execute
+from tests.reference import execute, recorded
 from tests.test_workflow_draft import plan
 from tests.tools.normalize import normalize
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def cases():
-    for profile in range(1, 5):
-        for claim in (0, 1):
-            valid = bytes([profile, claim] + [1] * 10)
-            yield valid, b"\x01"
-            for index in range(2, 12):
-                for state in (0, 2, 3, 4, 5):
-                    value = bytearray(valid)
-                    value[index] = state
-                    needed = index < 5 or profile in (2, 3) or claim == 1
-                    yield bytes(value), (b"\x02" if state == 2 else b"\x03") if needed else b"\x01"
-    for index, value in ((0, 0), (0, 5), (1, 2), (1, 255), *[(i, 6) for i in range(2, 12)]):
-        request = bytearray([2, 0] + [1] * 10)
-        request[index] = value
-        yield bytes(request), b"\x02"
-    yield bytes([2, 0, 0, 2] + [1] * 8), b"\x02"
-
-
 class ResistanceTests(unittest.TestCase):
-    def test_bf_profile_policy_unknowns_failures_and_nonclaims(self):
-        source = (ROOT / "src/resistance_policy.bf").read_bytes()
-        for request, expected in cases():
-            with self.subTest(request=request.hex()):
-                self.assertEqual(execute(source, request, steps=10000000).output, expected)
 
     def test_observed_bytes_are_complete_and_strictly_typed(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -87,9 +64,8 @@ class ResistanceTests(unittest.TestCase):
                 assert_record(spec)
 
     def test_failed_resistance_gate_stops_before_signing(self):
-        source = (ROOT / "src/cum.bf").read_bytes()
-        response = execute(source, bytes([3, 1]), steps=100000000).output
-        instructions = plan("cum.bf", bytes([3, 1]))
+        response = recorded("cum", bytes([3, 1]))
+        instructions = plan("cum", bytes([3, 1]))
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             tool = root / "planner"
@@ -114,9 +90,8 @@ class ResistanceTests(unittest.TestCase):
             self.assertNotIn(39, calls)
 
     def test_examples_bind_private_evidence_and_public_claims(self):
-        build = json.loads((ROOT / "config/build.example.json").read_text())
         for name in ("cum", "maintenance", "resistance_policy"):
-            self.assertIn("D:/GitHub/CUM/src/" + name + ".bf", build["sources"])
+            self.assertTrue((ROOT / "host/native" / (name + ".xax")).is_file())
         for name in ("public-job", "private-vault-job", "java-job", "kotlin-job", "xax-job"):
             job = json.loads((ROOT / "config" / (name + ".example.json")).read_text())
             bindings = job["bindings"]
@@ -153,20 +128,6 @@ class ResistanceTests(unittest.TestCase):
         for source in (b"[", b"]"):
             with self.assertRaises(ValueError):
                 normalize(source)
-
-    @unittest.skipUnless(os.environ.get("CUM_AMENDMENT_NATIVE"), "Explicit freshly built native artifact directory required")
-    def test_native_policy_and_planners(self):
-        from host.bytehost.process import checked
-        root = Path(os.environ["CUM_AMENDMENT_NATIVE"])
-        for request, expected in cases():
-            result = checked([str(root / "resistance_policy.exe")], stdin=request, timeout=5, max_output=16)
-            self.assertEqual(result["stdout"], expected)
-        for name, requests in (("cum", (bytes([3, mode]) for mode in (1, 2))),
-                               ("maintenance", (bytes([4, 1]),))):
-            for request in requests:
-                result = checked([str(root / (name + ".exe"))], stdin=request, timeout=5, max_output=4096)
-                expected = execute((ROOT / "src" / (name + ".bf")).read_bytes(), request, steps=100000000).output
-                self.assertEqual(result["stdout"], expected)
 
     @unittest.skipUnless(os.environ.get("CUM_AMENDMENT_NATIVE") and os.environ.get("BYTEHOST_CRYPTO_TESTS") == "1",
                          "Fresh native policy and real-tool crypto opt-in required")

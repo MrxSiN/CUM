@@ -15,7 +15,6 @@ from host.bytehost.errors import HostError
 from host.bytehost.process import checked
 from host.bytehost.storage import atomic_json,digest,inventory,load,verify_tree
 from host.bytehost.vm import flow
-from tests.reference import execute
 from tests.test_project_identity import bind
 from tests.test_pq_cms import java_cms
 
@@ -25,14 +24,6 @@ INIT=[(48,1),(14,14),(19,15),(41,2),(25,3),(25,4),(25,12),(25,5),(12,6),(13,7),(
 
 
 class PqProjectContractTests(unittest.TestCase):
-    def test_bf_plan_rejects_unknown_commands_and_requires_compatibility_before_keys(self):
-        source=(ROOT/'src/pq_identity_flow.bf').read_bytes()
-        self.assertTrue(all(c in b'><+-.,[]\r\n\t ' for c in source))
-        expected=bytes([x for pair in INIT for x in pair]+[0])
-        for command in (0,1,2,3,255):
-            for mode in (0,1,2,255):
-                self.assertEqual(execute(source,bytes([command,mode])).output,
-                                 expected if (command,mode)==(1,1) else b'')
 
     def test_examples_bind_pq_suite_runtime_pins_and_signed_context_without_changing_classical(self):
         self.assertEqual(bind({'inputs_sha256':{'REPLACE_PATH':'REPLACE_PIN'}},

@@ -14,7 +14,7 @@ from host.bytehost import git_transport
 from host.bytehost.errors import HostError
 from host.bytehost.process import checked
 from host.bytehost.storage import atomic_json, digest, inventory, verify_tree
-from tests.reference import execute
+from tests.reference import recorded
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -55,14 +55,13 @@ class GitTransportTests(unittest.TestCase):
                 "report": str(base / "audit.json")}
         for key, name in (("selector", "private_select"), ("predicate", "leak_policy")):
             placeholder = base / name
-            placeholder.write_bytes(b"not native; invocation interpreted in test only")
+            placeholder.write_bytes(b"not native; recorded native output is used")
             spec[key] = {"executable": str(placeholder), "sha256": digest(placeholder)}
         return base, repository, spec, run
 
     def run_predicates(self, argv, **kwargs):
         if Path(argv[0]).name in ("private_select", "leak_policy"):
-            source = ROOT / "src" / (Path(argv[0]).name + ".bf")
-            return {"stdout": execute(source.read_bytes(), kwargs["stdin"]).output}
+            return {"stdout": recorded(Path(argv[0]).name, kwargs["stdin"])}
         return checked(argv, **kwargs)
 
     def test_binary_commit_and_real_clone_match_portable_inventory(self):

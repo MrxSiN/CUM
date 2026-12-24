@@ -1,5 +1,9 @@
 # Whole-project draft: XAX-only CUM (2026-11-16)
 
+> Progress on 2026-12-24: C1–C6, the fixed workers, H11 (without program arguments) and
+> T1 are executed. All 59 Brainfuck files are retired. Case files use the `.cases` format in
+> [the migration page](../LANGUAGE_MIGRATION.md). H3–H10, T2 and T3 are NOT STARTED.
+
 DRAFT. Nothing in this page is executed evidence. It is the whole-project
 migration shape that `AGENTS.md` requires before new tests, fixes or
 optimization, written against the owner's revised master prompt

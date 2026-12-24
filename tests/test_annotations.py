@@ -5,47 +5,8 @@ import tempfile
 import unittest
 
 from host.bytehost.errors import HostError
-from host.bytehost.transport import worker_input, worker_output
 from host.bytehost.storage import digest
 from host.bytehost.worker import map_file
-from tests.reference import execute
-
-
-class AnnotationTests(unittest.TestCase):
-    def apply(self, data, state=b'\x01\x00'):
-        return worker_output(execute(Path('src/annotated_filter.bf').read_bytes(),
-            worker_input(state, data), steps=100000000).output)
-
-    def test_full_line_comments_win_over_command_punctuation_at_every_split(self):
-        data = '# note > < + - . , [ ] Unicode é\r\n\t # [,]\n  , + .\r#tail'.encode()
-        for split in range(len(data) + 1):
-            first, state = self.apply(data[:split])
-            second, state = self.apply(data[split:], state)
-            self.assertEqual(first + second, b',+.')
-            self.assertEqual(state, b'\x01\x02')
-
-    def test_leading_space_and_record_boundaries_preserve_the_line_state(self):
-        state = b'\x01\x00'
-        output = bytearray()
-        for byte in b' \t#.,[]\r\n,+.\n  #last':
-            body, state = self.apply(bytes([byte]), state)
-            output.extend(body)
-        self.assertEqual(output, b',+.')
-        self.assertEqual(self.apply(b'')[0], b'')
-        self.assertEqual(self.apply(b'#\x00\xff<,>\n,+.')[0], b',+.')
-
-    def test_inline_annotations_unknown_code_and_bad_state_fail_closed(self):
-        for data, state in ((b'+ #inline', b'\x01\x00'), (b'word', b'\x01\x00'),
-                            (b'\x00', b'\x01\x00'), (b'\xef\xbb\xbf+', b'\x01\x00'),
-                            (b'\xff', b'\x01\x00'), (b'+', b'\x00\x00'), (b'+', b'\x01\x03')):
-            with self.assertRaises(HostError): self.apply(data, state)
-
-    def test_planner_orders_filter_before_layout_and_annotations(self):
-        source = Path('src/annotated_flow.bf').read_bytes()
-        self.assertEqual(execute(source, b'\x00\x02').output, bytes([28,47,0]))
-        self.assertEqual(execute(source, b'\x01\x02').output, bytes([9,5,26,1,9,2,12,4,0]))
-        for request in (b'\x02\x02', b'\x01\x00'):
-            self.assertNotEqual(execute(source, request).output[-1], 0)
 
 
 @unittest.skipUnless(os.environ.get('BYTEHOST_NATIVE_INTEGRATION') == '1', 'Native annotated workers require explicit opt-in')

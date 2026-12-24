@@ -18,7 +18,7 @@ Historical pilot evidence retains the criteria used when it was collected.
 ## Purpose and scope
 
 The scratch-transfer pilot exposed a pass that returned to a plain accumulator
-after each operation. `src/machines/bf_share.bf` instead emits a program whose
+after each operation. `host/native/bf_share.xax` instead emits a program whose
 logical byte remains represented by two live modular shares across operations.
 At input/output boundaries its mask changes through a nonlinear recurrence that
 depends on the old mask and current logical value. These are executable state
@@ -85,7 +85,7 @@ The controller uses existing generic handoffs 201–206 to pinned BF start, inpu
 output, loop-open, loop-close and finish emitters. Invalid lifecycle or metadata
 reject. HMAC checkpoints and atomic publication are existing generic services.
 
-`config/share-flow.example.json` reuses native `annotated_flow.bf` with request
+`config/share-flow.example.json` reuses native `annotated_flow.xax` with request
 (1,2): annotation filtering, new machine, BF comment presentation, mapping record.
 After independently binding compiler/worker identities, capacities, captured
 source and controlled destinations, run:
@@ -97,7 +97,7 @@ python -m host.bytehost flow REVIEWED_SHARE_BINDING.json --command 1 --mode 2
 This is a functioning optional transformation flow, not a release-acceptance
 shortcut. Derive its staged candidate from the immutable snapshot and retain that
 same snapshot for authenticated exact recovery. The example has deliberately
-invalid pins. The build example includes the controller and its six BF emitters. Main prepare and
+invalid pins. The controller and its six emitters are built from `host/native/`. Main prepare and
 publication still require the existing semantic, normalization, legal, signing,
 recovery, performance and applicable reconstruction gates. No host source-language
 parser or CUM transformation was added.
@@ -162,9 +162,17 @@ and includes compiler normalization and trace/devirtualization attacks. Complete
 all application budgets and exact recovery before any promotion. No universal
 AI failure, secrecy or copy-prevention claim is made.
 
+## Known defect in the multi-cell chain (found 2026-12-24)
+
+`bf_share_tape` hands over to `bf_share_finish` with lifecycle byte 1, but
+`bf_share_finish` requires 2 and refuses with status 1. Every whole-program run of
+the multi-cell chain therefore ends in a refusal. The Brainfuck originals had the
+same defect; the native versions keep it so that their outputs stay comparable. The
+single-cell chain is not affected. A fix is NOT STARTED and needs an owner decision.
+
 ## Multi-cell controller checkpoint — 2026-11-01
 
-`src/machines/bf_share_tape.bf` extends the drafted controller domain to a
+`host/native/bf_share_tape.xax` extends the drafted controller domain to a
 nonnegative logical pointer with six physical cells per logical cell. Integer
 register zero tracks the logical pointer; stack zero records loop-entry pointers.
 Loop bodies must return statically to their entry pointer. Pointer-underflow,

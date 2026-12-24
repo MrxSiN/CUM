@@ -1,18 +1,18 @@
 # Adapter source contracts
 
 Adapter acceptance remains PARTIAL. Restricted BF/JVM and four-transaction XAX
-fixture paths have native evidence. `adapters.bf` admits IDs 1..5 to drafted routes, not to verified
-language support. `routes.bf` chooses the service/operand. The host never chooses
-an adapter from a filename. `discovery.bf` classifies paths, while `scope_policy.bf`
+fixture paths have native evidence. `adapters.xax` admits IDs 1..5 to drafted routes, not to verified
+language support. `routes.xax` chooses the service/operand. The host never chooses
+an adapter from a filename. `discovery.xax` classifies paths, while `scope_policy.xax`
 requires explicit owner dispositions. Unknown IDs and unsupported syntax reject.
 
 | ID | BF source | Restricted input domain | Structural output |
 |---:|---|---|---|
-| 1 | `machines/bf_layout.bf` | Nonnegative statically bounded pointer paths; every loop returns to its entry cell | Strided data layout, zero scratch cells, arithmetic transfers |
-| 2 | `graphs/add_negate.bf`, `graphs/flow.bf` | Explicitly queried wrapping-add node and supported canonical edit interface | Guarded negate/subtract replacement using real `XAXEDIT1` mutations |
-| 3 | `machines/java_int_module.bf`, `java_match_*.bf`, `java_emit.bf` | Declared `Arithmetic.combine(int,int)` module grammar | Wrapping integer carry computation |
-| 4 | `machines/kotlin_int_module.bf`, `kotlin_match_*.bf`, `kotlin_emit.bf` | Declared `Arithmetic.combine(Int,Int)` object grammar | Wrapping integer carry computation |
-| 5 | `machines/bf_virtualize.bf` | Linear single-cell arithmetic/I/O; no pointer travel or loops | Public BF dispatcher and encoded instruction sequence |
+| 1 | `bf_layout.xax` | Nonnegative statically bounded pointer paths; every loop returns to its entry cell | Strided data layout, zero scratch cells, arithmetic transfers |
+| 2 | `graph_add_negate.xax`, `graph_flow.xax` | Explicitly queried wrapping-add node and supported canonical edit interface | Guarded negate/subtract replacement using real `XAXEDIT1` mutations |
+| 3 | `java_int_module.xax`, `java_match_*.xax`, `java_emit.xax` | Declared `Arithmetic.combine(int,int)` module grammar | Wrapping integer carry computation |
+| 4 | `kotlin_int_module.xax`, `kotlin_match_*.xax`, `kotlin_emit.xax` | Declared `Arithmetic.combine(Int,Int)` object grammar | Wrapping integer carry computation |
+| 5 | `bf_virtualize.xax` | Linear single-cell arithmetic/I/O; no pointer travel or loops | Public BF dispatcher and encoded instruction sequence |
 
 The Java/Kotlin fixtures in `tests/projects/` define the narrow module forms.
 Match kernels examine bytes in BF and reject text outside their grammar. This
@@ -20,18 +20,18 @@ is not general Java/Kotlin, Android/Xposed, reflection, JNI or resource support.
 C/C++/Rust/Python adapters and COCK integration are NOT STARTED. Unsupported
 requests must reject rather than count unchanged copied source as protected.
 
-Annotated BF uses the explicit `annotated_flow.bf` entry point before adapter 1's
-layout kernel. `annotated_filter.bf` gives whole-line `#` comments precedence over
+Annotated BF uses the explicit `annotated_flow.xax` entry point before adapter 1's
+layout kernel. `annotated_filter.xax` gives whole-line `#` comments precedence over
 embedded BF punctuation and rejects unsupported code. It does not expand layout
 eligibility or Android shared-library support. See [its contract](ANNOTATED_BF.md).
 
-`transform.bf` remains the separate single-cell arithmetic/I/O/loop worker. It
+`transform.xax` remains the separate single-cell arithmetic/I/O/loop worker. It
 rejects pointer motion and uses the two-state-byte transport. It is not the
 multi-cell route. Its PERFORMANCE profile only filters and cannot satisfy
 meaningful structural protection.
 
 The explicit `share-flow.example.json` uses the existing BF annotation planner
-with experimental `machines/bf_share.bf`. It is CAMOUFLAGE-only, single-cell,
+with experimental `bf_share.xax`. It is CAMOUFLAGE-only, single-cell,
 balanced-loop input with verified six-cell runtime workspace. It does not add a
 discovery ID or silently replace the multi-cell adapter. See [SHARED_STATE.md](SHARED_STATE.md).
 

@@ -1,0 +1,30 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "src/machines/bf_share_finish.bf",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/bf-share-finish.batch",
+  "record_sha256": "9d2ac84534e47922209244b0e20d0861d8ab28a67d6f2d3d98969b61af04d816",
+  "result": "host/native/bf_share_finish.xax",
+  "result_sha256": "0bc234f49bceb65c71218f621d86ba078243f440c2c4f0c6f11398b05f7571e4",
+  "result_root": "38bd7957ceeea97cc9355420dad6cda58d67657ba45bd6b8c7bbb590443a3825",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "2482094ff0178b89c4040b137dcc344fa774bf635fd416879afcfda05d592525",
+  "contract": "Finish emitter: writes the fixed share-recombination fragment when lifecycle byte is 2 and pending emitter is 6, otherwise refuses with status 1.",
+  "parity": "724 swept records and 7 unique whole-program step records: complete records identical to the legacy BF; truncated records end nonzero; run under Wine 9.0, not a Windows device run"
+}

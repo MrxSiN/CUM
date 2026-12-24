@@ -7,9 +7,9 @@ import unittest
 from host.bytehost.errors import HostError
 from tests.native_checks import projection_check, verify
 from tests.reference import execute
-from tests.test_shared_state import transduce
 from tests.tools.symbolic import AnalysisUnavailable, Projection, observable_projection
 
+FIXTURES = Path(__file__).parent / 'fixtures' / 'shared-state'
 OPTIONS = dict(verified_workspace_cells=6, max_terms=1024, max_degree=64, max_operations=1000000)
 
 
@@ -33,7 +33,8 @@ class SymbolicAnalysisTests(unittest.TestCase):
         expected = self.project(original)
         self.assertEqual(expected['reads'], 2)
         for seed in (0, 17, 255):
-            protected, _ = transduce('bf_share', original, 2, seed)
+            # Shared-state output for this source and selector, kept as fixture data.
+            protected = (FIXTURES / f'selector-{seed}.bf').read_bytes()
             actual = self.project(protected)
             self.assertEqual(actual['events'], expected['events'])
             self.assertEqual(actual['final_cells'], expected['final_cells'])

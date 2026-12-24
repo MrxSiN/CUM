@@ -12,7 +12,6 @@ from host.bytehost.errors import HostError
 from host.bytehost.storage import atomic_json, digest, inventory, load, verify_tree
 from host.bytehost.trusted import assert_filesystem
 from host.bytehost.vm import flow
-from tests.reference import execute
 
 ROOT = Path(__file__).resolve().parents[1]
 INIT = [(48, 1), (41, 2), (25, 3), (25, 4), (25, 5), (12, 6), (13, 7), (14, 8), (19, 9), (17, 10), (12, 11)]
@@ -37,17 +36,6 @@ def bind(template, replacements):
 
 
 class ProjectIdentityTests(unittest.TestCase):
-    def test_native_plan_contract_reference_and_invalid_requests(self):
-        for name, valid in (('identity_flow', {1: INIT}), ('project_recovery', {1: SEAL, 2: RESTORE})):
-            source = (ROOT / 'src' / (name + '.bf')).read_bytes()
-            self.assertTrue(all(c in b'><+-.,[]\r\n\t ' for c in source))
-            for command in (0, 1, 2, 3, 255):
-                for mode in (0, 1, 2, 255):
-                    out = execute(source, bytes([command, mode])).output
-                    if command in valid and mode == 1:
-                        self.assertEqual(out, bytes(x for pair in valid[command] for x in pair) + b'\x00')
-                    else:
-                        self.assertFalse(out)
 
     def test_disjoint_storage_refuses_equal_or_nested_roots(self):
         with tempfile.TemporaryDirectory() as temp:

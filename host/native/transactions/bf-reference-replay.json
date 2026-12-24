@@ -1,0 +1,28 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "tests/reference.py",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/trusted_byte_runner.xax",
+  "base_sha256": "be94559c62ed7336258d1bd92615f98aeb9aea7cbe877481eecfbe0fafea1b1e",
+  "expected_root": "948d22deaa2f41e913af6b9f4136eb4c4e65691ccba6bb6e0fe623e3ca22c0fc",
+  "record": "host/native/transactions/bf-reference.batch",
+  "record_sha256": "a4772d2f22f8aa22049a1b05d62827bf05da492eca85f55aed49105e5a4b9f70",
+  "result": "host/native/bf_reference.xax",
+  "result_sha256": "828b03a48fe2f8a7119ac64ef9e1d0a13630eaad75ebed8954111771b878a516",
+  "result_root": "7ccaa53240e229a0b551b4aa77dd346decb1ff17a3965684eb0e09df7f3690bb",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "resolve candidate snapshot",
+    "build snapshot executable provenance"
+  ],
+  "successful_exit_codes": [0, 0, 0, 0],
+  "result_executable_sha256": "81e7af81675beccf2172722bd8133d101895fd86a5fcf5f7d11aa7c92b2f27d2",
+  "contract": "Reads u32le program length, the Brainfuck program and its input on stdin; writes the output, consumed input count, final pointer, cell 0, count of other nonzero cells and status 00, or ends with status 1 to 6 (unmatched bracket, pointer below zero, 100000000-step budget, 65536-byte output budget, bad request or 65536-cell tape limit, host failure).",
+  "parity": "798 runs of the repository .bf programs (HEAD versions), 849 random programs, 62 boundary requests and 2 exact step-budget programs matched tests/reference.py or the interface refusals; 58 case vectors passed under the native case runner; run under Wine 9.0, not a Windows device run",
+  "tested_scope": "Wine 9.0, not a Windows device"
+}

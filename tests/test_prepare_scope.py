@@ -33,7 +33,7 @@ class PrepareScopeTests(unittest.TestCase):
 
     def test_prepare_authenticates_project_before_capture_and_exports_only_public_identity(self):
         for mode in (1,2):
-            instructions=plan('cum.bf',bytes([3,mode]))
+            instructions=plan('cum',bytes([3,mode]))
             start=instructions.index(PREFLIGHT[0])
             self.assertEqual(instructions[start:start+6],PREFLIGHT+[(29,10)])
             end=instructions.index((11,26))
@@ -54,8 +54,8 @@ class PrepareScopeTests(unittest.TestCase):
             self.assertFalse(any('key.pem' in b[str(i)]['source'] for i in range(87,91)))
 
     def test_new_scoped_decoder_does_not_replace_historical_decoder(self):
-        self.assertEqual(plan('clean_recovery.bf',b'\x01\x01'),[(14,1),(15,2),(6,3),(7,4),(4,5),(12,6)])
-        self.assertEqual(plan('scoped_clean_recovery.bf',b'\x01\x01'),
+        self.assertEqual(plan('clean_recovery',b'\x01\x01'),[(14,1),(15,2),(6,3),(7,4),(4,5),(12,6)])
+        self.assertEqual(plan('scoped_clean_recovery',b'\x01\x01'),
                          [(14,1),(15,2),(14,7),(19,8),(19,9),(6,3),(7,4),(4,5),(12,6)])
         for name in ('clean-recovery','clean-recovery-vault'):
             job=load(ROOT/'config'/f'{name}.example.json')

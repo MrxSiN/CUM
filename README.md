@@ -8,10 +8,10 @@ Development snapshot. Interfaces and acceptance remain under review.
 
 | Location | Contents |
 |---|---|
-| `src/` | Implementation |
-| `host/` | Supporting services |
+| `host/native/` | Implementation: canonical XAX stores and their transaction records |
+| `host/` | Supporting services (Python, being replaced) |
 | `config/` | Configuration examples |
-| `tests/` | Checks and fixtures |
+| `tests/` | Checks and fixtures; `tests/cases/` is run by the native case runner |
 | `docs/` | Engineering notes |
 | `evidence/` | Dated records |
 

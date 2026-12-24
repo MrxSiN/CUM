@@ -1,0 +1,30 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "src/machines/bf_share_tape.bf",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/bf-share-tape.batch",
+  "record_sha256": "ec534ec61403f7f7e819789595f1657350506edce74aa95310d876d2698a9233",
+  "result": "host/native/bf_share_tape.xax",
+  "result_sha256": "e230e3c6499836829fbdc30e690624969d5d3e06bbb4e12122cebea40e8c1571",
+  "result_root": "d749f9465d92fad3077aa6df2eab142aa37196d60ec17b140cb1a6a8a185cf8a",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "19599f0aaa4dbf3d1abc93ef4aee96d07f9ba65669f55504893d0f4f9b14351f",
+  "contract": "Multi-cell shared-state controller: like bf_share but moves the logical pointer with six emitted pointer commands and tracks loop-entry pointers on stack 0, refusing capacity (2), underflow (3), loop drift (4), unfinished state (5) and malformed records (1).",
+  "parity": "6378 swept records and 56 unique whole-program step records: complete records identical to the legacy BF; truncated records end nonzero; run under Wine 9.0, not a Windows device run"
+}

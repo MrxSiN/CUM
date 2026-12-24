@@ -45,7 +45,7 @@ one synthetic prepare flow passed. A passing suite is not whole-product acceptan
 ## Reproduce
 
 Use a fresh ignored build/output directory and independently hash the chosen
-compiler. `config/build.example.json` lists every source. Bind real tool pins and
+compiler. CUM's own workers are built from `host/native/` (see [operations](OPERATIONS.md)). Bind real tool pins and
 compile each source at O0/O1; unsupported native cases must remain declined.
 Native check modules consume explicit private bindings with fresh report paths.
 The executed bindings and full raw compiler observations remain under the ignored

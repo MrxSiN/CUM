@@ -1,0 +1,30 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "src/machines/bf_share_close.bf",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/bf-share-close.batch",
+  "record_sha256": "63e02a14228e6ceb04d103a118373357d346df8bf29f0e5cd6a894d4dec63fc1",
+  "result": "host/native/bf_share_close.xax",
+  "result_sha256": "10c193623d77e10fc06e1d4caa13cbdf091ed0c9934c6cd28dcbbc4117c8804b",
+  "result_root": "7c73877c6e936e54b95469243b5cae642be680f30b0f247c7da66eab49a4e650",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "7b784654c3fd411b8f5bc946f5957693406cf27498c6c7c894600c4b315f6774",
+  "contract": "Loop-close emitter: writes the fixed shared-state loop-close fragment when lifecycle byte is 1 and pending emitter is 5, otherwise refuses with status 1.",
+  "parity": "724 swept records and 5 unique whole-program step records: complete records identical to the legacy BF; truncated records end nonzero; run under Wine 9.0, not a Windows device run"
+}

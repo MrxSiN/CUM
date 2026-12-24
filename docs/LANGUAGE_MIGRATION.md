@@ -1,4 +1,40 @@
-# BF/XAX-only implementation migration
+# XAX-only implementation migration
+
+## Current state (2026-12-24)
+
+PARTIAL; language compliance is still closed. Current rule: all CUM-owned
+executable code is canonical XAX (see [the plan](migration/PLAN.md)).
+
+- **Brainfuck: retired.** All 59 CUM-owned Brainfuck programs are deleted. Each has a
+  native replacement in `host/native/` and permanent vectors in `tests/cases/`.
+- **Native test runner (H11):** `host/native/case_runner.xax` runs the case files.
+- **Native reference interpreter (T1):** `host/native/bf_reference.xax`. The Python
+  `tests/reference.py` stays until the remaining Python tests stop importing it.
+- **Python and others:** 5 Python files retired. 84 Python, three Java, one Kotlin
+  and one PowerShell file remain, including the whole Python host.
+
+A legacy file goes only after its replacement passed executed parity and nothing
+still runs it. Results: [evidence](../evidence/native-core-parity-2026-12-24.json).
+
+### Case files
+
+`tests/cases/<unit>.cases` is LF text. The first line is `CUMCASES1`; `#` starts a comment.
+
+| Line | Meaning |
+|---|---|
+| `P build\native\<unit>.exe` | program for the lines that follow; expected exit returns to 0 |
+| `X <8 hex digits>` | expected process exit code, little-endian |
+| `T <stdin hex>=<stdout hex>` | exact output and exit code |
+| `R <stdin hex>=<hex byte>` | refusal: only the last output byte is compared |
+
+Run it from a directory holding `build\native\*.exe`: `case_runner.exe < tests\cases\<unit>.cases`.
+Exit 0 means every case passed and there was at least one; 1 failures or no cases;
+3 malformed file; 6 a program could not be started. Case data is limited to
+131,136 bytes and each case to 60 seconds. Program arguments are not supported yet.
+
+## Earlier record (2026-11)
+
+The text below is the earlier dated record. Paths under `src/` no longer exist.
 
 PARTIAL source drafting; language compliance is NOT ACCEPTED. The owner's latest
 instruction replaces the Python-host exception. All CUM-owned executable code,

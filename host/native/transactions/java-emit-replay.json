@@ -1,0 +1,22 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "src/machines/java_emit.bf",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/java-emit.batch",
+  "record_sha256": "e5df31fb8b7e6b2aed72aa4b201492978f1a7b45e5c2491faa3a92c25d07abb6",
+  "result": "host/native/java_emit.xax",
+  "result_sha256": "ab737a9e7545100234a64d2100f76481c29ce527df4e6fb30fa3e0379125e680",
+  "result_root": "473d3cc8067c925a06a1bd6fac7df65e351c367e367fd3225a85fbdb90dba0c1",
+  "native_steps": ["edit base record candidate", "verify candidate diagnostic", "build candidate executable provenance"],
+  "successful_exit_codes": [0, 0, 0],
+  "result_executable_sha256": "af6cae75861e5eccf349d246230bc44865025f2b3fef8d7ec48d77b3b53df483",
+  "contract": "Java emitter: for a matched module (state 87, no flag, else status 10 or 11) it writes the carry-based rewrite of the add or subtract method (a loop for profile 3), ignores magic and event, and refuses truncated records with fa.",
+  "parity": "2454 complete records identical to the legacy BF; run under Wine 9.0, not a Windows device run"
+}

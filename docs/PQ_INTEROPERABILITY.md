@@ -44,7 +44,7 @@ acceptance remain separate gates. Ed25519 provenance remains classical.
 
 ## Project-scoped PQ foundation
 
-`src/pq_identity_flow.bf` is a separate genuine BF planner. It verifies signed
+`host/native/pq_identity_flow.xax` is a separate native planner. It verifies signed
 interoperability evidence and binds it to the selected executable/DLL identities
 before creating the owner/System-only pending vault. It requests standard
 ML-KEM-1024 key generation, public-key extraction and certificate issuance using

@@ -32,12 +32,14 @@ PASS records to advance a workflow.
    handles application input. XAX uses its existing inspect/edit/verify/resolve/build
    file interface. No compiler fallback or invented XAX syntax is supplied.
 4. Bind an ignored copy of `config/build.example.json`, then later invoke
-   `python -m host.bytehost.build private/build.json`. It lists all BF sources and
-   fixed-response workers. The current inventory has 44 matched O1 components:
-   three fresh builds and 41 retained matching source/artifact identities at the
-   latest checkpoint. This is not a claim that all 44 were rebuilt in that run.
-   Probe other required configurations into different new output directories;
-   O0 still declines the command parser. Record failures without changing BBC/XAX.
+   `python -m host.bytehost.build private/build.json` for Brainfuck *input* programs
+   only. CUM's own workers are native XAX stores: run
+   `xaxc build host/native/<unit>.xax <new directory>/<unit>.exe <provenance>` for each
+   (`resolve` the store first where its replay record lists that step). Compare the
+   executable's SHA-256 with `result_executable_sha256` in
+   `host/native/transactions/*-replay.json`. Job examples name `fixed.exe`, `add_negate.exe` and
+   `flow.exe`: build `fixed_worker`, `graph_add_negate` and `graph_flow` under those names.
+   Record failures without changing BBC/XAX.
 5. Provision reviewed, digest-pinned container images and public compiler tools.
    Images are never pulled by the runner. The normal build image has no identities
    or plaintext archive. The distinct trusted recovery image has only the public
@@ -78,7 +80,7 @@ python -m host.bytehost app private/job.json benchmark
 python -m host.bytehost app private/job.json audit
 ```
 
-`command.bf` parses those exact command strings. `cum.bf` chooses instructions;
+`command.xax` parses those exact command strings. `cum.xax` chooses instructions;
 JSON supplies operands, not an alternate workflow. Use a new journal per command.
 Mode 1 prepares a public capsule; mode 2 uses private vault operands. An interrupted
 whole flow needs a new operation; only byte-worker mapping has authenticated restart.
@@ -188,7 +190,7 @@ restored-development check. These are distinct from the internal encryption test
 
 ## Retained runtime and explicit publication
 
-`maintenance.bf` command 1 selects encrypted backup and the offline runtime bundle.
+`maintenance.xax` command 1 selects encrypted backup and the offline runtime bundle.
 The bundle copies all declared host modules, BF recovery executables and complete
 independently inventoried Python/OpenSSL/Wine distributions, including libraries.
 No installed private CUM module fallback is permitted. Review `runtime-check` and

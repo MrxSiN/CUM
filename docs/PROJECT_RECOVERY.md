@@ -13,7 +13,7 @@ claim. Earlier shared-state reconstruction failures and release blocks remain.
 
 ## Ownership and operation
 
-`src/identity_flow.bf` accepts command 1, mode 1. The BF planner requires disjoint
+`host/native/identity_flow.xax` accepts command 1, mode 1. The planner requires disjoint
 storage, creates an owner/System-only pending vault, invokes pinned OpenSSL to
 generate a project RSA-3072 recovery key/certificate, exports its public SPKI,
 binds those public identities to an opaque project ID, signs and verifies that
@@ -23,7 +23,7 @@ the unavailable PQ mode. Partial initialization stays private and unaccepted;
 existing destinations and operation journals are never overwritten or resumed
 implicitly. Use a fresh reviewed operation after an interruption.
 
-`src/project_recovery.bf` accepts command 1 to seal and internally verify an
+`host/native/project_recovery.xax` accepts command 1 to seal and internally verify an
 immutable archive; command 2 verifies and restores the signed recovery package.
 Mode 1 is the explicit classical CMS baseline. Independent signer trust, expected
 project/release IDs, exact recipient certificate and signed identity record are

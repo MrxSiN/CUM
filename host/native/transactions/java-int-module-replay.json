@@ -1,0 +1,22 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "src/machines/java_int_module.bf",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/java-int-module.batch",
+  "record_sha256": "bfb660e467ab45e5d861ebf57adfdcd616fac5bd8833ef50291b6ba966c5bdde",
+  "result": "host/native/java_int_module.xax",
+  "result_sha256": "1b16970f2dcab1ac2cc0bc36ee1cbdb2cbcbcc16628993a9ac4090dd24043422",
+  "result_root": "26952a7d0417b77ca8dcc927bc65b4afb9ba6b74734d21ba1c86122d15c1d6ad",
+  "native_steps": ["edit base record candidate", "verify candidate diagnostic", "build candidate executable provenance"],
+  "successful_exit_codes": [0, 0, 0],
+  "result_executable_sha256": "7c3fb61c61e5b3dc3654db6f4abe5d5e945a370085ca6d12a8cc38a30d9a344e",
+  "contract": "Java module router: start hands off to kernel 1, each byte hands off to the matcher owning state 0 to 87 (status 12 above), end hands off to the emitter 100, state is unchanged, and a truncated record or a wrong magic byte outside byte events answers fa.",
+  "parity": "24548 complete records identical to the legacy BF; run under Wine 9.0, not a Windows device run"
+}
