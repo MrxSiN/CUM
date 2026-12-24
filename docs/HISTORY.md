@@ -6,6 +6,17 @@ For the current summary, read [status](STATUS.md).
 
 ## Increments, newest first
 
+### 2026-12-24: Native Git staging and privacy audit added
+
+`git_stage` puts exactly the inventoried bytes in the index; `git_audit` checks the
+commit against the inventory and every object reachable from any ref against the private
+digests. Neither commits, pushes or moves a ref. Rebuilt from their records byte for byte.
+An independent driver was right in 90 synthetic repositories under Wine 9.0 with Git
+2.47.1 for Windows. Private content was caught in all 33 repositories that hid it in HEAD,
+old commits, other branches, tags or a bare ref, and hostile Git settings ran nothing. The
+audit finds exact known files only, not fragments. NOT RUN: any Windows device. The
+capture service has no native version yet, and `git_transport.py` stays with the engine.
+
 ### 2026-12-24: PowerShell verifier retired; test runner handles arguments and files
 
 `case_runner` now passes program arguments and works in a file sandbox. Rebuilt from its
