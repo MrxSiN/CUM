@@ -1,0 +1,72 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "host/bytehost: trusted.py invoke; process.py pinned_executable/run/checked for trusted tools; crypto.py envelope/sign/verify_signature/_public_identity/_temporary_output/authenticated_cms; vm.py inspect_tool (Python not removed)",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/tool-run.batch",
+  "record_sha256": "37135d2bb4f61ee16a89ee3cac171571ca75ce94698681cb17bd4785906a35d0",
+  "record_authoring": "Every operation, block and operand was written by hand in an abbreviated scratch text; a scratch tool only numbered N/P/B names, appended state names to calls, expanded load/store and literal shorthands, and hex-encoded the foreign declarations. That scratch text and tool are not part of the repository.",
+  "result": "host/native/tool_run.xax",
+  "result_sha256": "9bc68925985f10543f63ae8297d103d2e8046354161d9de20871a58cdeb3c1e2",
+  "result_root": "894b6488afe4ee6e298b30c6409adae59de97a678d700a121003048169656c3e",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [0, 0, 0],
+  "result_executable_sha256": "60e121c04ba8f4925396020479a348bfaaf0c07c0920b4e9fb7f23ab651331c2",
+  "contract": "Runs one pinned executable named by a BREC request, with no shell and no PATH search, inside a kill-on-close job, and publishes its one output file only after every check passed. It contains no cryptography; its only format knowledge is the optional DER authEnvelopedData check and an exact stdout digest.",
+  "request_fields": {
+    "1": "executable path (UTF-16LE, drive-absolute; .bat and .cmd refused)",
+    "2": "executable SHA-256, 32 bytes",
+    "3": "argument, repeatable, UTF-16LE, may be empty; always quoted by the CommandLineToArgvW rules; command line at most 32766 units plus NUL",
+    "4": "working directory path, optional (else inherited from the runner)",
+    "5": "stdin file path, optional (else NUL)",
+    "6": "pinned input, repeatable: 32-byte SHA-256 then path; held open denying writers until the runner exits",
+    "7": "NAME=value, repeatable, at most 256; name at most 1023 units; the child gets exactly these plus SystemRoot; case-insensitive duplicates refused",
+    "8": "timeout in ms, u64, not zero",
+    "9": "maximum stdout plus stderr bytes, u64",
+    "10": "SHA-256 of the exact stdout, optional",
+    "11": "output file path, optional; each argument equal to @@OUT becomes a .pending-<32 hex> file beside it; at least one is required",
+    "12": "maximum output bytes, u64; present exactly when field 11 is",
+    "13": "u8 1: the output must be a DER ContentInfo of type authEnvelopedData; needs field 11",
+    "14": "u8 index into field 6: the same check on that input before launch",
+    "15": "report path, optional",
+    "limits": "whole request at most 524288 bytes"
+  },
+  "success_payload": "exit u32 (always 0), stdout length u64, stdout SHA-256, output length u64 (0 if none), output SHA-256 (zeros if none), raw stdout, status byte 00; little-endian",
+  "report_layout": "192 bytes, little-endian, written only on success: 0 'TRR1'; 4 exit u32; 8 wall ms u64; 16 job user CPU 100ns u64; 24 job kernel CPU 100ns u64; 32 peak job memory bytes u64; 40 stdout length u64; 48 stderr length u64; 56 output length u64; 64 executable SHA-256; 96 stdout SHA-256; 128 stderr SHA-256; 160 output SHA-256 (zeros if none)",
+  "status_codes": "0 ok; 1 malformed request, @@OUT misuse or duplicate environment name; 2 path, reparse, missing file or batch file; 3 executable, input or stdout digest mismatch; 4 DER type check; 5 timeout, output budget, request, command line or environment too large; 6 host or launch failure; 7 output or report exists; 8 tool exit not zero, or pending output gone",
+  "differences_from_python": [
+    "The child environment is only the request entries plus SystemRoot; Python inherited the host environment unless told otherwise. There is no clear_environment_prefixes.",
+    "stderr is never returned, only its length and SHA-256 in the report; on a non-zero status nothing but the status byte is usable.",
+    "The stdout plus stderr budget is combined; Python limited each stream separately.",
+    "Output and report parent directories must already exist; Python created them.",
+    "expected_stdout is a SHA-256 of the exact bytes, not the bytes themselves.",
+    "The report is a fixed binary receipt without argv or input digests; CPU and peak memory cover the whole job, where Python sampled the selected process working set.",
+    "The Ed25519 SubjectPublicKeyInfo length and prefix are not parsed; the caller's pinned SHA-256 of the exact DER stands for them. sign and verify are separate invocations composed by the caller.",
+    "vm.py inspect_tool's repository commit check is a second invocation (git rev-parse HEAD) with field 10.",
+    ".bat and .cmd executables are refused."
+  ],
+  "windows_limits": [
+    "Reparse checks do not detect hard links, SUBST or mapped drives, DOS device mappings or 8.3 short names.",
+    "DLLs and configuration the tool loads itself are not pinned unless listed in field 6; Image File Execution Options and administrator changes are not covered.",
+    "The working directory and the output and report parent directories are not held open, so a writer there could swap them after the check.",
+    "Capture files and the pending output can overshoot their budgets between samples or before the tool exits.",
+    "If writing the success payload fails (status 6), the output and report already published stay."
+  ],
+  "tested_scope": "Wine 9.0 with LC_ALL=C.UTF-8, not a Windows device run. Scratch drivers against this executable, all passing: 33 argument round-trip and limit cases (CommandLineToArgvW echo program authored in XAX, up to 200 arguments, 32767 units with NUL accepted, 32768 refused); 22 environment cases (ignoring the WINE* and SystemDrive entries Wine adds); 76 refusal cases; 41 publication, budget, timeout and report cases; DER check on 55 pinned inputs matching authenticated_cms (8 accepted), 2 index cases and 18 produced outputs; 1 process-tree kill with a control run; 15 further cases; 2214 mutated requests, every exit 0..8 with a matching status byte. OpenSSL 3.5.10 from conda-forge openssl-3.5.10-hcddeb53_0.conda (sha256 9573f874b2873e225e42fff83afa3c37dadab6d4cdf7b511385dbcaef3248d61, scratch only) with synthetic keys, 16 cases: AES-256-GCM CMS encrypt and exact decrypt, wrong key and tampered input publish nothing, plain enveloped-data refused by fields 13 and 14, Ed25519 sign and verify, wrong public key refused by the pinned stdout digest, tampered message refused.",
+  "not_verified": [
+    "Real Windows.",
+    "File symbolic links: Wine does not mark them as reparse points, so a file link ran as executable and as input; only directory links were seen refused.",
+    "Job CPU time and peak memory: Wine reports zero.",
+    "Fault injection into the Windows API calls and disk-full behaviour."
+  ]
+}

@@ -158,3 +158,15 @@ The journal is: `CUMFLOW1`; SHA-256 of planner, planner request and whole reques
 108; plan; receipt count u32; then 48-byte receipts: index u32, opcode, operand, outcome,
 low byte of the exit code, wall milliseconds u64, SHA-256 of stdout. An existing journal
 refuses the flow. Limits: request 196,608 bytes, planner request 65,536, plan 4,097.
+
+### `tool_run`
+
+Fields: 1 executable; 2 its SHA-256; 3 argument (repeatable, UTF-16LE); 4 optional
+working directory; 5 optional stdin file; 6 pinned input (repeatable, SHA-256 then path);
+7 `NAME=value` (repeatable; the tool gets only these and `SystemRoot`); 8 timeout in
+milliseconds; 9 maximum stdout plus stderr; 10 optional SHA-256 of the exact stdout;
+11 optional output file, with 12 its maximum size: an argument equal to `@@OUT` becomes a
+temporary file that is published after all checks; 13 value 1 requires that output to be
+an authenticated CMS envelope; 14 index of a field 6 input that must be one; 15 optional
+report. Result: exit u32, stdout length u64 and SHA-256, output length u64 and SHA-256,
+stdout. The 192-byte report layout is in `host/native/transactions/tool-run-replay.json`.

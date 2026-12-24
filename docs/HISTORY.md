@@ -6,6 +6,17 @@ For the current summary, read [status](STATUS.md).
 
 ## Increments, newest first
 
+### 2026-12-24: Native pinned-tool runner added; encryption works in both directions
+
+`tool_run` starts one hash-checked external tool with a clean environment and publishes its
+output only after every check passed. It contains no cryptography; OpenSSL does that.
+Rebuilt from its record byte for byte. With synthetic keys under Wine 9.0 (OpenSSL 3.5.10
+for Windows), capsules and Ed25519 signatures made by the Python code were accepted by the
+native path and the reverse, four sizes up to 300,001 bytes. Fourteen tampered capsules, an
+unauthenticated one, a wrong recipient and wrong signing keys were all refused with
+nothing published. NOT RUN: any Windows device, real recovery capsules, post-quantum
+recipients. `crypto.py` stays because the Python recovery path still uses it.
+
 ### 2026-12-24: Native workflow runner added
 
 `flow_run` asks a hash-checked planner for the plan, checks every step's program and
