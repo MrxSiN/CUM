@@ -141,6 +141,20 @@ The journal is 200 bytes: `CUMWMAP1`; SHA-256 of source, worker and request at 8
 72; sequence, input and output offsets (u64) at 104, 112 and 120; output SHA-256 at 128;
 state at 160; complete flag at 162; five zero bytes; HMAC-SHA256 of the first 168 bytes.
 
+### `machine_run`
+
+Fields: 1 source, 2 destination, 3 journal, 4 key file, 5 controller, 6 its SHA-256,
+7 kernel (repeatable: number u32, SHA-256, path), 8 profile u8, 9 selector u8, 10 optional
+integer limit, 11 maximum output, 12 maximum storage, 13 maximum stack entries, 14 maximum
+response, 15 maximum handoffs per event, 16 checkpoint interval in events, 17 process
+timeout, 18 overall timeout (10 to 18 are u64, times in milliseconds). Result: events and
+output bytes (u64), output SHA-256.
+
+The journal is: `CUMMRUN1`; SHA-256 of request, source and committed output at 8, 40 and
+72; kernel state at 104; four i64 registers at 120; input offset, output offset, events,
+phase and complete flag (u64) at 152 to 184; eight u64 buffer lengths at 192; four u64
+stack counts at 256; buffers and stacks from 288; HMAC-SHA256 of everything before it.
+
 ### `flow_run`
 
 Fields: 1 journal, 2 planner, 3 planner SHA-256, 4 planner request bytes, 5 planner input

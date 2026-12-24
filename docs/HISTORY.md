@@ -6,6 +6,25 @@ For the current summary, read [status](STATUS.md).
 
 ## Increments, newest first
 
+### 2026-12-24: PowerShell verifier retired; test runner handles arguments and files
+
+`case_runner` now passes program arguments and works in a file sandbox. Rebuilt from its
+record byte for byte; all 64 case files pass under Wine 9.0 (9,588 cases, 0 failures).
+`bundle_verify.cases` holds 78 permanent cases, including every one from the old Python
+test, so `host/verify_bundle.ps1` and `test_offline_bootstrap.py` are deleted. 85 legacy
+files remain. The PowerShell script was never run side by side, because PowerShell is not
+available here. Links, Unicode names and data streams are not in the permanent cases.
+
+### 2026-12-24: Native kernel driver added
+
+`machine_run` feeds a file to a hash-checked byte kernel one event at a time, follows
+handoffs, and can resume from an authenticated journal. Rebuilt from its record byte for
+byte. 161 runs of an independent driver under Wine 9.0 agreed with the Python effect code:
+Brainfuck, Java and Kotlin kernels, killed and resumed runs, and tampered state. A wrong
+checksum on a helper kernel is refused when that kernel is used, as before. Registers are
+signed 64-bit; overflow is refused. NOT RUN: any Windows device and register overflow.
+`machine.py` stays while the Python workflow engine uses it.
+
 ### 2026-12-24: Native pinned-tool runner added; encryption works in both directions
 
 `tool_run` starts one hash-checked external tool with a clean environment and publishes its

@@ -59,8 +59,9 @@ and `stderr_hex`, preserving every byte and rejecting conflicting fields. A
 regression reproduced the failure before the fix; the corrected retained runtime
 then completed both actual VM calls through that CLI.
 
-`host/verify_bundle.ps1` verifies an exact inventory using Windows PowerShell
-before bundled Python or other tools execute. Supply the inventory SHA-256 from
+`bundle_verify` (built from `host/native/bundle_verify.xax`) verifies an exact inventory
+before bundled Python or other tools execute. It replaced the PowerShell script on
+2026-12-24 and has only been tested under Wine. Supply the inventory SHA-256 from
 independent retained trust, and retain/pin this verifier separately too. A public
 key supplied inside an untrusted kit is not its own trust anchor. The verifier
 checks every declared file's bytes/size, directory types, missing/extra entries,
@@ -68,18 +69,13 @@ duplicate paths and reparse points. It does not claim POSIX mode enforcement on
 Windows; exact archive recovery checks the supported mode scope separately.
 
 ```text
-powershell.exe -NoProfile -NonInteractive -File INDEPENDENT/verify_bundle.ps1 -TreeRoot KIT/payload -InventoryPath KIT/payload-inventory.json -InventorySha256 INDEPENDENT_PIN
+INDEPENDENT\bundle_verify.exe C:\KIT\payload C:\KIT\payload-inventory.json INDEPENDENT_PIN
 KIT/payload/python/python.exe -I -B KIT/payload/bytehost/runtime_entry.py service 44 APPROVED/recovery-job.json
 ```
 
-A native replacement, `bundle_verify`, now exists (Wine-tested only). It takes three
-arguments, needs drive-absolute paths with backslashes, prints `PASS <entries> <sha256>`
-or `FAIL <code>`, and refuses files that carry named data streams, such as the
-`Zone.Identifier` mark on downloads:
-
-```text
-INDEPENDENT\bundle_verify.exe C:\KIT\payload C:\KIT\payload-inventory.json INDEPENDENT_PIN
-```
+It needs drive-absolute paths with backslashes, prints `PASS <entries> <sha256>` or
+`FAIL <code>`, and refuses files that carry named data streams, such as the
+`Zone.Identifier` mark on downloads.
 
 Use `-B` explicitly: `-I` ignores `PYTHONDONTWRITEBYTECODE`. Python cache creation
 changed the initially frozen kit and was correctly rejected before execution.

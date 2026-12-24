@@ -10,10 +10,10 @@
   "base_sha256": "be94559c62ed7336258d1bd92615f98aeb9aea7cbe877481eecfbe0fafea1b1e",
   "expected_root": "948d22deaa2f41e913af6b9f4136eb4c4e65691ccba6bb6e0fe623e3ca22c0fc",
   "record": "host/native/transactions/case-runner.batch",
-  "record_sha256": "382b6bf4e7e6742f5590d4d2a64f14c4bc7fdb28acfc2813250ceb2042dc02c1",
+  "record_sha256": "d1dea94549744979b9cdaa129181017d7f926b3f51e4783fed3552fd561bbef8",
   "result": "host/native/case_runner.xax",
-  "result_sha256": "7f01fdcc2c1d3bee57db982d40fbf7f23334d5d72c1d79a3b77f02755e315cb5",
-  "result_root": "305f51e6afa06990b090d669c787f2c18c8503621f2eb0cad1429cbc7d31f10a",
+  "result_sha256": "554d0c81ea07f2a793e30375623e12620c8d1e35636a45a118cf11b20413df4c",
+  "result_root": "a87460608afd6da6d5bccde6528cd5ceb0bf0289c41a2a0c902b01f3d4bb792c",
   "native_steps": [
     "edit base record candidate",
     "verify candidate diagnostic",
@@ -26,7 +26,7 @@
     0,
     0
   ],
-  "result_executable_sha256": "3047c2b4bb144a6a744283b874cf9bf8e0814a2e38c1ef2817bfffc12a550cd3",
-  "contract": "Reads a CUMCASES1 file on stdin (docs/migration/PLAN.md H11), starts each named program with the case input, compares exact stdout and exit code, prints PASS/FAIL counts; exit 0 only when every case passed and there was at least one. Case bytes are capped at 131136; a case has 60 seconds.",
-  "tested_scope": "Wine 9.0, not a Windows device; the per-case timeout path was NOT RUN"
+  "result_executable_sha256": "1b849a92eb6bf62b02212dfa7e12365b5239e8536f5ffb96b2509f57c32279d7",
+  "contract": "Reads a CUMCASES1 or CUMCASES2 file on stdin (format: docs/LANGUAGE_MIGRATION.md, Case files), starts each named program with the case input, compares exact stdout and exit code, prints PASS/FAIL counts; exit 0 only when every case passed and there was at least one, 1 failed or no cases, 3 malformed file, 6 host failure. CUMCASES2 adds program arguments, a build\\cs sandbox (create, write, delete, check) and absolute-path and length placeholders. Case data is capped at 131136 bytes; a case has 60 seconds.",
+  "tested_scope": "Wine 9.0, not a Windows device. All 63 files in tests/cases passed (9510 cases). CUMCASES2 positive and negative probes of every directive and placeholder, program argument, size limits, a planted directory link (refused, nothing outside touched) and the 60 second timeout (exit 6 after 60.1 s, hung process gone) passed; probes used a scratch XAX program that is not in the repository. Wine does not report a Unix symlink to a file as a reparse point, so emptying the sandbox deleted such a link's target; Unicode names needed a UTF-8 locale."
 }

@@ -82,7 +82,7 @@ Mentions below of `test_presentation.py` and of planner checks describe earlier 
   of rejected mapped output. `test_presentation.py` checks comment headers and
   restricted HTML mapping. The full native fixture flow has 512 comparisons.
 - `test_service_output.py` covers lossless binary CLI JSON and ambiguous-field
-  rejection. `test_offline_bootstrap.py` checks PowerShell exact-tree validation
+  rejection. `tests/cases/bundle_verify.cases` checks exact-tree validation of a kit
   and changed, extra, missing or wrongly pinned material.
 - `test_workflow_draft.py`, `test_git_transport.py`, `test_isolated_recovery.py`,
   `test_runtime_bundle.py`, `test_trusted_inputs.py` and the policy/storage/transport

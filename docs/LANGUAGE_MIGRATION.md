@@ -10,27 +10,55 @@ executable code is canonical XAX (see [the plan](migration/PLAN.md)).
 - **Native test runner (H11):** `host/native/case_runner.xax` runs the case files.
 - **Native reference interpreter (T1):** `host/native/bf_reference.xax`. The Python
   `tests/reference.py` stays until the remaining Python tests stop importing it.
-- **Python and others:** 7 Python files retired. 82 Python, three Java, one Kotlin
-  and one PowerShell file remain, including the whole Python host.
+- **Python and others:** 8 Python files and the PowerShell file retired. 81 Python,
+  three Java and one Kotlin file remain, including the whole Python host.
 
 A legacy file goes only after its replacement passed executed parity and nothing
 still runs it. Results: [evidence](../evidence/native-core-parity-2026-12-24.json).
 
 ### Case files
 
-`tests/cases/<unit>.cases` is LF text. The first line is `CUMCASES1`; `#` starts a comment.
+`tests/cases/<unit>.cases` is LF text, one directive per line. The first line is
+`CUMCASES1` or `CUMCASES2`; `#` starts a comment.
 
 | Line | Meaning |
 |---|---|
-| `P build\native\<unit>.exe` | program for the lines that follow; expected exit returns to 0 |
+| `P build\native\<unit>.exe` | program for the following cases; expected exit returns to 0; clears `A` |
 | `X <8 hex digits>` | expected process exit code, little-endian |
-| `T <stdin hex>=<stdout hex>` | exact output and exit code |
-| `R <stdin hex>=<hex byte>` | refusal: only the last output byte is compared |
+| `T <stdin hex>=<stdout hex>` | case: exact output and exit code |
+| `R <stdin hex>=<hex byte>` | refusal case: exit code and last output byte, which must be nonzero |
 
-Run it from a directory holding `build\native\*.exe`: `case_runner.exe < tests\cases\<unit>.cases`.
-Exit 0 means every case passed and there was at least one; 1 failures or no cases;
-3 malformed file; 6 a program could not be started. Case data is limited to
-131,136 bytes and each case to 60 seconds. Program arguments are not supported yet.
+Only `CUMCASES2` files may use these:
+
+| Line | Meaning |
+|---|---|
+| `A <hex of UTF-16LE>` | the command line becomes `"<program>" <text>`; `A` alone clears it |
+| `D <path>` | create a directory; its parent must exist |
+| `F <path>=<hex>` | create or replace a file with these bytes |
+| `K <path>` | delete one file or empty directory |
+| `C <path>=<hex>` | case: the file exists with exactly these bytes |
+| `G <path>` | case: nothing exists at the path |
+| `Z` | empty the sandbox |
+
+The sandbox is `build\cs` below the current directory (`build` must exist). It is emptied
+at the start and end of a run. Paths are relative, use `\` and only ASCII letters, digits,
+`_ - . space`; a segment may not be empty or end in a dot or space. The runner refuses to
+work through reparse points.
+
+Placeholders, replaced before launch in `A` text and stdin: `@@CS` (absolute sandbox path)
+and `@@BN` (absolute `build\native`), both UTF-16LE. In stdin only, ASCII
+`@@LEN32:`data`@@END` becomes the u32le length of the substituted data, then the data;
+these do not nest. `F`, `C` and expected output are not substituted.
+
+Run it from a directory holding `build\native\*.exe`, one runner per directory:
+`case_runner.exe < tests\cases\<unit>.cases`. Exit 0 means every case passed and there was
+at least one; 1 a failure or no cases; 3 malformed file; 6 host failure, including a case
+over 60 seconds. A stop on 3 or 6 prints `BAD <line>`. A timeout ends only the started
+process, not its children. Stdin, expected output and file data are limited to 131,136
+bytes each.
+
+Under Wine a Unix symlink to a file is not seen as a link, so never plant one in the
+sandbox: its target could be changed. File names outside ASCII need a UTF-8 locale.
 
 ## Earlier record (2026-11)
 

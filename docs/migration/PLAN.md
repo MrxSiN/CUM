@@ -87,7 +87,7 @@ replacement passes parity; the column gives the target.
 | `bytehost/storage.py`, `scope.py`, `securestore.py`, `metadata.py`, `projection.py` | H4 `tree_store` | XAX | confined paths, reparse/ADS/8.3/trailing-dot/device-name rejection, atomic replace, inventory digests, owner-only ACL, deny-write capture |
 | `bytehost/guards.py`, `discovery.py` | H4 enumerates; C2 policies decide | XAX | same approvals and refusals on the old cases |
 | `bytehost/vm.py`, `machine.py`, `worker.py`, `assembly.py` | H5 `workflow_vm` | XAX | instruction-by-instruction parity on the C3 plans (first against the legacy BF plans); resumable state record with integrity check |
-| `bytehost/trusted.py`, `build.py`, `bundle.py`, `trusted_recovery.py`, `verify_bundle.ps1` | H6 `tool_pin` (SHA-256 via `bcrypt.dll`, dependency lock, receipts) | XAX | wrong digest, relative path, link/junction, swapped file all refused |
+| `bytehost/trusted.py`, `build.py`, `bundle.py`, `trusted_recovery.py` | H6 `tool_pin` (SHA-256 via `bcrypt.dll`, dependency lock, receipts) | XAX | wrong digest, relative path, link/junction, swapped file all refused |
 | `bytehost/crypto.py` | H7 `openssl_invoke`; argv quoting from C6 | XAX | existing AES-256-GCM CMS + Ed25519 recovery baseline still restores the 97-file scope |
 | `bytehost/git_transport.py`, `archive.py` | H8 `git_invoke` (hooks, filters, system/global config disabled) | XAX | staged index, forced add, history and hostile-clone cases |
 | `bytehost/metrics.py`, `resources.py` | H9 `measure` | XAX | raw per-sample records; no estimate when a counter is unavailable |

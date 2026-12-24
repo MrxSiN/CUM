@@ -4,7 +4,7 @@
   "status": "PARTIAL",
   "policy": "Canonical XAX only",
   "scope": "All tracked owned implementation, providers, tests, fixtures and executable scripts",
-  "foreign_file_count": 87,
+  "foreign_file_count": 85,
   "replacement_draft": "docs/migration/PLAN.md",
   "entries": [
     {
@@ -335,11 +335,12 @@
     {
       "path": "host/verify_bundle.ps1",
       "language": ".ps1",
-      "source_written": false,
-      "compiled": false,
-      "executed": false,
-      "tested": false,
-      "retired": false
+      "source_written": true,
+      "compiled": true,
+      "executed": true,
+      "tested": true,
+      "retired": true,
+      "replacement": "host/native/bundle_verify.xax with tests/cases/bundle_verify.cases"
     },
     {
       "path": "tests/__init__.py",
@@ -599,11 +600,12 @@
     {
       "path": "tests/test_offline_bootstrap.py",
       "language": ".py",
-      "source_written": false,
-      "compiled": false,
-      "executed": false,
-      "tested": false,
-      "retired": false
+      "source_written": true,
+      "compiled": true,
+      "executed": true,
+      "tested": true,
+      "retired": true,
+      "replacement": "host/native/bundle_verify.xax with tests/cases/bundle_verify.cases"
     },
     {
       "path": "tests/test_policies.py",
