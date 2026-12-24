@@ -6,6 +6,20 @@ For the current summary, read [status](STATUS.md).
 
 ## Increments, newest first
 
+### 2026-12-24: Native Git capture; Git audit reads discovery reports
+
+`git_capture` exports chosen paths of one exact commit with its inventory and provenance.
+`git_stage` and `git_audit` no longer need the inventory checksum in advance, and
+`git_audit` can take the private entries from a report made earlier in the same job. All
+three rebuilt from their records byte for byte. An independent check found that the first
+build followed local line-ending settings; that was fixed before this commit. Afterwards
+97 captures and 75 stage or audit repositories gave no wrong result under Wine 9.0 with Git
+2.47.1, and all 30 planted leaks were caught. Unlike the Python code, capture ignores
+machine and local line-ending settings and refuses a non-empty `.git/info/attributes`.
+Known limit: files using `export-subst` with `%d`, `%D` or `%(describe)` still depend on
+the repository's branches and tags, and a repository below the top level can read the
+working `.mailmap`. NOT RUN: any Windows device, linked report files.
+
 ### 2026-12-24: Native Linux guest agent for isolated virtual machines
 
 `vm_guest` runs one isolated job inside the virtual machine and speaks the same protocol

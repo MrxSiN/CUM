@@ -1,0 +1,43 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "host/bytehost/archive.py (capture(), with _unpack_members)",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/git-capture.batch",
+  "record_sha256": "96eaeb86f6d9247995578a07f693df8c6d311792cec30f8713cd9c5b2aaf1018",
+  "result": "host/native/git_capture.xax",
+  "result_sha256": "3a7968c9af1c47cfc2b3542e3c81b58c8c84d539120299d070c9502eb900fc5e",
+  "result_root": "d3a77d6c9d7a9faf765e89ce6f40fe6a5c3087f7acce70f56f94f56820108e4c",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "07e415144d7bb7e5e6f9554d01a00311ac938a63067d4e2dfca0781ff2d59ba6",
+  "contract": "BREC fields 1 git executable, 2 its SHA-256, 3 repository, 4 empty hooks directory, 5 new destination, 6 new manifest path, 7+ committed paths (UTF-8, at most 1024), 8 scratch directory, 9 timeout ms, 10 metadata bytes, 11 archive bytes, 12* environment entries (UTF-16LE), 13 full commit id (ASCII), 14 entry budget, 15 new provenance path. Exports the commit's selected paths with git archive into a staging sibling, renames it to the destination, then writes the BYTE-TREE-SHA256-NFC manifest and BYTE-GIT-CAPTURE provenance. Success: entry count u64 and status 0; else one status byte (1 request, 2 path or name, 3 identity, 4 content or repository refused, 5 budget, 6 host or git, 7 exists). Output depends on the commit: local autocrlf, eol, ignoreCase, abbrev, output encoding and mailmap settings are overridden, and a non-empty info/attributes is refused with 4.",
+  "parity": "273 checks on the delivered executable, including 120 random repositories whose tree, manifest (Python modes rewritten to the Windows rule) and provenance matched capture() byte for byte, MinGit 2.47.1 against the host git for Python; plus 41 crafted-archive checks on a variant build whose only change reads the tar from a file instead of running git archive. Drivers are not committed.",
+  "tested_scope": "Wine 9.0, not a Windows device run. NOT RUN: junctions and Windows reparse attributes, alternate data streams, disk-full and other host I/O failures, concurrent modification, shallow or partial clones, the 8192-entry and 4 MiB manifest limits.",
+  "behaviour_differences": [
+    "Intentional: output depends only on the commit. No system or global config or attributes; repository core.autocrlf, core.eol, core.ignoreCase and core.attributesFile are overridden; committed .gitattributes still apply; a non-empty info/attributes is refused (Python honours all of these)",
+    "export-subst: abbreviations are full (core.abbrev=no), messages are UTF-8, mailmap settings are ignored, and for a top-level repository so is the working-tree .mailmap; %d, %D and %(describe) still follow the refs, and a subdirectory repository still reads the working-tree .mailmap",
+    "Request is BREC; success returns the entry count instead of the record",
+    "tar.umask is fixed at 0002, gpg programs are NUL so export-subst %G? gives N, core.fsmonitor, hooks and attributesFile are off, replace refs are ignored",
+    "A repository with any configured smudge or process filter is refused, used or not",
+    "Child environment is only the listed entries plus SystemRoot and fixed GIT_* guards",
+    "Archive is held in the scratch directory, not beside the stage; JSON records are published by rename without overwrite instead of hard link",
+    "Reparse points in parents of the manifest and provenance paths are refused",
+    "Only the tar layout the pinned git writes is accepted; a fully export-ignored selection is status 4 (Python fails with ReadError)",
+    "Name collisions use upcase folding; limits: 8192 entries, 1024 paths, 2 MiB metadata, 4 MiB manifest, 32000-unit command line"
+  ]
+}

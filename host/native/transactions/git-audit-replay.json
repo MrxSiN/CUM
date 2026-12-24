@@ -10,15 +10,40 @@
   "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
   "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
   "record": "host/native/transactions/git-audit.batch",
-  "record_sha256": "017ac9962b7dcbdc024b8be737b7db4fd70539fcc5b4647f36f20cf24e250ce7",
+  "record_sha256": "57787323d2776ab2020ae06b9396d193287a4aeceb58f0c6d92d38b5b411fdda",
   "result": "host/native/git_audit.xax",
-  "result_sha256": "6b2d417b2e7a5910dccba3923de6fe31c44bcbe0ae5bc612cab49ace2e864408",
-  "result_root": "0743571749a766268ebb22d00c572782338a57793592141770cfb254898df279",
-  "native_steps": ["edit base record candidate", "verify candidate diagnostic", "build candidate executable provenance"],
-  "successful_exit_codes": [0, 0, 0],
-  "result_executable_sha256": "16c92e130f7736f75c296386a610d0aaf1cf078dea8f024fc4740803badbca1b",
-  "contract": "git_audit.exe takes fields 1-21, checks HEAD against the inventory and every blob reachable from all refs against the private digests through the pinned selector and predicate, and answers committed files u64, blobs scanned u64 and status 0, else one status byte with no digest or path.",
-  "parity": "114 scratch-driver checks over both Git units, all passing, against MinGit 2.47.1 git.exe and synthetic repositories; the drivers are not committed",
+  "result_sha256": "0e967680c1ebb969f4374c6662092240349ac2e4c545477341bb36e66b21ba10",
+  "result_root": "acb385b0380ec63e2fbaaac71e6efcab9d657aacdc96879d48b929cf81db735c",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "3f434df0c99462cd10d77bd8548f36feda7fe61a3fb1aa4f79d77bf455aec102",
+  "contract": "git_audit.exe takes fields 1-21, checks HEAD against the inventory and every blob reachable from all refs against the private digests through the pinned selector and predicate, and answers committed files u64, blobs scanned u64 and status 0, else one status byte with no digest or path. Field 6 is optional as in git_stage. Optional fields 22 report path, 23 record list name, 24 digest name, 25+ selection names (at most 16, in order) come together and add the private entries of a discovery report to fields 17 and 18; a report with records but none carrying the digest is refused with 4.",
+  "parity": "187 scratch-driver checks over both Git units (git_stage and git_audit), all passing on the delivered executables, against MinGit 2.47.1 git.exe and synthetic repositories; the drivers are not committed",
   "tested_scope": "Wine 9.0, not a Windows device run. Not exercised: junctions, alternate data streams, Windows reparse attributes on files, allocation failure, host I/O errors, a hung child beyond a 1 ms timeout.",
-  "behaviour_differences": ["Request is BREC on stdin, not a JSON spec", "Inventory must be canonical JSON", "Child environment is only the listed entries plus SystemRoot and fixed GIT_* guards; GIT_* or SystemRoot entries are refused", "Adds --no-replace-objects and -c core.fsmonitor=false, core.attributesFile=NUL, protocol.allow=never, core.untrackedCache=false", "git stderr goes to NUL and is not budgeted", "Pinned executables are hashed once and held open deny-write instead of rehashed per launch; git DLLs are not pinned", "Hooks directory must be empty", "Name collisions use upcase folding, not casefold", "Limits: request 1 MiB, inventory 1 MiB, git metadata 2 MiB, 8192 tree entries", "No report file; payload only", "Selector and predicate get the sanitized environment and the scratch directory as working directory", "facts_per_record 0 is refused and a record holds at most 32767 facts; at most 65536 private digests"]
+  "behaviour_differences": [
+    "Request is BREC on stdin, not a JSON spec",
+    "Inventory must be canonical JSON",
+    "Child environment is only the listed entries plus SystemRoot and fixed GIT_* guards; GIT_* or SystemRoot entries are refused",
+    "Adds --no-replace-objects and -c core.fsmonitor=false, core.attributesFile=NUL, protocol.allow=never, core.untrackedCache=false",
+    "git stderr goes to NUL and is not budgeted",
+    "Pinned executables are hashed once and held open deny-write instead of rehashed per launch; git DLLs are not pinned",
+    "Hooks directory must be empty",
+    "Name collisions use upcase folding, not casefold",
+    "Limits: request 1 MiB, inventory 1 MiB, git metadata 2 MiB, 8192 tree entries",
+    "No report file; payload only",
+    "Selector and predicate get the sanitized environment and the scratch directory as working directory",
+    "facts_per_record 0 is refused and a record holds at most 32767 facts; at most 65536 private digests",
+    "The private records report must be canonical JSON (storage.canonical form) of at most 4 MiB, read once",
+    "A report record list whose records all lack the digest field is refused (Python passes)",
+    "A digest value must be 64 lowercase hex and every record must be an object",
+    "At least one selection field is required"
+  ]
 }

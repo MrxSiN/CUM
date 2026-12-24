@@ -913,50 +913,53 @@ N40 constant 17 -> T0
 N41 int.compare P23 N40 -> T6 [1]
 N42 constant 18 -> T0
 N43 int.compare P23 N42 -> T6 [1]
-N44 bit.or N37 N39 -> T6
-N45 bit.or N44 N41 -> T6
-N46 bit.or N45 N43 -> T6
-N47 int.zero.extend N35 -> T0
-N48 int.zero.extend N46 -> T0
-N49 constant 1 -> T0
-N50 sub.wrap N49 N48 -> T0
-N51 bit.and N47 N50 -> T0
-N52 constant 0 -> T0
-N53 int.compare N51 N52 -> T6 [2]
-N54 sub.wrap P28 P25 -> T0
-N55 int.compare P24 N54 -> T6 [5]
-N56 bit.or N33 N34 -> T6
-N57 bit.or N56 N53 -> T6
-N58 bit.or N57 N55 -> T6
-N59 constant 1 -> T0
-N60 call.direct entity=@chk N58 N59 P29 P30 P31 P32 P33 -> T1,T2,T3,T4,T5
-N61 constant 16 -> T0
-N62 mul.wrap P23 N61 -> T0
-N63 constant 512 -> T0
-N64 add.wrap N62 N63 -> T0
-cbr N35 B5(N64,P23,P24,P25,P27,P28,N60,N60.R1,N60.R2,N60.R3,N60.R4) B4(N64,P23,P24,P25,P27,P28,N60,N60.R1,N60.R2,N60.R3,N60.R4)
+N44 constant 25 -> T0
+N45 int.compare P23 N44 -> T6 [1]
+N46 bit.or N37 N39 -> T6
+N47 bit.or N46 N41 -> T6
+N48 bit.or N47 N43 -> T6
+N49 bit.or N48 N45 -> T6
+N50 int.zero.extend N35 -> T0
+N51 int.zero.extend N49 -> T0
+N52 constant 1 -> T0
+N53 sub.wrap N52 N51 -> T0
+N54 bit.and N50 N53 -> T0
+N55 constant 0 -> T0
+N56 int.compare N54 N55 -> T6 [2]
+N57 sub.wrap P28 P25 -> T0
+N58 int.compare P24 N57 -> T6 [5]
+N59 bit.or N33 N34 -> T6
+N60 bit.or N59 N56 -> T6
+N61 bit.or N60 N58 -> T6
+N62 constant 1 -> T0
+N63 call.direct entity=@chk N61 N62 P29 P30 P31 P32 P33 -> T1,T2,T3,T4,T5
+N64 constant 16 -> T0
+N65 mul.wrap P23 N64 -> T0
+N66 constant 512 -> T0
+N67 add.wrap N65 N66 -> T0
+cbr N35 B5(N67,P23,P24,P25,P27,P28,N63,N63.R1,N63.R2,N63.R3,N63.R4) B4(N67,P23,P24,P25,P27,P28,N63,N63.R1,N63.R2,N63.R3,N63.R4)
 B4(P34:T0,P35:T0,P36:T0,P37:T0,P38:T0,P39:T0,P40:T1,P41:T2,P42:T3,P43:T4,P44:T5)
-N65 constant 65536 -> T0
-N66 add.wrap P37 N65 -> T0
-N67 call.direct entity=@p32 P34 N66 P40 P41 P42 P43 P44 -> T1,T2,T3,T4,T5
-N68 constant 4 -> T0
-N69 add.wrap P34 N68 -> T0
-N70 call.direct entity=@p32 N69 P36 N67 N67.R1 N67.R2 N67.R3 N67.R4 -> T1,T2,T3,T4,T5
-N71 constant 8 -> T0
+N68 constant 65536 -> T0
+N69 add.wrap P37 N68 -> T0
+N70 call.direct entity=@p32 P34 N69 P40 P41 P42 P43 P44 -> T1,T2,T3,T4,T5
+N71 constant 4 -> T0
 N72 add.wrap P34 N71 -> T0
-N73 constant 1 -> T0
-N74 call.direct entity=@p32 N72 N73 N70 N70.R1 N70.R2 N70.R3 N70.R4 -> T1,T2,T3,T4,T5
-N75 add.wrap P37 P36 -> T0
-br B1(N75,P35,P38,P39,N74,N74.R1,N74.R2,N74.R3,N74.R4)
+N73 call.direct entity=@p32 N72 P36 N70 N70.R1 N70.R2 N70.R3 N70.R4 -> T1,T2,T3,T4,T5
+N74 constant 8 -> T0
+N75 add.wrap P34 N74 -> T0
+N76 constant 1 -> T0
+N77 call.direct entity=@p32 N75 N76 N73 N73.R1 N73.R2 N73.R3 N73.R4 -> T1,T2,T3,T4,T5
+N78 add.wrap P37 P36 -> T0
+br B1(N78,P35,P38,P39,N77,N77.R1,N77.R2,N77.R3,N77.R4)
 B5(P45:T0,P46:T0,P47:T0,P48:T0,P49:T0,P50:T0,P51:T1,P52:T2,P53:T3,P54:T4,P55:T5)
-N76 constant 8 -> T0
-N77 add.wrap P45 N76 -> T0
-N78 call.direct entity=@u32 N77 P51 P52 P53 P54 P55 -> T0,T1,T2,T3,T4,T5
-N79 constant 1 -> T0
-N80 add.wrap N78 N79 -> T0
-N81 call.direct entity=@p32 N77 N80 N78.R1 N78.R2 N78.R3 N78.R4 N78.R5 -> T1,T2,T3,T4,T5
-N82 add.wrap P48 P47 -> T0
-br B1(N82,P46,P49,P50,N81,N81.R1,N81.R2,N81.R3,N81.R4)
+N79 constant 8 -> T0
+N80 add.wrap P45 N79 -> T0
+N81 call.direct entity=@u32 N80 P51 P52 P53 P54 P55 -> T0,T1,T2,T3,T4,T5
+N82 constant 1 -> T0
+N83 add.wrap N81 N82 -> T0
+N84 call.direct entity=@p32 N80 N83 N81.R1 N81.R2 N81.R3 N81.R4 N81.R5 -> T1,T2,T3,T4,T5
+N85 add.wrap P48 P47 -> T0
+br B1(N85,P46,P49,P50,N84,N84.R1,N84.R2,N84.R3,N84.R4)
 T0 bits32
 T1 form2 ed7f465bd391df681fba3366051d89f1cf6dbd0fa4983971d7bb14a55f889d29
 T2 form4 9b6ee16ce67e0e1168646ab2973ca894dff29c98c250689fb35697289a5fae17
@@ -2906,6 +2909,28 @@ T5 bits32
 T6 bits64
 T7 bits1
 end
+define @optdig
+(T0,T1,T2,T3,T4)->(T0,T1,T2,T3,T4)
+B0(P0:T0,P1:T1,P2:T2,P3:T3,P4:T4)
+N0 constant 6 -> T5
+N1 call.direct entity=@fcnt N0 P0 P1 P2 P3 P4 -> T5,T0,T1,T2,T3,T4
+N2 constant 0 -> T5
+N3 int.compare N1 N2 -> T6 [1]
+cbr N3 B2(N1.R1,N1.R2,N1.R3,N1.R4,N1.R5) B1(N1.R1,N1.R2,N1.R3,N1.R4,N1.R5)
+B1(P5:T0,P6:T1,P7:T2,P8:T3,P9:T4)
+N4 constant 6 -> T5
+N5 call.direct entity=@fdig N4 P5 P6 P7 P8 P9 -> T5,T0,T1,T2,T3,T4
+ret N5.R1 N5.R2 N5.R3 N5.R4 N5.R5
+B2(P10:T0,P11:T1,P12:T2,P13:T3,P14:T4)
+ret P10 P11 P12 P13 P14
+T0 form2 ed7f465bd391df681fba3366051d89f1cf6dbd0fa4983971d7bb14a55f889d29
+T1 form4 9b6ee16ce67e0e1168646ab2973ca894dff29c98c250689fb35697289a5fae17
+T2 form3 2b2704e5644b2a600cc1c05f91f133f54c03637cddb3aaf658a635fff068bd0a
+T3 form3 ea03b918f20d0a81a33884ee817f029b0acdbece68ae2d7bd3eeb935ccf3485b
+T4 form3 c0bccc4581f6497319c020d4f090f292851eaca295e91a3814668574aa3ec567
+T5 bits32
+T6 bits1
+end
 define @setup
 (T0,T1,T2,T3,T4)->(T0,T1,T2,T3,T4)
 B0(P0:T0,P1:T1,P2:T2,P3:T3,P4:T4)
@@ -2930,27 +2955,26 @@ N17 constant 8 -> T5
 N18 call.direct entity=@pathfield N17 N16.R1 N16.R2 N16.R3 N16.R4 N16.R5 -> T5,T0,T1,T2,T3,T4
 N19 constant 2 -> T5
 N20 call.direct entity=@fdig N19 N18.R1 N18.R2 N18.R3 N18.R4 N18.R5 -> T5,T0,T1,T2,T3,T4
-N21 constant 6 -> T5
-N22 call.direct entity=@fdig N21 N20.R1 N20.R2 N20.R3 N20.R4 N20.R5 -> T5,T0,T1,T2,T3,T4
-N23 constant 3 -> T5
-N24 call.direct entity=@dirfield N23 N22.R1 N22.R2 N22.R3 N22.R4 N22.R5 -> T0,T1,T2,T3,T4
-N25 constant 4 -> T5
-N26 call.direct entity=@dirfield N25 N24 N24.R1 N24.R2 N24.R3 N24.R4 -> T0,T1,T2,T3,T4
-N27 call.direct entity=@mustempty N26 N26.R1 N26.R2 N26.R3 N26.R4 -> T0,T1,T2,T3,T4
-N28 constant 8 -> T5
-N29 call.direct entity=@dirfield N28 N27 N27.R1 N27.R2 N27.R3 N27.R4 -> T0,T1,T2,T3,T4
-N30 constant 8 -> T5
-N31 call.direct entity=@foff N30 N29 N29.R1 N29.R2 N29.R3 N29.R4 -> T5,T0,T1,T2,T3,T4
-N32 constant 11481088 -> T5
-N33 call.direct entity=@copyw N32 N31 N18 N31.R1 N31.R2 N31.R3 N31.R4 N31.R5 -> T0,T1,T2,T3,T4
-N34 constant 2 -> T5
-N35 mul.wrap N18 N34 -> T5
-N36 constant 11481088 -> T5
-N37 add.wrap N35 N36 -> T5
-N38 constant 0 -> T5
-N39 call.direct entity=@p16 N37 N38 N33 N33.R1 N33.R2 N33.R3 N33.R4 -> T0,T1,T2,T3,T4
-N40 call.direct entity=@envbuild N39 N39.R1 N39.R2 N39.R3 N39.R4 -> T0,T1,T2,T3,T4
-ret N40 N40.R1 N40.R2 N40.R3 N40.R4
+N21 call.direct entity=@optdig N20.R1 N20.R2 N20.R3 N20.R4 N20.R5 -> T0,T1,T2,T3,T4
+N22 constant 3 -> T5
+N23 call.direct entity=@dirfield N22 N21 N21.R1 N21.R2 N21.R3 N21.R4 -> T0,T1,T2,T3,T4
+N24 constant 4 -> T5
+N25 call.direct entity=@dirfield N24 N23 N23.R1 N23.R2 N23.R3 N23.R4 -> T0,T1,T2,T3,T4
+N26 call.direct entity=@mustempty N25 N25.R1 N25.R2 N25.R3 N25.R4 -> T0,T1,T2,T3,T4
+N27 constant 8 -> T5
+N28 call.direct entity=@dirfield N27 N26 N26.R1 N26.R2 N26.R3 N26.R4 -> T0,T1,T2,T3,T4
+N29 constant 8 -> T5
+N30 call.direct entity=@foff N29 N28 N28.R1 N28.R2 N28.R3 N28.R4 -> T5,T0,T1,T2,T3,T4
+N31 constant 11481088 -> T5
+N32 call.direct entity=@copyw N31 N30 N18 N30.R1 N30.R2 N30.R3 N30.R4 N30.R5 -> T0,T1,T2,T3,T4
+N33 constant 2 -> T5
+N34 mul.wrap N18 N33 -> T5
+N35 constant 11481088 -> T5
+N36 add.wrap N34 N35 -> T5
+N37 constant 0 -> T5
+N38 call.direct entity=@p16 N36 N37 N32 N32.R1 N32.R2 N32.R3 N32.R4 -> T0,T1,T2,T3,T4
+N39 call.direct entity=@envbuild N38 N38.R1 N38.R2 N38.R3 N38.R4 -> T0,T1,T2,T3,T4
+ret N39 N39.R1 N39.R2 N39.R3 N39.R4
 T0 form2 ed7f465bd391df681fba3366051d89f1cf6dbd0fa4983971d7bb14a55f889d29
 T1 form4 9b6ee16ce67e0e1168646ab2973ca894dff29c98c250689fb35697289a5fae17
 T2 form3 2b2704e5644b2a600cc1c05f91f133f54c03637cddb3aaf658a635fff068bd0a
@@ -3044,13 +3068,21 @@ N73 constant 6 -> T5
 N74 call.direct entity=@chk N72 N73 N66 N66.R1 N70.R3 N70.R1 N70.R2 -> T0,T1,T2,T3,T4
 N75 call.foreign entity=@BCryptDestroyHash N59 N74.R3 N74.R4 N74.R2 -> T5,T3,T4,T2
 N76 constant 6 -> T5
-N77 call.direct entity=@fdig N76 N74 N74.R1 N75.R3 N75.R1 N75.R2 -> T5,T0,T1,T2,T3,T4
-N78 call.direct entity=@dgeq N77 N77.R1 N77.R2 N77.R3 N77.R4 N77.R5 -> T5,T0,T1,T2,T3,T4
-N79 constant 0 -> T5
-N80 int.compare N78 N79 -> T6 [1]
-N81 constant 3 -> T5
-N82 call.direct entity=@chk N80 N81 N78.R1 N78.R2 N78.R3 N78.R4 N78.R5 -> T0,T1,T2,T3,T4
-ret N82 N82.R1 N82.R2 N82.R3 N82.R4
+N77 call.direct entity=@fcnt N76 N74 N74.R1 N75.R3 N75.R1 N75.R2 -> T5,T0,T1,T2,T3,T4
+N78 constant 0 -> T5
+N79 int.compare N77 N78 -> T6 [1]
+cbr N79 B4(N77.R1,N77.R2,N77.R3,N77.R4,N77.R5) B5(N77.R1,N77.R2,N77.R3,N77.R4,N77.R5)
+B4(P27:T0,P28:T1,P29:T2,P30:T3,P31:T4)
+ret P27 P28 P29 P30 P31
+B5(P32:T0,P33:T1,P34:T2,P35:T3,P36:T4)
+N80 constant 6 -> T5
+N81 call.direct entity=@fdig N80 P32 P33 P34 P35 P36 -> T5,T0,T1,T2,T3,T4
+N82 call.direct entity=@dgeq N81 N81.R1 N81.R2 N81.R3 N81.R4 N81.R5 -> T5,T0,T1,T2,T3,T4
+N83 constant 0 -> T5
+N84 int.compare N82 N83 -> T6 [1]
+N85 constant 3 -> T5
+N86 call.direct entity=@chk N84 N85 N82.R1 N82.R2 N82.R3 N82.R4 N82.R5 -> T0,T1,T2,T3,T4
+ret N86 N86.R1 N86.R2 N86.R3 N86.R4
 T0 form2 ed7f465bd391df681fba3366051d89f1cf6dbd0fa4983971d7bb14a55f889d29
 T1 form4 9b6ee16ce67e0e1168646ab2973ca894dff29c98c250689fb35697289a5fae17
 T2 form3 2b2704e5644b2a600cc1c05f91f133f54c03637cddb3aaf658a635fff068bd0a
@@ -5095,59 +5127,57 @@ N9 constant 4 -> T5
 N10 call.direct entity=@need N9 N8 N8.R1 N8.R2 N8.R3 N8.R4 -> T0,T1,T2,T3,T4
 N11 constant 5 -> T5
 N12 call.direct entity=@need N11 N10 N10.R1 N10.R2 N10.R3 N10.R4 -> T0,T1,T2,T3,T4
-N13 constant 6 -> T5
+N13 constant 8 -> T5
 N14 call.direct entity=@need N13 N12 N12.R1 N12.R2 N12.R3 N12.R4 -> T0,T1,T2,T3,T4
-N15 constant 8 -> T5
+N15 constant 9 -> T5
 N16 call.direct entity=@need N15 N14 N14.R1 N14.R2 N14.R3 N14.R4 -> T0,T1,T2,T3,T4
-N17 constant 9 -> T5
+N17 constant 10 -> T5
 N18 call.direct entity=@need N17 N16 N16.R1 N16.R2 N16.R3 N16.R4 -> T0,T1,T2,T3,T4
-N19 constant 10 -> T5
+N19 constant 11 -> T5
 N20 call.direct entity=@need N19 N18 N18.R1 N18.R2 N18.R3 N18.R4 -> T0,T1,T2,T3,T4
-N21 constant 11 -> T5
-N22 call.direct entity=@need N21 N20 N20.R1 N20.R2 N20.R3 N20.R4 -> T0,T1,T2,T3,T4
-N23 call.direct entity=@init N22 N22.R1 N22.R2 N22.R3 N22.R4 -> T0,T1,T2,T3,T4
-N24 call.direct entity=@setup N23 N23.R1 N23.R2 N23.R3 N23.R4 -> T0,T1,T2,T3,T4
-N25 call.direct entity=@expected N24 N24.R1 N24.R2 N24.R3 N24.R4 -> T0,T1,T2,T3,T4
-N26 constant 1 -> T5
-N27 constant 2 -> T5
-N28 constant 11534336 -> T5
-N29 constant 400 -> T5
-N30 call.direct entity=@pin N26 N27 N28 N29 N25 N25.R1 N25.R2 N25.R3 N25.R4 -> T0,T1,T2,T3,T4
-N31 call.direct entity=@prefix N30 N30.R1 N30.R2 N30.R3 N30.R4 -> T0,T1,T2,T3,T4
-N32 constant 0 -> T5
-br B1(N32,N31,N31.R1,N31.R2,N31.R3,N31.R4)
+N21 call.direct entity=@init N20 N20.R1 N20.R2 N20.R3 N20.R4 -> T0,T1,T2,T3,T4
+N22 call.direct entity=@setup N21 N21.R1 N21.R2 N21.R3 N21.R4 -> T0,T1,T2,T3,T4
+N23 call.direct entity=@expected N22 N22.R1 N22.R2 N22.R3 N22.R4 -> T0,T1,T2,T3,T4
+N24 constant 1 -> T5
+N25 constant 2 -> T5
+N26 constant 11534336 -> T5
+N27 constant 400 -> T5
+N28 call.direct entity=@pin N24 N25 N26 N27 N23 N23.R1 N23.R2 N23.R3 N23.R4 -> T0,T1,T2,T3,T4
+N29 call.direct entity=@prefix N28 N28.R1 N28.R2 N28.R3 N28.R4 -> T0,T1,T2,T3,T4
+N30 constant 0 -> T5
+br B1(N30,N29,N29.R1,N29.R2,N29.R3,N29.R4)
 B1(P5:T5,P6:T0,P7:T1,P8:T2,P9:T3,P10:T4)
-N33 constant 304 -> T5
-N34 call.direct entity=@u32 N33 P6 P7 P8 P9 P10 -> T5,T0,T1,T2,T3,T4
-N35 int.compare P5 N34 -> T6 [3]
-cbr N35 B2(P5,N34.R1,N34.R2,N34.R3,N34.R4,N34.R5) B3(N34.R1,N34.R2,N34.R3,N34.R4,N34.R5)
+N31 constant 304 -> T5
+N32 call.direct entity=@u32 N31 P6 P7 P8 P9 P10 -> T5,T0,T1,T2,T3,T4
+N33 int.compare P5 N32 -> T6 [3]
+cbr N33 B2(P5,N32.R1,N32.R2,N32.R3,N32.R4,N32.R5) B3(N32.R1,N32.R2,N32.R3,N32.R4,N32.R5)
 B2(P11:T5,P12:T0,P13:T1,P14:T2,P15:T3,P16:T4)
-N36 call.direct entity=@stageone P11 P12 P13 P14 P15 P16 -> T0,T1,T2,T3,T4
-N37 constant 1 -> T5
-N38 add.wrap P11 N37 -> T5
-br B1(N38,N36,N36.R1,N36.R2,N36.R3,N36.R4)
+N34 call.direct entity=@stageone P11 P12 P13 P14 P15 P16 -> T0,T1,T2,T3,T4
+N35 constant 1 -> T5
+N36 add.wrap P11 N35 -> T5
+br B1(N36,N34,N34.R1,N34.R2,N34.R3,N34.R4)
 B3(P17:T0,P18:T1,P19:T2,P20:T3,P21:T4)
-N39 call.direct entity=@cmdreset P17 P18 P19 P20 P21 -> T0,T1,T2,T3,T4
-N40 constant 11522328 -> T5
-N41 constant 14 -> T5
-N42 call.direct entity=@cl N40 N41 N39 N39.R1 N39.R2 N39.R3 N39.R4 -> T0,T1,T2,T3,T4
-N43 constant 2162688 -> T5
-N44 constant 2097152 -> T5
-N45 call.direct entity=@gitmeta N43 N44 N42 N42.R1 N42.R2 N42.R3 N42.R4 -> T5,T0,T1,T2,T3,T4
-N46 constant 2162688 -> T5
-N47 call.direct entity=@indexrows N46 N45 N45.R1 N45.R2 N45.R3 N45.R4 N45.R5 -> T0,T1,T2,T3,T4
-N48 call.direct entity=@complete N47 N47.R1 N47.R2 N47.R3 N47.R4 -> T0,T1,T2,T3,T4
-N49 constant 436 -> T5
-N50 call.direct entity=@u32 N49 N48 N48.R1 N48.R2 N48.R3 N48.R4 -> T5,T0,T1,T2,T3,T4
-N51 int.zero.extend N50 -> T7
-N52 constant 1024 -> T5
-N53 checked.store.bits.le N50.R1 N52 N51 N50.R3 -> T2 [8,1]
-N54 constant 1032 -> T5
-N55 constant 0 -> T5
-N56 call.direct entity=@p8 N54 N55 N50.R1 N50.R2 N53 N50.R4 N50.R5 -> T0,T1,T2,T3,T4
-N57 constant 9 -> T5
-N58 call.direct entity=@finish N57 N56 N56.R1 N56.R2 N56.R3 N56.R4 -> T0,T1,T2,T3,T4
-ret N58 N58.R1 N58.R2 N58.R3 N58.R4
+N37 call.direct entity=@cmdreset P17 P18 P19 P20 P21 -> T0,T1,T2,T3,T4
+N38 constant 11522328 -> T5
+N39 constant 14 -> T5
+N40 call.direct entity=@cl N38 N39 N37 N37.R1 N37.R2 N37.R3 N37.R4 -> T0,T1,T2,T3,T4
+N41 constant 2162688 -> T5
+N42 constant 2097152 -> T5
+N43 call.direct entity=@gitmeta N41 N42 N40 N40.R1 N40.R2 N40.R3 N40.R4 -> T5,T0,T1,T2,T3,T4
+N44 constant 2162688 -> T5
+N45 call.direct entity=@indexrows N44 N43 N43.R1 N43.R2 N43.R3 N43.R4 N43.R5 -> T0,T1,T2,T3,T4
+N46 call.direct entity=@complete N45 N45.R1 N45.R2 N45.R3 N45.R4 -> T0,T1,T2,T3,T4
+N47 constant 436 -> T5
+N48 call.direct entity=@u32 N47 N46 N46.R1 N46.R2 N46.R3 N46.R4 -> T5,T0,T1,T2,T3,T4
+N49 int.zero.extend N48 -> T7
+N50 constant 1024 -> T5
+N51 checked.store.bits.le N48.R1 N50 N49 N48.R3 -> T2 [8,1]
+N52 constant 1032 -> T5
+N53 constant 0 -> T5
+N54 call.direct entity=@p8 N52 N53 N48.R1 N48.R2 N51 N48.R4 N48.R5 -> T0,T1,T2,T3,T4
+N55 constant 9 -> T5
+N56 call.direct entity=@finish N55 N54 N54.R1 N54.R2 N54.R3 N54.R4 -> T0,T1,T2,T3,T4
+ret N56 N56.R1 N56.R2 N56.R3 N56.R4
 T0 form2 ed7f465bd391df681fba3366051d89f1cf6dbd0fa4983971d7bb14a55f889d29
 T1 form4 9b6ee16ce67e0e1168646ab2973ca894dff29c98c250689fb35697289a5fae17
 T2 form3 2b2704e5644b2a600cc1c05f91f133f54c03637cddb3aaf658a635fff068bd0a
