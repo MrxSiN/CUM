@@ -10,7 +10,7 @@ executable code is canonical XAX (see [the plan](migration/PLAN.md)).
 - **Native test runner (H11):** `host/native/case_runner.xax` runs the case files.
 - **Native reference interpreter (T1):** `host/native/bf_reference.xax`. The Python
   `tests/reference.py` stays until the remaining Python tests stop importing it.
-- **Python and others:** 5 Python files retired. 84 Python, three Java, one Kotlin
+- **Python and others:** 7 Python files retired. 82 Python, three Java, one Kotlin
   and one PowerShell file remain, including the whole Python host.
 
 A legacy file goes only after its replacement passed executed parity and nothing

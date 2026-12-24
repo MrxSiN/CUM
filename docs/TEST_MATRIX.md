@@ -102,7 +102,7 @@ Mentions below of `test_presentation.py` and of planner checks describe earlier 
 
 ## Outstanding acceptance
 
-`test_build.py`, `test_process.py`, `test_machine_host.py`, `test_cache.py` and
+`test_build.py`, `test_process.py`, `test_machine_host.py` and
 the extended storage/recovery tests cover all seven audit fixes. The process
 tests use actual descendants with a readiness-triggered timeout clock; compiler
 mutation and deadline fault tests use mocked tools/clocks. The separate smoke

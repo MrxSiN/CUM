@@ -15,7 +15,6 @@
     "host/bytehost/assembly.py": "REPLACE_WITH_VERIFIED_SHA256",
     "host/bytehost/build.py": "REPLACE_WITH_VERIFIED_SHA256",
     "host/bytehost/bundle.py": "REPLACE_WITH_VERIFIED_SHA256",
-    "host/bytehost/cache.py": "REPLACE_WITH_VERIFIED_SHA256",
     "host/bytehost/crypto.py": "REPLACE_WITH_VERIFIED_SHA256",
     "host/bytehost/discovery.py": "REPLACE_WITH_VERIFIED_SHA256",
     "host/bytehost/dispatch.py": "REPLACE_WITH_VERIFIED_SHA256",

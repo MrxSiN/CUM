@@ -35,8 +35,6 @@ bindings; they do not cap files, trees, source sizes or total byte-worker record
 | 17 | Atomically rename a new local staged tree |
 | 18 | Copy and verify a regular tree |
 | 19 | Assert declared fields/digests in an authenticated external record |
-| 20 | Collect repeated isolated wall-clock samples |
-| 21 | Apply a declared numeric interval to a measured record field |
 | 22 | Select an observed service receipt for the later byte predicate |
 | 23 | Copy and verify an opaque file |
 | 24 | Invoke a pinned byte program and require exact response bytes |
@@ -68,7 +66,6 @@ private workflow journals are operational diagnostics, not public trust anchors.
 | 28 / 29 | Nested BF workflow / BF-selected service dispatch |
 | 30 / 31 | Append bound record / expected-digest file replacement |
 | 32 | Capture explicit regular Windows paths with deny-write handles |
-| 33 / 34 | Content-addressed cache store / retrieve |
 | 35 / 36 | Collect measured fields / randomized isolated measurements |
 | 37 / 38 | BF metadata predicate / BF measured-interval policy |
 | 39 / 40 | BF-classified discovery / checked explicit file replacements |

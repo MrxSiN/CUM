@@ -6,6 +6,12 @@ For the current summary, read [status](STATUS.md).
 
 ## Increments, newest first
 
+### 2026-12-24: Unused host services removed
+
+Services 20, 21, 33 and 34 (wall samples, numeric interval, cache store and retrieve)
+are not selected by any recorded workflow plan or job example, so they were deleted
+instead of being rebuilt. This retires `cache.py` and `test_cache.py`. 87 legacy files remain.
+
 ### 2026-12-24: Multi-cell shared-state chain fixed
 
 The controller now passes the lifecycle value its finish step expects, so the chain

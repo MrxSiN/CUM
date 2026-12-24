@@ -4,7 +4,7 @@
   "status": "PARTIAL",
   "policy": "Canonical XAX only",
   "scope": "All tracked owned implementation, providers, tests, fixtures and executable scripts",
-  "foreign_file_count": 89,
+  "foreign_file_count": 87,
   "replacement_draft": "docs/migration/PLAN.md",
   "entries": [
     {
@@ -77,7 +77,7 @@
       "compiled": false,
       "executed": false,
       "tested": false,
-      "retired": false
+      "retired": true
     },
     {
       "path": "host/bytehost/crypto.py",
@@ -502,7 +502,7 @@
       "compiled": false,
       "executed": false,
       "tested": false,
-      "retired": false
+      "retired": true
     },
     {
       "path": "tests/test_core.py",

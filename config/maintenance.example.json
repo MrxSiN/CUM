@@ -434,11 +434,6 @@
           "sha256": "REPLACE_WITH_VERIFIED_SHA256"
         },
         {
-          "source": "D:/GitHub/CUM/host/bytehost/cache.py",
-          "path": "host/bytehost/cache.py",
-          "sha256": "REPLACE_WITH_VERIFIED_SHA256"
-        },
-        {
           "source": "D:/GitHub/CUM/host/bytehost/crypto.py",
           "path": "host/bytehost/crypto.py",
           "sha256": "REPLACE_WITH_VERIFIED_SHA256"

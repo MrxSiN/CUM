@@ -8,7 +8,6 @@ import hashlib
 import os
 import platform
 import shutil
-import statistics
 import subprocess
 import tempfile
 import time
@@ -25,7 +24,6 @@ from .dispatch import machine_tree, dispatch_list
 from .trusted import invoke, replace_file, append_record, copy_replacements, assert_filesystem
 from .git_transport import stage as git_stage, audit as git_audit
 from .scope import capture_directory
-from .cache import store as cache_store, retrieve as cache_retrieve
 from .metrics import collect as collect_metrics, paired as paired_metrics
 from .guards import guard_tree, measured_predicate
 from .discovery import discover
@@ -151,34 +149,6 @@ def copy_file(spec):
     require(digest(source) == digest(destination), "INTEGRITY", "Copy mismatch")
 
 
-def measurements(spec):
-    """Generic repeated isolated process measurements, after correctness evidence.
-
-    Peak memory must be supplied by a pinned measurement tool's report. Wall
-    clock and stdout byte count are observed here; no fabricated RAM numbers.
-    """
-    assert_record(spec["correctness_evidence"])
-    require(spec["repetitions"] > 0, "SAMPLES", "Positive repetition count required")
-    samples = []
-    for _ in range(spec["repetitions"]):
-        samples.append(isolated(spec["process"])["wall_seconds"])
-    result = {"format": "BYTE-WALL-SAMPLES", "samples_seconds": samples,
-              "median_seconds": statistics.median(samples),
-              "min_seconds": min(samples), "max_seconds": max(samples),
-              "peak_memory": None, "peak_memory_status": "NOT STARTED",
-              "context": spec["context"]}
-    atomic_json(spec["destination"], result)
-    return result
-
-
-def numeric_budget(spec):
-    record = load(spec["source"])
-    observed = record[spec["field"]]
-    require(isinstance(observed, (int, float)) and not isinstance(observed, bool),
-            "METRIC", "Missing numeric measurement")
-    require(spec["minimum"] <= observed <= spec["maximum"], "BUDGET", "Configured resource budget exceeded")
-
-
 def byte_assertion(spec):
     executable = pinned_executable(spec["worker"])
     require(("input_hex" in spec) != ("input_fields" in spec), "RECORD", "Choose one byte input source")
@@ -219,8 +189,6 @@ SERVICES = {
     17: lambda s: publish_tree(s["source"], s["destination"]),
     18: archive.copy_tree,
     19: assert_record,
-    20: measurements,
-    21: numeric_budget,
     23: copy_file,
     24: byte_assertion,
     25: invoke,
@@ -231,8 +199,6 @@ SERVICES = {
     30: append_record,
     31: replace_file,
     32: capture_directory,
-    33: cache_store,
-    34: cache_retrieve,
     35: collect_metrics,
     36: paired_metrics,
     37: guard_tree,
