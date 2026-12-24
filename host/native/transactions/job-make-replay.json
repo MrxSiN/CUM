@@ -1,0 +1,61 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "the Python scripts that built BREC request files for the native services and flow_run",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/job-make.batch",
+  "record_sha256": "ccbe183fb08c32ba49ba0ecc7fdce9b6ee68b51685bc96058f77bc22202e171b",
+  "result": "host/native/job_make.xax",
+  "result_sha256": "472503a4b2556e17715711caddf847c69337c952adca77ba05898a6367f32744",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "18b393ca2a199186152cad74b5b79e465b1511ede318e8e22c5ee2233f2e8eeb",
+  "contract": "job_make.exe <job file> <output directory>. Compiles a declarative CUMJOB1 text into one BREC request file per Q name. It holds no workflow decision, opcode or service field knowledge. The output directory must not exist; files are built in a .stage-<pid> directory beside it and published by one rename without replacing. On failure nothing is left behind.",
+  "request": {
+    "command_line": "two drive-absolute paths: the job file and the output directory",
+    "job_text": "UTF-8 without BOM, LF or CRLF; line 1 CUMJOB1; blank lines (spaces, tabs) and lines starting with # ignored; trailing spaces are part of a value",
+    "lines": [
+      "V NAME=value: define once, NAME is [A-Z][A-Z0-9_]*; ${NAME} is substituted in later values and names, $$ is a dollar, || is a literal |; built-in ${OUT} is the published output directory",
+      "Q name: start name.brec; ASCII letters, digits, - and _; unique ignoring case; Windows device names refused",
+      "<id> <atom> [ | <atom> ...]: one field; id 1..65535 without leading zero, ascending within a request, repeats allowed; atoms are concatenated"
+    ],
+    "atoms": {
+      "p": "path, UTF-16LE",
+      "lp": "u16le unit count then path; empty allowed",
+      "bp": "u16le byte count then path",
+      "w": "text, UTF-16LE",
+      "t": "text, UTF-8",
+      "bt": "u16le byte count then UTF-8",
+      "x": "hex bytes",
+      "b": "decimal u8",
+      "d": "decimal u32le",
+      "q": "decimal u64le",
+      "f": "SHA-256 of an existing file, computed while job_make runs",
+      "r": "SHA-256 of a request finished earlier in this job, by its exact Q name"
+    },
+    "brec": "BRC1, fields in job order as id u16le, length u32le, bytes; end marker id 0 length 0",
+    "pins": "Write tool and executable pins as literal x values reviewed by the owner. f pins whatever the file holds at build time, so use it only for inputs generated on this machine.",
+    "limits": "job 4 MiB, 1024 requests, 1 MiB per request and per expanded value, 1023 variables, 1 MiB of variable text in total, names 64 (variable) and 200 (request) bytes"
+  },
+  "response": "stdout: PASS <request count> <SHA-256 of the job file> (exit 0), or FAIL <code> <line> (exit <code>); line 0 means no job line. 1 malformed, 2 path, name, reparse or missing-file refusal, 5 budget, 6 host failure, 7 output exists. The first fault in line order is reported; an empty request is reported at its Q line.",
+  "differences": [
+    "New tool; there is no Python predecessor with this text format.",
+    "Path atoms are checked for syntax only; only the job file, the output parent and f targets are opened and reparse-checked.",
+    "A request cannot pin itself or a later one, and f cannot name a file inside the not yet published output directory."
+  ],
+  "tested_scope": "Wine 9.0 with LC_ALL=C.UTF-8, not a Windows device run. Scratch drivers, not committed: 600 random jobs on this build (400 more on the build before the line-number fix) byte-identical to an independent Python encoder; 333 malformed, refusal and limit cases with the same exit code and line; 615 mutated jobs on this build (1400 on the build before the line-number fix) with the same outcome and no trap; 36 command-line, existing-output and directory-link cases; 147 pairs of concurrent runs to one output (one PASS, one 7); no stage directory left in any of them. End to end: a generated job pinned an inventory with f, built worker_map, tree_inventory (verify, compare, write) and tree_pack requests and a flow_run request with r pins; flow_run ran cum.exe's five-instruction plan to pass, and refused with 8 after a tree file changed. NOT RUN: Windows reparse points and junctions, file symlinks (Wine does not report them), sharing denial, alternate data streams, host write, flush or rename failures."
+}

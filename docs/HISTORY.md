@@ -6,6 +6,17 @@ For the current summary, read [status](STATUS.md).
 
 ## Increments, newest first
 
+### 2026-12-24: Native job builder; first recovery round trip without Python
+
+`job_make` turns a readable job file into requests for the native services; the format is
+in [job files](JOB_FILES.md). Rebuilt from its record byte for byte. Its author matched 600
+random jobs against a separate encoder. In an independent check under Wine 9.0, one job
+file built a plan that `flow_run` completed: pack, encrypt, decrypt, extract and compare.
+Three synthetic trees of 12 files came back with identical bytes. The inventory had to be
+made by a separate first job, because packing asks for its checksum in advance. NOT RUN:
+any Windows device, signatures inside the flow, the owner's real capsules. The example
+jobs in `config/` still use the Python format.
+
 ### 2026-12-24: Native file-tree services added
 
 `tree_inventory` writes, verifies and compares inventories; `tree_copy` captures, copies,
