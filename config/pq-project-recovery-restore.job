@@ -1,0 +1,176 @@
+CUMJOB1
+# Post-quantum project recovery, restore direction (pq-project-recovery.example.json, command 2).
+# Build:  job_make.exe pq-project-recovery-restore.job <new OUT directory>
+# Run:    flow_run.exe < <OUT>\run.brec      (JOB holds package\capsule.cms, .json, .sig)
+# Every *_SHA256 and *_PIN is a reviewed literal: 64 hex digits, never computed here.
+# CAPSULE_SHA256 is digests.capsule of the signed capsule.json: tool_run only checks the
+# authEnvelopedData type of a pinned input. Python did not need this value.
+V NATIVE=REPLACE_NATIVE_SERVICE_DIRECTORY
+V PLANNER_SHA256=REPLACE_PROJECT_RECOVERY_SHA256
+V TOOL_RUN_SHA256=REPLACE_TOOL_RUN_SHA256
+V RECORD_WRITE_SHA256=REPLACE_RECORD_WRITE_SHA256
+V RECORD_CHECK_SHA256=REPLACE_RECORD_CHECK_SHA256
+V TREE_PACK_SHA256=REPLACE_TREE_PACK_SHA256
+V TREE_EXTRACT_SHA256=REPLACE_TREE_EXTRACT_SHA256
+V OPENSSL=REPLACE_OPENSSL_EXE
+V OPENSSL_SHA256=REPLACE_OPENSSL_SHA256
+# ML-KEM capable OpenSSL, its two libraries, and an empty directory for modules and engines
+V PQ_OPENSSL=REPLACE_PQ_OPENSSL_EXE
+V PQ_OPENSSL_SHA256=REPLACE_PQ_OPENSSL_SHA256
+V PQ_CRYPTO_DLL=REPLACE_PQ_LIBCRYPTO_PATH
+V PQ_CRYPTO_PIN=REPLACE_PQ_LIBCRYPTO_SHA256
+V PQ_SSL_DLL=REPLACE_PQ_LIBSSL_PATH
+V PQ_SSL_PIN=REPLACE_PQ_LIBSSL_SHA256
+V EMPTY_MODULES=REPLACE_EMPTY_MODULES_DIRECTORY
+# Ed25519 public key as the 44-byte DER SubjectPublicKeyInfo; SIGNER_PIN is its SHA-256.
+V SIGNER_SPKI=REPLACE_SIGNER_PUBLIC_DER
+V SIGNER_PIN=REPLACE_SIGNER_SPKI_SHA256
+V CAPSULE_SHA256=REPLACE_CAPSULE_SHA256
+V PROJECT_ID=REPLACE_PROJECT_ID
+V RELEASE_ID=REPLACE_RELEASE_ID
+V JOB=REPLACE_JOB_DIRECTORY
+V VAULT=REPLACE_VAULT_DIRECTORY
+
+# 14/21
+Q verify-capsule
+1 p:${OPENSSL}
+2 x:${OPENSSL_SHA256}
+3 w:pkeyutl
+3 w:-verify
+3 w:-rawin
+3 w:-pubin
+3 w:-keyform
+3 w:DER
+3 w:-inkey
+3 w:${SIGNER_SPKI}
+3 w:-in
+3 w:${JOB}\package\capsule.json
+3 w:-sigfile
+3 w:${JOB}\package\capsule.sig
+6 x:${SIGNER_PIN} | p:${SIGNER_SPKI}
+8 q:120000
+9 q:1048576
+
+# 14/23
+Q verify-identity
+1 p:${OPENSSL}
+2 x:${OPENSSL_SHA256}
+3 w:pkeyutl
+3 w:-verify
+3 w:-rawin
+3 w:-pubin
+3 w:-keyform
+3 w:DER
+3 w:-inkey
+3 w:${SIGNER_SPKI}
+3 w:-in
+3 w:${VAULT}\identity.json
+3 w:-sigfile
+3 w:${VAULT}\identity.sig
+6 x:${SIGNER_PIN} | p:${SIGNER_SPKI}
+8 q:120000
+9 q:1048576
+
+# 19/24
+Q assert-identity
+1 b:1
+2 p:${VAULT}\identity.json
+3 t:["format","project_id","recipient_scheme","post_quantum","digests"]
+4 t:["certificate","spki"]
+5 bt:format | t:"PROJECT-RECOVERY-IDENTITY"
+5 bt:project_id | t:"${PROJECT_ID}"
+5 bt:recipient_scheme | t:"CMS-ML-KEM-1024-HKDF-SHA256-AES256-WRAP"
+5 bt:post_quantum | t:true
+7 bt:certificate | p:${VAULT}\recovery.cert.pem
+7 bt:spki | p:${VAULT}\recipient.spki.der
+
+# 19/22: project, release, and the exact capsule, certificate and identity
+Q assert-capsule
+1 b:1
+2 p:${JOB}\package\capsule.json
+5 bt:format | t:"SIGNED-PROJECT-CMS-RECOVERY"
+5 bt:capsule_format | t:"CMS-AUTHENVELOPED-AES256-GCM-BYTE-TAR"
+5 bt:signature_format | t:"ED25519-RAW"
+5 bt:project_id | t:"${PROJECT_ID}"
+5 bt:release_identity | t:"${RELEASE_ID}"
+5 bt:post_quantum | t:true
+5 bt:purpose | t:"recovery-foundation-check"
+5 bt:protected_release_accepted | t:false
+5 bt:recipient_scheme | t:"CMS-ML-KEM-1024-HKDF-SHA256-AES256-WRAP"
+7 bt:capsule | p:${JOB}\package\capsule.cms
+7 bt:recipient_certificate | p:${VAULT}\recovery.cert.pem
+7 bt:project_identity | p:${VAULT}\identity.json
+
+# 6/25
+Q decrypt
+1 p:${PQ_OPENSSL}
+2 x:${PQ_OPENSSL_SHA256}
+3 w:cms
+3 w:-decrypt
+3 w:-binary
+3 w:-inform
+3 w:DER
+3 w:-in
+3 w:${JOB}\package\capsule.cms
+3 w:-inkey
+3 w:${VAULT}\recovery.key.pem
+3 w:-recip
+3 w:${VAULT}\recovery.cert.pem
+3 w:-out
+3 w:@@OUT
+6 x:${PQ_CRYPTO_PIN} | p:${PQ_CRYPTO_DLL}
+6 x:${PQ_SSL_PIN} | p:${PQ_SSL_DLL}
+6 x:${CAPSULE_SHA256} | p:${JOB}\package\capsule.cms
+7 w:OPENSSL_CONF=NUL
+7 w:OPENSSL_MODULES=${EMPTY_MODULES}
+7 w:OPENSSL_ENGINES=${EMPTY_MODULES}
+8 q:120000
+9 q:1048576
+11 p:${JOB}\recovered.tar
+12 q:1073741824
+14 b:2
+
+# 7/26
+Q extract
+1 p:${JOB}\recovered.tar
+3 p:${JOB}\recovered
+4 q:1073741824
+5 q:100000
+6 q:16777216
+7 p:${JOB}\recovered-scope.json
+
+# 4/27
+Q repack
+1 p:${JOB}\recovered
+2 p:${JOB}\recovered-scope.json
+4 p:${JOB}\repacked.tar
+5 q:1073741824
+
+# 12/28
+Q recovery-receipt
+1 b:1
+2 p:${JOB}\recovery-receipt.json
+3 bt:format | t:"PROJECT-CMS-RECOVERY-CHECK"
+3 bt:status | t:"PASS"
+3 bt:production_release_accepted | t:false
+5 bt:signed_capsule_manifest | p:${JOB}\package\capsule.json
+5 bt:recovered_scope | p:${JOB}\recovered-scope.json
+5 bt:recovered_archive | p:${JOB}\repacked.tar
+
+Q run
+1 p:${JOB}\recover-flow.journal
+2 p:${NATIVE}\project_recovery.exe
+3 x:${PLANNER_SHA256}
+4 x:0201
+5 q:2
+6 q:30000
+7 q:4097
+8 q:3600000
+9 b:14 | b:21 | x:${TOOL_RUN_SHA256} | q:150000 | q:1049600 | lp:${NATIVE}\tool_run.exe | lp:${OUT}\verify-capsule.brec | r:verify-capsule | d:0
+9 b:14 | b:23 | x:${TOOL_RUN_SHA256} | q:150000 | q:1049600 | lp:${NATIVE}\tool_run.exe | lp:${OUT}\verify-identity.brec | r:verify-identity | d:0
+9 b:19 | b:24 | x:${RECORD_CHECK_SHA256} | q:900000 | q:4096 | lp:${NATIVE}\record_check.exe | lp:${OUT}\assert-identity.brec | r:assert-identity | d:0
+9 b:19 | b:22 | x:${RECORD_CHECK_SHA256} | q:900000 | q:4096 | lp:${NATIVE}\record_check.exe | lp:${OUT}\assert-capsule.brec | r:assert-capsule | d:0
+9 b:6 | b:25 | x:${TOOL_RUN_SHA256} | q:150000 | q:1049600 | lp:${NATIVE}\tool_run.exe | lp:${OUT}\decrypt.brec | r:decrypt | d:0
+9 b:7 | b:26 | x:${TREE_EXTRACT_SHA256} | q:900000 | q:4096 | lp:${NATIVE}\tree_extract.exe | lp:${OUT}\extract.brec | r:extract | d:0
+9 b:4 | b:27 | x:${TREE_PACK_SHA256} | q:900000 | q:4096 | lp:${NATIVE}\tree_pack.exe | lp:${OUT}\repack.brec | r:repack | d:0
+9 b:12 | b:28 | x:${RECORD_WRITE_SHA256} | q:900000 | q:4096 | lp:${NATIVE}\record_write.exe | lp:${OUT}\recovery-receipt.brec | r:recovery-receipt | d:0

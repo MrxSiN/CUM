@@ -6,6 +6,15 @@ For the current summary, read [status](STATUS.md).
 
 ## Increments, newest first
 
+### 2026-12-24: Draft recovery jobs and image seed saved, not accepted
+
+Work stopped here for a session handover. Eight recovery jobs in `config/*.job` are
+unfinished conversions; no result is claimed for them. The two project-recovery sealing
+jobs cannot finish yet because of two gaps in `tool_run`, and stop instead of passing.
+`vm_seed`, which prepares the image for the native guest agent, rebuilt from its record
+byte for byte; its author reports 81 checks under Wine 9.0, not repeated independently. The
+next steps are in the [continuation prompt](migration/CONTINUATION.md).
+
 ### 2026-12-24: Native tree policy and recipe services added
 
 `tree_guard` checks every path of an inventory, records discovery decisions, selects the

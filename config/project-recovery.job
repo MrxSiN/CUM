@@ -1,0 +1,235 @@
+CUMJOB1
+# Classical project recovery, seal direction (native form of project-recovery.example.json,
+# command 1). Restore direction: project-recovery-restore.job.
+# Build:  job_make.exe project-recovery.job <new OUT directory>
+# Run:    flow_run.exe < <OUT>\run.brec      (JOB holds snapshot\ and scope.json)
+# Every *_SHA256 and *_PIN is a reviewed literal: 64 hex digits, never computed here.
+# Paths are Windows drive paths with backslashes. IDs: ASCII without " or \.
+# OPEN GAPS in tool_run, so this flow currently stops and does not finish:
+#   step 6/6 needs JOB\package, which tool_run does not create (status 2);
+#   step 6/10 needs the authEnvelopedData check on a capsule made inside this flow;
+#   tool_run can only check a pinned input. The all-zero pin below fails closed.
+V NATIVE=REPLACE_NATIVE_SERVICE_DIRECTORY
+V PLANNER_SHA256=REPLACE_PROJECT_RECOVERY_SHA256
+V FS_CHECK_SHA256=REPLACE_FS_CHECK_SHA256
+V TOOL_RUN_SHA256=REPLACE_TOOL_RUN_SHA256
+V RECORD_WRITE_SHA256=REPLACE_RECORD_WRITE_SHA256
+V RECORD_CHECK_SHA256=REPLACE_RECORD_CHECK_SHA256
+V TREE_INVENTORY_SHA256=REPLACE_TREE_INVENTORY_SHA256
+V TREE_PACK_SHA256=REPLACE_TREE_PACK_SHA256
+V TREE_EXTRACT_SHA256=REPLACE_TREE_EXTRACT_SHA256
+V OPENSSL=REPLACE_OPENSSL_EXE
+V OPENSSL_SHA256=REPLACE_OPENSSL_SHA256
+# Ed25519 signer: private key, and the public key as the 44-byte DER SubjectPublicKeyInfo
+# (openssl pkey -pubin -in signer.pub.pem -outform DER -out signer.spki.der); SIGNER_PIN is its SHA-256.
+V SIGNER=REPLACE_SIGNER_PRIVATE_KEY
+V SIGNER_SPKI=REPLACE_SIGNER_PUBLIC_DER
+V SIGNER_PIN=REPLACE_SIGNER_SPKI_SHA256
+V PROJECT_ID=REPLACE_PROJECT_ID
+V RELEASE_ID=REPLACE_RELEASE_ID
+V JOB=REPLACE_JOB_DIRECTORY
+V VAULT=REPLACE_VAULT_DIRECTORY
+V ORIGINAL=REPLACE_ORIGINAL_TREE
+V TARGET=REPLACE_TARGET_TREE
+
+# 48/1
+Q preconditions
+1 bp:${ORIGINAL} | p:${TARGET}
+1 bp:${VAULT} | p:${ORIGINAL}
+1 bp:${VAULT} | p:${TARGET}
+1 bp:${JOB} | p:${ORIGINAL}
+1 bp:${JOB} | p:${TARGET}
+2 p:${JOB}\package
+2 p:${JOB}\originals.tar
+2 p:${JOB}\internal
+2 p:${JOB}\internal.tar
+
+# 14/2: the project identity is signed by the trusted signer
+Q verify-identity
+1 p:${OPENSSL}
+2 x:${OPENSSL_SHA256}
+3 w:pkeyutl
+3 w:-verify
+3 w:-rawin
+3 w:-pubin
+3 w:-keyform
+3 w:DER
+3 w:-inkey
+3 w:${SIGNER_SPKI}
+3 w:-in
+3 w:${VAULT}\identity.json
+3 w:-sigfile
+3 w:${VAULT}\identity.sig
+6 x:${SIGNER_PIN} | p:${SIGNER_SPKI}
+8 q:120000
+9 q:1048576
+
+# 19/3: and it is this project's, with these vault files
+Q assert-identity
+1 b:1
+2 p:${VAULT}\identity.json
+5 bt:format | t:"PROJECT-RECOVERY-IDENTITY"
+5 bt:project_id | t:"${PROJECT_ID}"
+5 bt:recipient_scheme | t:"CLASSICAL-CMS-RSA-3072"
+5 bt:post_quantum | t:false
+7 bt:certificate | p:${VAULT}\recovery.cert.pem
+7 bt:spki | p:${VAULT}\recipient.spki.der
+
+# 3/4
+Q verify-snapshot
+1 b:2
+2 p:${JOB}\snapshot
+3 p:${JOB}\scope.json
+
+# 4/5
+Q pack
+1 p:${JOB}\snapshot
+2 p:${JOB}\scope.json
+4 p:${JOB}\originals.tar
+5 q:1073741824
+
+# 5/6: AES-256-GCM authenticated envelope. Add one "3 w:<certificate>" per extra recipient.
+Q encrypt
+1 p:${OPENSSL}
+2 x:${OPENSSL_SHA256}
+3 w:cms
+3 w:-encrypt
+3 w:-binary
+3 w:-aes-256-gcm
+3 w:-outform
+3 w:DER
+3 w:-in
+3 w:${JOB}\originals.tar
+3 w:-out
+3 w:@@OUT
+3 w:${VAULT}\recovery.cert.pem
+8 q:120000
+9 q:1048576
+11 p:${JOB}\package\capsule.cms
+12 q:1073741824
+13 b:1
+
+# 12/7
+Q capsule-record
+1 b:1
+2 p:${JOB}\package\capsule.json
+3 bt:format | t:"SIGNED-PROJECT-CMS-RECOVERY"
+3 bt:capsule_format | t:"CMS-AUTHENVELOPED-AES256-GCM-BYTE-TAR"
+3 bt:signature_format | t:"ED25519-RAW"
+3 bt:project_id | t:"${PROJECT_ID}"
+3 bt:release_identity | t:"${RELEASE_ID}"
+3 bt:post_quantum | t:false
+3 bt:purpose | t:"recovery-foundation-check"
+3 bt:protected_release_accepted | t:false
+5 bt:capsule | p:${JOB}\package\capsule.cms
+5 bt:recipient_certificate | p:${VAULT}\recovery.cert.pem
+5 bt:project_identity | p:${VAULT}\identity.json
+
+# 13/8
+Q sign-capsule
+1 p:${OPENSSL}
+2 x:${OPENSSL_SHA256}
+3 w:pkeyutl
+3 w:-sign
+3 w:-rawin
+3 w:-inkey
+3 w:${SIGNER}
+3 w:-in
+3 w:${JOB}\package\capsule.json
+3 w:-out
+3 w:@@OUT
+8 q:120000
+9 q:1048576
+11 p:${JOB}\package\capsule.sig
+12 q:1073741824
+
+# 14/9
+Q verify-capsule
+1 p:${OPENSSL}
+2 x:${OPENSSL_SHA256}
+3 w:pkeyutl
+3 w:-verify
+3 w:-rawin
+3 w:-pubin
+3 w:-keyform
+3 w:DER
+3 w:-inkey
+3 w:${SIGNER_SPKI}
+3 w:-in
+3 w:${JOB}\package\capsule.json
+3 w:-sigfile
+3 w:${JOB}\package\capsule.sig
+6 x:${SIGNER_PIN} | p:${SIGNER_SPKI}
+8 q:120000
+9 q:1048576
+
+# 6/10: internal decryption. GAP: field 14 must check this capsule; field 6 demands a digest
+# that cannot be known before the flow. All zero is refused by tool_run today (status 3).
+Q decrypt
+1 p:${OPENSSL}
+2 x:${OPENSSL_SHA256}
+3 w:cms
+3 w:-decrypt
+3 w:-binary
+3 w:-inform
+3 w:DER
+3 w:-in
+3 w:${JOB}\package\capsule.cms
+3 w:-inkey
+3 w:${VAULT}\recovery.key.pem
+3 w:-recip
+3 w:${VAULT}\recovery.cert.pem
+3 w:-out
+3 w:@@OUT
+6 x:0000000000000000000000000000000000000000000000000000000000000000 | p:${JOB}\package\capsule.cms
+8 q:120000
+9 q:1048576
+11 p:${JOB}\internal.tar
+12 q:1073741824
+14 b:0
+
+# 7/11
+Q extract
+1 p:${JOB}\internal.tar
+3 p:${JOB}\internal
+4 q:1073741824
+5 q:100000
+6 q:16777216
+
+# 3/12
+Q verify-internal
+1 b:2
+2 p:${JOB}\internal
+3 p:${JOB}\scope.json
+
+# 12/13
+Q seal-receipt
+1 b:1
+2 p:${JOB}\seal-receipt.json
+3 bt:format | t:"PROJECT-RECOVERY-INTERNAL-CHECK"
+3 bt:status | t:"PASS"
+3 bt:production_release_accepted | t:false
+5 bt:signed_capsule_manifest | p:${JOB}\package\capsule.json
+
+Q run
+1 p:${JOB}\seal-flow.journal
+2 p:${NATIVE}\project_recovery.exe
+3 x:${PLANNER_SHA256}
+4 x:0101
+5 q:2
+6 q:30000
+7 q:4097
+8 q:3600000
+9 b:48 | b:1 | x:${FS_CHECK_SHA256} | q:120000 | q:4096 | lp:${NATIVE}\fs_check.exe | lp:${OUT}\preconditions.brec | r:preconditions | d:0
+9 b:14 | b:2 | x:${TOOL_RUN_SHA256} | q:150000 | q:1049600 | lp:${NATIVE}\tool_run.exe | lp:${OUT}\verify-identity.brec | r:verify-identity | d:0
+9 b:19 | b:3 | x:${RECORD_CHECK_SHA256} | q:120000 | q:4096 | lp:${NATIVE}\record_check.exe | lp:${OUT}\assert-identity.brec | r:assert-identity | d:0
+9 b:3 | b:4 | x:${TREE_INVENTORY_SHA256} | q:900000 | q:4096 | lp:${NATIVE}\tree_inventory.exe | lp:${OUT}\verify-snapshot.brec | r:verify-snapshot | d:0
+9 b:4 | b:5 | x:${TREE_PACK_SHA256} | q:900000 | q:4096 | lp:${NATIVE}\tree_pack.exe | lp:${OUT}\pack.brec | r:pack | d:0
+9 b:5 | b:6 | x:${TOOL_RUN_SHA256} | q:150000 | q:1049600 | lp:${NATIVE}\tool_run.exe | lp:${OUT}\encrypt.brec | r:encrypt | d:0
+9 b:12 | b:7 | x:${RECORD_WRITE_SHA256} | q:900000 | q:4096 | lp:${NATIVE}\record_write.exe | lp:${OUT}\capsule-record.brec | r:capsule-record | d:0
+9 b:13 | b:8 | x:${TOOL_RUN_SHA256} | q:150000 | q:1049600 | lp:${NATIVE}\tool_run.exe | lp:${OUT}\sign-capsule.brec | r:sign-capsule | d:0
+9 b:14 | b:9 | x:${TOOL_RUN_SHA256} | q:150000 | q:1049600 | lp:${NATIVE}\tool_run.exe | lp:${OUT}\verify-capsule.brec | r:verify-capsule | d:0
+9 b:6 | b:10 | x:${TOOL_RUN_SHA256} | q:150000 | q:1049600 | lp:${NATIVE}\tool_run.exe | lp:${OUT}\decrypt.brec | r:decrypt | d:0
+9 b:7 | b:11 | x:${TREE_EXTRACT_SHA256} | q:900000 | q:4096 | lp:${NATIVE}\tree_extract.exe | lp:${OUT}\extract.brec | r:extract | d:0
+9 b:3 | b:12 | x:${TREE_INVENTORY_SHA256} | q:900000 | q:4096 | lp:${NATIVE}\tree_inventory.exe | lp:${OUT}\verify-internal.brec | r:verify-internal | d:0
+9 b:12 | b:13 | x:${RECORD_WRITE_SHA256} | q:900000 | q:4096 | lp:${NATIVE}\record_write.exe | lp:${OUT}\seal-receipt.brec | r:seal-receipt | d:0

@@ -1,0 +1,60 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "host/providers/bytevm_seed.py (Python not removed)",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/vm-seed.batch",
+  "record_sha256": "2d04769fd8364139109a322f9a1bb6a3276bf5d2d3c59bf1207f3fdbf1fd5278",
+  "record_authoring": "Every operation, block and operand was written by hand in an abbreviated scratch text; a scratch tool only numbered N/P/B names, threaded state values through blocks, expanded load/store and literal shorthands, and hex-encoded the foreign declarations; function text of committed units is reused verbatim where noted. That scratch text and tool are not part of the repository.",
+  "result": "host/native/vm_seed.xax",
+  "result_sha256": "234a38b9f80252e1708a5f6187bc5f6d2f09277669de1e0d9069c615fff57a7c",
+  "result_root": "781df5758cd4606b51961dc71027429ee4de19298fa4819826b9f20ea9371fc2",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "bb2996e74b5a0bc04b561bf0ea21a17df77f67c30fe946b39a63bd5ef2a428f4",
+  "contract": "Writes the NoCloud seed (user-data, meta-data, network-config, empty vendor-data) for a ByteVM image that runs the native guest agent. The agent binary is read once, must equal the pinned SHA-256, and is embedded in user-data as a base64 write_files entry. The destination must not exist; missing parents are created.",
+  "request_fields": {
+    "1": "agent binary path (UTF-16LE, drive-absolute), the built host/native/vm_guest.xax, at most 4 MiB",
+    "2": "agent SHA-256, 32 bytes",
+    "3": "destination directory path; must not exist"
+  },
+  "success_payload": "SHA-256 of the written user-data (32 bytes), then status 0",
+  "status_codes": {
+    "0": "ok",
+    "1": "malformed request",
+    "2": "path or reparse refusal (also: agent cannot be opened)",
+    "3": "agent digest mismatch or empty agent",
+    "5": "agent over 4 MiB or request too large",
+    "6": "host/OS failure",
+    "7": "destination exists"
+  },
+  "differences_from_python": [
+    "user-data installs /opt/bytevm/vm_guest (encoding b64, mode 0700) and ExecStart=/opt/bytevm/vm_guest instead of the Python agent; every other key, the package list, runcmd and power_state are the same text",
+    "The agent must be supplied with its SHA-256 (the Python read the file beside itself, unpinned)",
+    "LF line endings on every host; Python write_text on Windows would have written CRLF",
+    "Refuses reparse points in every path component, relative paths and the other BREC path rules",
+    "If a later write fails, the files written and the destination directory are removed (created parent directories stay); Python left partial output"
+  ],
+  "packages_note": "python3, openssl, wine64 and git stay installed because jobs may use them; the agent itself no longer needs python3 or openssl.",
+  "tested_scope": "Wine 9.0 on Linux, not a Windows device run. 81 checks: user-data compared byte for byte with the dictionary evaluated from bytevm_seed.py with the two agent entries replaced, for agent sizes 1 byte to 4 MiB including the built guest; meta-data, network-config, vendor-data; existing destination (directory and file) left unchanged; wrong/short/long pin, missing/empty/oversized/directory agent; 15 bad path forms for agent and destination; truncation at 19 offsets, trailing bytes, bad magic, extra, duplicate, missing and reordered fields.",
+  "not_verified": [
+    "cloud-init on an Ubuntu image actually applying this seed, and the systemd unit starting the native agent",
+    "Windows host run",
+    "reparse-point refusal (Wine does not present Linux symlinks as reparse points)",
+    "disk-full or write-failure cleanup path"
+  ]
+}

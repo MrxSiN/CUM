@@ -1,0 +1,188 @@
+CUMJOB1
+# Clean recovery from a signed public clone (native form of clean-recovery.example.json).
+# Runs on Windows with the native scoped planner; the container launcher is not part of it.
+# Build:  job_make.exe clean-recovery.job <new OUT directory>
+# Run:    flow_run.exe < <OUT>\run.brec      (RESULT and WORK must already exist and be private)
+# Every *_SHA256 and *_PIN is a reviewed literal: 64 hex digits, never computed here.
+# CAPSULE_SHA256 is digests.recovery_capsule of release.json: tool_run only checks the
+# authEnvelopedData type of a pinned input. Python did not need this value.
+V NATIVE=REPLACE_NATIVE_SERVICE_DIRECTORY
+V PLANNER_SHA256=REPLACE_SCOPED_CLEAN_RECOVERY_SHA256
+V TOOL_RUN_SHA256=REPLACE_TOOL_RUN_SHA256
+V TREE_INVENTORY_SHA256=REPLACE_TREE_INVENTORY_SHA256
+V RECORD_CHECK_SHA256=REPLACE_RECORD_CHECK_SHA256
+V RECORD_WRITE_SHA256=REPLACE_RECORD_WRITE_SHA256
+V TREE_EXTRACT_SHA256=REPLACE_TREE_EXTRACT_SHA256
+V TREE_PACK_SHA256=REPLACE_TREE_PACK_SHA256
+V OPENSSL=REPLACE_OPENSSL_EXE
+V OPENSSL_SHA256=REPLACE_OPENSSL_SHA256
+# Ed25519 public key as the 44-byte DER SubjectPublicKeyInfo; SIGNER_PIN is its SHA-256.
+V SIGNER_SPKI=REPLACE_SIGNER_PUBLIC_DER
+V SIGNER_PIN=REPLACE_INDEPENDENT_SIGNER_SPKI_SHA256
+V CAPSULE_SHA256=REPLACE_CAPSULE_SHA256
+V PROJECT=REPLACE_PROJECT
+V OPERATION=REPLACE_OPERATION
+V RELEASE=REPLACE_RELEASE_CLONE_DIRECTORY
+V IDENTITY=REPLACE_IDENTITY_DIRECTORY
+V RESULT=REPLACE_RESULT_DIRECTORY
+V WORK=REPLACE_WORK_DIRECTORY
+
+# 14/1
+Q verify-release
+1 p:${OPENSSL}
+2 x:${OPENSSL_SHA256}
+3 w:pkeyutl
+3 w:-verify
+3 w:-rawin
+3 w:-pubin
+3 w:-keyform
+3 w:DER
+3 w:-inkey
+3 w:${SIGNER_SPKI}
+3 w:-in
+3 w:${RELEASE}\release.json
+3 w:-sigfile
+3 w:${RELEASE}\release.sig
+6 x:${SIGNER_PIN} | p:${SIGNER_SPKI}
+8 q:60000
+9 q:1048576
+
+# 15/2, record half: run by tree_inventory after the tree matched
+Q bound-release
+1 b:2
+2 p:${RELEASE}\release.json
+5 bt:format | t:"SIGNED-PROTECTED-TREE-CMS"
+5 bt:capsule_format | t:"CMS-AUTHENVELOPED-AES256-GCM-BYTE-TAR"
+5 bt:signature_format | t:"ED25519-RAW"
+5 bt:release_identity | t:"${OPERATION}"
+5 bt:recovery_mode | t:"public-capsule"
+5 bt:project_id | t:"${PROJECT}"
+5 bt:recovery_contract | t:"PROJECT-SCOPED-CMS-RECOVERY"
+5 bt:post_quantum | t:false
+6 bt:protected_inventory | p:${RELEASE}\inventory.json
+6 bt:recovery_capsule | p:${RELEASE}\capsule.cms
+6 bt:project_identity | p:${RELEASE}\recovery-identity.json
+6 bt:recipient_certificate | p:${RELEASE}\recovery-recipient.cert.pem
+
+# 15/2
+Q verify-tree
+1 b:2
+2 p:${RELEASE}
+3 p:${RELEASE}\inventory.json
+9 p:${NATIVE}\record_check.exe
+10 x:${RECORD_CHECK_SHA256}
+11 p:${OUT}\bound-release.brec
+12 r:bound-release
+
+# 14/7
+Q verify-identity
+1 p:${OPENSSL}
+2 x:${OPENSSL_SHA256}
+3 w:pkeyutl
+3 w:-verify
+3 w:-rawin
+3 w:-pubin
+3 w:-keyform
+3 w:DER
+3 w:-inkey
+3 w:${SIGNER_SPKI}
+3 w:-in
+3 w:${RELEASE}\recovery-identity.json
+3 w:-sigfile
+3 w:${RELEASE}\recovery-identity.sig
+6 x:${SIGNER_PIN} | p:${SIGNER_SPKI}
+8 q:60000
+9 q:1048576
+
+# 19/8
+Q assert-identity
+1 b:1
+2 p:${RELEASE}\recovery-identity.json
+3 t:["format","project_id","recipient_scheme","post_quantum","digests"]
+4 t:["certificate","spki"]
+5 bt:format | t:"PROJECT-RECOVERY-IDENTITY"
+5 bt:project_id | t:"${PROJECT}"
+5 bt:recipient_scheme | t:"CLASSICAL-CMS-RSA-3072"
+5 bt:post_quantum | t:false
+7 bt:certificate | p:${RELEASE}\recovery-recipient.cert.pem
+7 bt:spki | p:${RELEASE}\recovery-recipient.spki.der
+
+# 19/9
+Q assert-release
+1 b:1
+2 p:${RELEASE}\release.json
+5 bt:project_id | t:"${PROJECT}"
+5 bt:release_identity | t:"${OPERATION}"
+5 bt:recovery_contract | t:"PROJECT-SCOPED-CMS-RECOVERY"
+5 bt:post_quantum | t:false
+7 bt:project_identity | p:${RELEASE}\recovery-identity.json
+7 bt:recipient_certificate | p:${RELEASE}\recovery-recipient.cert.pem
+
+# 6/3
+Q decrypt
+1 p:${OPENSSL}
+2 x:${OPENSSL_SHA256}
+3 w:cms
+3 w:-decrypt
+3 w:-binary
+3 w:-inform
+3 w:DER
+3 w:-in
+3 w:${RELEASE}\capsule.cms
+3 w:-inkey
+3 w:${IDENTITY}\recovery.key.pem
+3 w:-recip
+3 w:${RELEASE}\recovery-recipient.cert.pem
+3 w:-out
+3 w:@@OUT
+6 x:${CAPSULE_SHA256} | p:${RELEASE}\capsule.cms
+8 q:600000
+9 q:1048576
+11 p:${WORK}\originals.tar
+12 q:1073741824
+14 b:0
+
+# 7/4
+Q extract
+1 p:${WORK}\originals.tar
+3 p:${WORK}\restored
+4 q:1073741824
+5 q:100000
+6 q:16777216
+7 p:${RESULT}\scope.json
+
+# 4/5
+Q repack
+1 p:${WORK}\restored
+2 p:${RESULT}\scope.json
+4 p:${RESULT}\recovered.tar
+5 q:1073741824
+
+# 12/6
+Q receipt
+1 b:1
+2 p:${RESULT}\receipt.json
+3 bt:format | t:"SIGNED-CLEAN-RECOVERY-RECEIPT"
+3 bt:status | t:"PASS"
+5 bt:release_manifest | p:${RELEASE}\release.json
+5 bt:recovered_archive | p:${RESULT}\recovered.tar
+5 bt:recovered_scope | p:${RESULT}\scope.json
+
+Q run
+1 p:${RESULT}\flow.journal
+2 p:${NATIVE}\scoped_clean_recovery.exe
+3 x:${PLANNER_SHA256}
+4 x:0101
+5 q:2
+6 q:60000
+7 q:4097
+8 q:3600000
+9 b:14 | b:1 | x:${TOOL_RUN_SHA256} | q:90000 | q:1049600 | lp:${NATIVE}\tool_run.exe | lp:${OUT}\verify-release.brec | r:verify-release | d:0
+9 b:15 | b:2 | x:${TREE_INVENTORY_SHA256} | q:900000 | q:4096 | lp:${NATIVE}\tree_inventory.exe | lp:${OUT}\verify-tree.brec | r:verify-tree | d:0
+9 b:14 | b:7 | x:${TOOL_RUN_SHA256} | q:90000 | q:1049600 | lp:${NATIVE}\tool_run.exe | lp:${OUT}\verify-identity.brec | r:verify-identity | d:0
+9 b:19 | b:8 | x:${RECORD_CHECK_SHA256} | q:900000 | q:4096 | lp:${NATIVE}\record_check.exe | lp:${OUT}\assert-identity.brec | r:assert-identity | d:0
+9 b:19 | b:9 | x:${RECORD_CHECK_SHA256} | q:900000 | q:4096 | lp:${NATIVE}\record_check.exe | lp:${OUT}\assert-release.brec | r:assert-release | d:0
+9 b:6 | b:3 | x:${TOOL_RUN_SHA256} | q:630000 | q:1049600 | lp:${NATIVE}\tool_run.exe | lp:${OUT}\decrypt.brec | r:decrypt | d:0
+9 b:7 | b:4 | x:${TREE_EXTRACT_SHA256} | q:900000 | q:4096 | lp:${NATIVE}\tree_extract.exe | lp:${OUT}\extract.brec | r:extract | d:0
+9 b:4 | b:5 | x:${TREE_PACK_SHA256} | q:900000 | q:4096 | lp:${NATIVE}\tree_pack.exe | lp:${OUT}\repack.brec | r:repack | d:0
+9 b:12 | b:6 | x:${RECORD_WRITE_SHA256} | q:900000 | q:4096 | lp:${NATIVE}\record_write.exe | lp:${OUT}\receipt.brec | r:receipt | d:0

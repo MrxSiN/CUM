@@ -1,0 +1,201 @@
+CUMJOB1
+# Classical project recovery identity (native form of identity-flow.example.json).
+# Build:  job_make.exe identity-flow.job <new OUT directory>
+# Run:    flow_run.exe < <OUT>\run.brec      (JOB must already exist)
+# Every *_SHA256 and *_PIN is a reviewed literal: 64 hex digits, never computed here.
+# Paths are Windows drive paths with backslashes. PROJECT_ID: ASCII without " or \.
+V NATIVE=REPLACE_NATIVE_SERVICE_DIRECTORY
+V PLANNER_SHA256=REPLACE_IDENTITY_FLOW_SHA256
+V FS_CHECK_SHA256=REPLACE_FS_CHECK_SHA256
+V PRIVATE_DIR_SHA256=REPLACE_PRIVATE_DIR_SHA256
+V TOOL_RUN_SHA256=REPLACE_TOOL_RUN_SHA256
+V RECORD_WRITE_SHA256=REPLACE_RECORD_WRITE_SHA256
+V RECORD_CHECK_SHA256=REPLACE_RECORD_CHECK_SHA256
+V TREE_COPY_SHA256=REPLACE_TREE_COPY_SHA256
+V OPENSSL=REPLACE_OPENSSL_EXE
+V OPENSSL_SHA256=REPLACE_OPENSSL_SHA256
+# The configuration "openssl req" reads (certificate extensions). Python inherited the host one;
+# native services get no host environment, so name it here. It is pinned.
+V OPENSSL_CONF=REPLACE_OPENSSL_CONFIG
+V OPENSSL_CONF_SHA256=REPLACE_OPENSSL_CONFIG_SHA256
+V OWNER_SID=REPLACE_OWNER_SID
+V PROJECT_ID=REPLACE_PROJECT_ID
+# Ed25519 signer: private key, and the public key as the 44-byte DER SubjectPublicKeyInfo
+# (openssl pkey -pubin -in signer.pub.pem -outform DER -out signer.spki.der); SIGNER_PIN is its SHA-256.
+V SIGNER=REPLACE_SIGNER_PRIVATE_KEY
+V SIGNER_SPKI=REPLACE_SIGNER_PUBLIC_DER
+V SIGNER_PIN=REPLACE_SIGNER_SPKI_SHA256
+V JOB=REPLACE_JOB_DIRECTORY
+V PENDING=REPLACE_PENDING_DIRECTORY
+V VAULT=REPLACE_VAULT_DIRECTORY
+V ORIGINAL=REPLACE_ORIGINAL_TREE
+V TARGET=REPLACE_TARGET_TREE
+
+# 48/1: nothing to overwrite, key storage and job outside the protected trees
+Q preconditions
+1 bp:${ORIGINAL} | p:${TARGET}
+1 bp:${PENDING} | p:${ORIGINAL}
+1 bp:${PENDING} | p:${TARGET}
+1 bp:${VAULT} | p:${ORIGINAL}
+1 bp:${VAULT} | p:${TARGET}
+1 bp:${JOB} | p:${ORIGINAL}
+1 bp:${JOB} | p:${TARGET}
+2 p:${PENDING}
+2 p:${VAULT}
+
+# 41/2: owner-only pending directory
+Q private-pending
+1 p:${PENDING}
+2 t:${OWNER_SID}
+
+# 25/3: recipient key and self-signed certificate
+Q generate-key
+1 p:${OPENSSL}
+2 x:${OPENSSL_SHA256}
+3 w:req
+3 w:-x509
+3 w:-newkey
+3 w:rsa:3072
+3 w:-noenc
+3 w:-days
+3 w:3650
+3 w:-subj
+3 w:/CN=ProjectRecovery
+3 w:-addext
+3 w:keyUsage=critical,keyEncipherment
+3 w:-keyout
+3 w:${PENDING}\recovery.key.pem
+3 w:-out
+3 w:${PENDING}\recovery.cert.pem
+6 x:${OPENSSL_CONF_SHA256} | p:${OPENSSL_CONF}
+7 w:OPENSSL_CONF=${OPENSSL_CONF}
+8 q:120000
+9 q:1048576
+
+# 25/4: public key of the certificate
+Q public-key
+1 p:${OPENSSL}
+2 x:${OPENSSL_SHA256}
+3 w:x509
+3 w:-in
+3 w:${PENDING}\recovery.cert.pem
+3 w:-pubkey
+3 w:-noout
+3 w:-out
+3 w:${PENDING}\recipient.pub.pem
+8 q:120000
+9 q:1048576
+
+# 25/5: its DER form
+Q public-der
+1 p:${OPENSSL}
+2 x:${OPENSSL_SHA256}
+3 w:pkey
+3 w:-pubin
+3 w:-in
+3 w:${PENDING}\recipient.pub.pem
+3 w:-outform
+3 w:DER
+3 w:-out
+3 w:${PENDING}\recipient.spki.der
+8 q:120000
+9 q:1048576
+
+# 12/6: identity record
+Q identity-record
+1 b:1
+2 p:${PENDING}\identity.json
+3 bt:format | t:"PROJECT-RECOVERY-IDENTITY"
+3 bt:project_id | t:"${PROJECT_ID}"
+3 bt:recipient_scheme | t:"CLASSICAL-CMS-RSA-3072"
+3 bt:post_quantum | t:false
+5 bt:certificate | p:${PENDING}\recovery.cert.pem
+5 bt:spki | p:${PENDING}\recipient.spki.der
+
+# 13/7: sign it
+Q sign-identity
+1 p:${OPENSSL}
+2 x:${OPENSSL_SHA256}
+3 w:pkeyutl
+3 w:-sign
+3 w:-rawin
+3 w:-inkey
+3 w:${SIGNER}
+3 w:-in
+3 w:${PENDING}\identity.json
+3 w:-out
+3 w:@@OUT
+8 q:120000
+9 q:1048576
+11 p:${PENDING}\identity.sig
+12 q:1073741824
+
+# 14/8: verify with the pinned public key
+Q verify-identity
+1 p:${OPENSSL}
+2 x:${OPENSSL_SHA256}
+3 w:pkeyutl
+3 w:-verify
+3 w:-rawin
+3 w:-pubin
+3 w:-keyform
+3 w:DER
+3 w:-inkey
+3 w:${SIGNER_SPKI}
+3 w:-in
+3 w:${PENDING}\identity.json
+3 w:-sigfile
+3 w:${PENDING}\identity.sig
+6 x:${SIGNER_PIN} | p:${SIGNER_SPKI}
+8 q:120000
+9 q:1048576
+
+# 19/9: the record says what was asked and matches the files
+Q assert-identity
+1 b:1
+2 p:${PENDING}\identity.json
+5 bt:format | t:"PROJECT-RECOVERY-IDENTITY"
+5 bt:project_id | t:"${PROJECT_ID}"
+5 bt:recipient_scheme | t:"CLASSICAL-CMS-RSA-3072"
+5 bt:post_quantum | t:false
+7 bt:certificate | p:${PENDING}\recovery.cert.pem
+7 bt:spki | p:${PENDING}\recipient.spki.der
+
+# 17/10: publish the vault
+Q publish-vault
+1 b:3
+2 p:${PENDING}
+3 p:${VAULT}
+
+# 12/11: receipt
+Q identity-receipt
+1 b:1
+2 p:${JOB}\identity-receipt.json
+3 bt:format | t:"PROJECT-IDENTITY-INITIALIZATION"
+3 bt:status | t:"PASS"
+3 bt:project_id | t:"${PROJECT_ID}"
+3 bt:production_release_accepted | t:false
+5 bt:identity | p:${VAULT}\identity.json
+5 bt:recipient_spki | p:${VAULT}\recipient.spki.der
+
+# flow_run request. Binding: opcode, operand, service pin, timeout ms, output limit, service, request, request pin, 0
+Q run
+1 p:${JOB}\identity-flow.journal
+2 p:${NATIVE}\identity_flow.exe
+3 x:${PLANNER_SHA256}
+4 x:0101
+5 q:2
+6 q:30000
+7 q:4097
+8 q:3600000
+9 b:48 | b:1 | x:${FS_CHECK_SHA256} | q:120000 | q:4096 | lp:${NATIVE}\fs_check.exe | lp:${OUT}\preconditions.brec | r:preconditions | d:0
+9 b:41 | b:2 | x:${PRIVATE_DIR_SHA256} | q:120000 | q:4096 | lp:${NATIVE}\private_dir.exe | lp:${OUT}\private-pending.brec | r:private-pending | d:0
+9 b:25 | b:3 | x:${TOOL_RUN_SHA256} | q:150000 | q:1049600 | lp:${NATIVE}\tool_run.exe | lp:${OUT}\generate-key.brec | r:generate-key | d:0
+9 b:25 | b:4 | x:${TOOL_RUN_SHA256} | q:150000 | q:1049600 | lp:${NATIVE}\tool_run.exe | lp:${OUT}\public-key.brec | r:public-key | d:0
+9 b:25 | b:5 | x:${TOOL_RUN_SHA256} | q:150000 | q:1049600 | lp:${NATIVE}\tool_run.exe | lp:${OUT}\public-der.brec | r:public-der | d:0
+9 b:12 | b:6 | x:${RECORD_WRITE_SHA256} | q:120000 | q:4096 | lp:${NATIVE}\record_write.exe | lp:${OUT}\identity-record.brec | r:identity-record | d:0
+9 b:13 | b:7 | x:${TOOL_RUN_SHA256} | q:150000 | q:1049600 | lp:${NATIVE}\tool_run.exe | lp:${OUT}\sign-identity.brec | r:sign-identity | d:0
+9 b:14 | b:8 | x:${TOOL_RUN_SHA256} | q:150000 | q:1049600 | lp:${NATIVE}\tool_run.exe | lp:${OUT}\verify-identity.brec | r:verify-identity | d:0
+9 b:19 | b:9 | x:${RECORD_CHECK_SHA256} | q:120000 | q:4096 | lp:${NATIVE}\record_check.exe | lp:${OUT}\assert-identity.brec | r:assert-identity | d:0
+9 b:17 | b:10 | x:${TREE_COPY_SHA256} | q:120000 | q:4096 | lp:${NATIVE}\tree_copy.exe | lp:${OUT}\publish-vault.brec | r:publish-vault | d:0
+9 b:12 | b:11 | x:${RECORD_WRITE_SHA256} | q:120000 | q:4096 | lp:${NATIVE}\record_write.exe | lp:${OUT}\identity-receipt.brec | r:identity-receipt | d:0
