@@ -6,6 +6,16 @@ For the current summary, read [status](STATUS.md).
 
 ## Increments, newest first
 
+### 2026-12-24: Native archive services added; old capsule format unchanged
+
+`tree_pack` and `tree_extract` read and write the same archive format as the Python code.
+Rebuilt from their records byte for byte. In an independent driver under Wine 9.0, 92
+random trees packed to exactly the bytes Python writes, and each side read the other's
+archives. The restored trees were compared in 48 of them: names, types, bytes and the
+read-only flag matched. All 276 damaged archives were refused with nothing left behind,
+67 of which the Python code still accepts. NOT RUN: any Windows device, the owner's real
+capsules and archives holding read-only directories. `archive.py` stays: it is recovery code.
+
 ### 2026-12-24: Native Git staging and privacy audit added
 
 `git_stage` puts exactly the inventoried bytes in the index; `git_audit` checks the

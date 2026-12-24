@@ -1,0 +1,32 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "host/bytehost/archive.py extract() and _unpack_members()",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/trusted_byte_runner.xax",
+  "base_sha256": "be94559c62ed7336258d1bd92615f98aeb9aea7cbe877481eecfbe0fafea1b1e",
+  "expected_root": "948d22deaa2f41e913af6b9f4136eb4c4e65691ccba6bb6e0fe623e3ca22c0fc",
+  "record": "host/native/transactions/tree-extract.batch",
+  "record_sha256": "bc69105def39a09f21fde9e5f94b65f503f3cafcf2f371ad71e6968612444b5b",
+  "result": "host/native/tree_extract.xax",
+  "result_sha256": "4c0119989827d9a5b0ae2941930f0d89db7b413bd3706c7451a521170d8df63e",
+  "result_root": "829ad7d30a6ee47c9b48945d1253e2c44bed24d1fa2dbba54a3f6b93fe2bd7b8",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "resolve candidate snapshot",
+    "build snapshot executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "5ea8311613d9783f5d9eb75d0caa18ea5c5c629464c12ee448ff33a46c48c81f",
+  "contract": "BREC fields 1 archive path, 2 optional archive SHA-256 (32 bytes), 3 destination directory, 4 maximum archive and total file bytes (u64), 5 maximum entries (u64), 6 maximum record bytes (u64), 7 optional output inventory path. Accepts only the byte layout pack() writes for a canonical BYTE-TREE-SHA256-NFC record (also the pre-3.13 empty-device-number spelling), extracts into a .stage- sibling, verifies the tree against the record, then renames without overwriting. Success payload: entries u64, archive bytes u64, archive SHA-256, status 0. Modes: verification is exact inventory equality under the Windows rule (directories 0777, 0555 when read-only; files 0666, 0444 when read-only; plus 0111 for .exe .bat .cmd .com); only the read-only attribute is applied, other permission bits are not enforced, and records with other modes are refused.",
+  "tested_scope": "Wine 9.0, not a Windows device run. Through uncommitted scratch Linux drivers: 13 trees packed by Python and by tree_pack (identical bytes) and extracted with and without pin and inventory output (39 cases); 166 hostile name, type, header and record cases; 322 truncation, padding and random-mutation cases; 39 budget, pin, existing-destination, link and request cases; 13 inventory-path and reserved-name cases; 547 PAX-record and request mutations. NOT RUN or not testable: read-only directories (Wine cannot set the attribute, so such a capsule is refused with 4 under Wine), a file symlink given as the archive (Wine follows it), junctions, the 65536-entry limit, files of 8 GiB or more, host I/O failures, concurrent modification during a run."
+}
