@@ -1,0 +1,33 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "PARTIAL",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "host/bytehost/machine.py (transduce, _request, _effects), with the process.py (pinned_executable, checked), storage.py and worker.py (seal, unseal) behaviour it used",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/trusted_byte_runner.xax",
+  "base_sha256": "be94559c62ed7336258d1bd92615f98aeb9aea7cbe877481eecfbe0fafea1b1e",
+  "expected_root": "948d22deaa2f41e913af6b9f4136eb4c4e65691ccba6bb6e0fe623e3ca22c0fc",
+  "record": "host/native/transactions/machine-run.batch",
+  "record_sha256": "5fa87a879ae8b2a9a4308162c66e8807fc62ced242701c5a29e2cf8b43a5eb1a",
+  "result": "host/native/machine_run.xax",
+  "result_sha256": "f34391e8bf19766bc4f042169d4defcf38e69a9c2b72e5f71f41b54aaf038eee",
+  "result_root": "956fb1d861f61798b50fbc7a53575f9568d66edfc54f9c674c7c6e2f19d5337e",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "resolve candidate snapshot",
+    "build snapshot executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "50aa5efa73ad590d6aacbb7ee18dae670d2e69e93573cf5b22284c88845b1fef",
+  "contract": "BREC request on stdin; feeds one source file, one event per process, to a pinned 26-byte byte kernel and its pinned handoff kernels, applies their storage effects, keeps an HMAC-authenticated resumable journal and publishes the output without overwriting; stdout is events, output bytes, output SHA-256 and a status byte (status byte only on failure).",
+  "parity": "57 runs matched a Python driver using machine.py's _request and _effects over the same kernels (bf_layout profiles 1-4, bf_virtualize, bf_share, bf_share_tape, java_int_module, kotlin_int_module; accepted and refused inputs), plus 6 synthetic-kernel runs with identical output and request logs; 222 fault and limit checks, 20 kernel-failure resumes and 8 hard-kill resumes passed.",
+  "tested_scope": "Wine 9.0 with a UTF-8 locale, not a Windows device run. NOT RUN: file-symlink refusal (Wine reports only linked directories as reparse points), signed 64-bit register overflow, writer denial by share mode, inherited-handle and environment observation inside a child, grandchild termination, a deadline expiring only at final publication."
+}
