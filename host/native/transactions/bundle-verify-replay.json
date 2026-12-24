@@ -1,0 +1,30 @@
+{
+  "format": "NATIVE-XAX-TRANSACTION-REPLAY",
+  "status": "TESTED",
+  "tested": true,
+  "date": "2026-12-24",
+  "replaces": "host/verify_bundle.ps1",
+  "compiler": "XAX Linux seed, release 0059 (xax commit e1920f9b5898ff4da6e574c735a54e2585ae8ee9)",
+  "compiler_sha256": "e74694018f5d3df6f43b20434043dfed9669e5f0189b95e7b1fd5c2f5bf9e3ca",
+  "base": "host/native/worker_response.xax",
+  "base_sha256": "e262e403ae40b2f4813a30fc92109e1da27c4c5a17c57ee411177362e4620854",
+  "expected_root": "48b4ee0bac11beabdf183b746e1a71b7e29d158ed788d9b4b24785f6b600dca6",
+  "record": "host/native/transactions/bundle-verify.batch",
+  "record_sha256": "426d9da8536a4c87beab7550a2cd1e43cfb390a51a537c65c9abd0fc688dec78",
+  "result": "host/native/bundle_verify.xax",
+  "result_sha256": "22f3bb215892f6ecc8644e278dfe8fb8d0b7889ed278aedcd9c7c6127847b06f",
+  "result_root": "19c8c06a70f01af640d44563c4ba84a84c892e4deaafd3adc75b691455834c3a",
+  "native_steps": [
+    "edit base record candidate",
+    "verify candidate diagnostic",
+    "build candidate executable provenance"
+  ],
+  "successful_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "result_executable_sha256": "772ccc853b590f9be330b3ab2d9494f6e72a66673946a15c585b52e42836e338",
+  "contract": "bundle_verify.exe <TreeRoot> <InventoryPath> <64-hex SHA-256> checks that the canonical BYTE-TREE-SHA256-NFC inventory has the pinned digest and that the tree is exactly its entries; prints PASS <count> <sha256> with exit 0, else FAIL <code> with exit 1 arguments/format, 2 path/reparse, 3 pin, 4 tree differs, 5 budget (2 MiB inventory, 16384 entries, 4095-unit entry path), 6 host.",
+  "tested_scope": "Wine 9.0, not a Windows device run. 497 cases (197 constructed, 300 random byte mutations of an inventory) through a scratch Linux driver that is not committed. Not exercised: alternate data streams (Wine's FindFirstStreamW is a stub), junctions, Windows reparse attributes on file and dangling links (Wine follows file links and omits dangling ones), allocation failure, host I/O errors, PowerShell comparison (not available)."
+}

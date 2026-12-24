@@ -72,6 +72,15 @@ powershell.exe -NoProfile -NonInteractive -File INDEPENDENT/verify_bundle.ps1 -T
 KIT/payload/python/python.exe -I -B KIT/payload/bytehost/runtime_entry.py service 44 APPROVED/recovery-job.json
 ```
 
+A native replacement, `bundle_verify`, now exists (Wine-tested only). It takes three
+arguments, needs drive-absolute paths with backslashes, prints `PASS <entries> <sha256>`
+or `FAIL <code>`, and refuses files that carry named data streams, such as the
+`Zone.Identifier` mark on downloads:
+
+```text
+INDEPENDENT\bundle_verify.exe C:\KIT\payload C:\KIT\payload-inventory.json INDEPENDENT_PIN
+```
+
 Use `-B` explicitly: `-I` ignores `PYTHONDONTWRITEBYTECODE`. Python cache creation
 changed the initially frozen kit and was correctly rejected before execution.
 Additional backup metadata also invalidated an initially overbroad credential

@@ -6,6 +6,15 @@ For the current summary, read [status](STATUS.md).
 
 ## Increments, newest first
 
+### 2026-12-24: Native offline kit verifier added
+
+`bundle_verify` checks a recovery kit against an independently pinned inventory without
+PowerShell or Python. Rebuilt from its record byte for byte. Under Wine 9.0 it gave the
+right verdict in 500 runs over 250 random trees, half of them tampered with, and in the
+497 cases of its author's driver. NOT RUN: any Windows device, junctions, alternate data
+streams (Wine cannot list them) and a comparison with the PowerShell original.
+`host/verify_bundle.ps1` stays until these cases are stored as permanent data cases.
+
 ### 2026-12-24: Unused host services removed
 
 Services 20, 21, 33 and 34 (wall samples, numeric interval, cache store and retrieve)
